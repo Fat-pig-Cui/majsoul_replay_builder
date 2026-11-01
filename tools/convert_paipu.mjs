@@ -1,0 +1,285 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: MIT
+// Adapted from majsoul-replay-editor/tools/convert_paipu.mjs.
+// 本转换工具经唯一权利人授权采用 MIT，许可全文见仓库根目录 LICENSE。
+// 依赖的离线生成核心也采用 MIT，见 third_party/replay-editor/LICENSE。
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {buildRuntime, runtimeRoot} from './build-replay-runtime.mjs';
+import {checkPrivateOutput, writePrivate} from './lib/private-files.mjs';
+
+const toolPath = fileURLToPath(import.meta.url);
+const repoDir = path.dirname(path.dirname(toolPath));
+const defaultSeed = 0x6d2b79f5;
+const defaultVersion = 210715;
+
+const usage = `Usage:
+  node tools/convert_paipu.mjs <script.js> [options]
+
+Options:
+  -o, --output <path>       Output path (default: tools/.local/replays/<script>.paipu.json)
+      --force               Allow replacing an existing output file
+      --seed <uint32>       Fixed random seed (default: ${defaultSeed})
+      --uuid <value>        Replay UUID placeholder
+      --timestamp <seconds> Value for head.start_time (default: 0)
+      --duration <seconds>  Replay duration for head.end_time (default: 1)
+      --include-current     Also export an unclosed current round
+      --timeout-ms <value>  Script execution time limit (default: 30000)
+  -h, --help                Show this message
+
+The input must be a trusted self-made replay script. Network fetchers such as
+products/GetPaipuJSON.js are not replay generators and cannot be converted.`;
+
+const fail = message => {
+    throw new Error(message);
+};
+
+const parseInteger = (value, option, {min = 0, max = Number.MAX_SAFE_INTEGER} = {}) => {
+    if (!/^(?:0x[0-9a-f]+|\d+)$/i.test(value))
+        fail(`${option} must be a non-negative integer: ${value}`);
+    const number = Number(value);
+    if (!Number.isSafeInteger(number) || number < min || number > max)
+        fail(`${option} is outside the supported range: ${value}`);
+    return number;
+};
+
+const parseArgs = argv => {
+    const options = {
+        force: false,
+        includeCurrent: false,
+        output: undefined,
+        seed: defaultSeed,
+        duration: 1,
+        timeoutMs: 30000,
+        timestamp: 0,
+        uuid: undefined,
+    };
+    const positional = [];
+
+    for (let index = 0; index < argv.length; index++) {
+        const arg = argv[index];
+        const value = () => {
+            index++;
+            if (index >= argv.length)
+                fail(`${arg} requires a value`);
+            return argv[index];
+        };
+
+        switch (arg) {
+            case '-h':
+            case '--help':
+                return {help: true};
+            case '-o':
+            case '--output':
+                options.output = value();
+                break;
+            case '--force':
+                options.force = true;
+                break;
+            case '--seed':
+                options.seed = parseInteger(value(), '--seed', {max: 0xffffffff});
+                break;
+            case '--uuid':
+                options.uuid = value();
+                break;
+            case '--timestamp':
+                options.timestamp = parseInteger(value(), '--timestamp');
+                break;
+            case '--duration':
+                options.duration = parseInteger(value(), '--duration');
+                break;
+            case '--include-current':
+                options.includeCurrent = true;
+                break;
+            case '--timeout-ms':
+                options.timeoutMs = parseInteger(value(), '--timeout-ms', {min: 1, max: 300000});
+                break;
+            default:
+                if (arg.startsWith('-'))
+                    fail(`unknown option: ${arg}`);
+                positional.push(arg);
+        }
+    }
+
+    if (positional.length !== 1)
+        fail('exactly one input script is required');
+    if (options.timestamp + options.duration > Number.MAX_SAFE_INTEGER)
+        fail('--timestamp plus --duration exceeds the supported range');
+    return {...options, script: positional[0]};
+};
+
+const clone = value => JSON.parse(JSON.stringify(value));
+
+const deriveCharacterId = avatarId => {
+    const numericAvatarId = Number(avatarId);
+    if (!Number.isSafeInteger(numericAvatarId))
+        return undefined;
+
+    // Skin IDs use a hundred-based character slot: 40012101 -> 20000121
+    // and the legacy six-digit form 400101 -> 200001. The final two digits
+    // select the skin and are therefore ignored here.
+    const characterSlot = Math.floor((numericAvatarId % 10000) / 100);
+    if (numericAvatarId >= 40000000 && numericAvatarId < 50000000)
+        return 20000100 + characterSlot;
+    if (numericAvatarId >= 400000 && numericAvatarId < 500000)
+        return 200000 + characterSlot;
+    return undefined;
+};
+
+const normalizeAccount = (player, seat, warnings) => {
+    const source = player ?? {};
+    const avatarId = source.avatar_id ?? 400101;
+    const character = source.character ?? {};
+    const derivedCharid = deriveCharacterId(avatarId);
+    const charid = derivedCharid ?? character.charid ?? 200001;
+    if (derivedCharid === undefined && character.charid === undefined)
+        warnings.push(`avatar_id ${avatarId} for seat ${seat} does not match a known skin ID pattern; using charid 200001`);
+
+    return {
+        account_id: source.account_id ?? 100000 + seat,
+        seat,
+        nickname: source.nickname ?? `电脑${seat}`,
+        avatar_id: avatarId,
+        character: {
+            ...clone(character),
+            charid,
+            level: character.level ?? 5,
+            exp: character.exp ?? 0,
+            skin: character.skin ?? avatarId,
+            is_upgraded: character.is_upgraded ?? true,
+            extra_emoji: character.extra_emoji ?? [10, 11, 12],
+        },
+        title: source.title ?? 600001,
+        level: clone(source.level ?? {id: 10503, score: 4500}),
+        level3: clone(source.level3 ?? {id: 20503, score: 4500}),
+        avatar_frame: source.avatar_frame ?? 0,
+        verified: source.verified ?? 0,
+        views: clone(source.views ?? []),
+    };
+};
+
+const normalizeAction = action => {
+    if (!action || typeof action.name !== 'string' || !Object.hasOwn(action, 'data'))
+        fail('all_data contains an invalid replay action');
+
+    const data = clone(action.data);
+    // The editor's in-memory action uses seat as a convenience field. The
+    // decoded old-client RecordNewRound schema already identifies it with ju.
+    if (action.name.replace(/^\.lq\./, '') === 'RecordNewRound')
+        delete data.seat;
+
+    return {
+        type: 1,
+        result: {
+            name: action.name.startsWith('.lq.') ? action.name : `.lq.${action.name}`,
+            data,
+        },
+    };
+};
+
+const makeUuid = (scriptSource, seed) => {
+    const digest = crypto.createHash('sha256').update(scriptSource).update(String(seed)).digest('hex');
+    return `000000-${digest.slice(0, 8)}-${digest.slice(8, 12)}-4${digest.slice(12, 15)}-8${digest.slice(15, 18)}-${digest.slice(18, 30)}`;
+};
+
+const runReplayScript = async (scriptPath, scriptSource, options) => {
+    buildRuntime();
+    try {
+        const output = execFileSync(process.execPath, [
+            path.join(repoDir, 'tools', 'lib', 'replay-worker.mjs'),
+            scriptPath, path.join(runtimeRoot, 'offline.js'), String(options.seed),
+        ], {timeout: options.timeoutMs, maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']});
+        return JSON.parse(output.toString('utf8'));
+    } catch {
+        fail('离线脚本执行失败或超时；仅支持可信的自制牌谱脚本');
+    }
+};
+
+const convert = async options => {
+    const scriptPath = path.resolve(options.script);
+    if (path.extname(scriptPath) !== '.js')
+        fail(`input must be a .js replay script: ${scriptPath}`);
+    if (!fs.existsSync(scriptPath))
+        fail(`input script does not exist: ${scriptPath}`);
+
+    const scriptSource = fs.readFileSync(scriptPath, 'utf8');
+    if (/\bfetchGameRecord\b|\bfetchData\s*\(/.test(scriptSource))
+        fail('this is a network record fetcher, not a self-made replay generator');
+
+    const allData = await runReplayScript(scriptPath, scriptSource, options);
+    if (!allData || !Array.isArray(allData.all_actions) || !Array.isArray(allData.player_datas) || !allData.config)
+        fail('the script did not produce all_data in the replay-editor format');
+    if (allData.all_actions.length === 0)
+        fail('the script completed without any finished replay rounds');
+    if (!Array.isArray(allData.cur_actions))
+        fail('all_data.cur_actions must be an array');
+    if (allData.cur_actions.length > 0 && !options.includeCurrent)
+        fail('the script left a round unfinished; call a terminal action or pass --include-current');
+
+    const rounds = allData.all_actions.map(round => {
+        if (!Array.isArray(round) || round.length === 0)
+            fail('all_data contains an empty completed round');
+        return round;
+    });
+    if (options.includeCurrent && allData.cur_actions.length > 0)
+        rounds.push(allData.cur_actions);
+
+    const warnings = [];
+    const actions = rounds.flat().map(normalizeAction);
+    const accounts = allData.player_datas.map((player, seat) => normalizeAccount(player, seat, warnings));
+    const output = {
+        head: {
+            uuid: options.uuid ?? makeUuid(scriptSource, options.seed),
+            start_time: options.timestamp,
+            end_time: options.timestamp + options.duration,
+            config: clone(allData.config),
+            accounts,
+            result: {players: clone(allData.players)},
+        },
+        data: {
+            name: '.lq.GameDetailRecords',
+            data: {
+                version: defaultVersion,
+                actions,
+            },
+        },
+        data_url: '',
+    };
+
+    return {output, warnings, rounds: rounds.length, actions: actions.length};
+};
+
+const main = async () => {
+    let options;
+    try {
+        options = parseArgs(process.argv.slice(2));
+        if (options.help) {
+            console.log(usage);
+            return;
+        }
+
+        const sourcePath = path.resolve(options.script);
+        const outputPath = path.resolve(options.output ?? path.join(repoDir, 'tools', '.local', 'replays',
+            path.basename(sourcePath, '.js') + '.paipu.json'));
+        if (sourcePath === outputPath)
+            fail('output path must differ from the input script');
+        checkPrivateOutput(outputPath);
+        if (fs.existsSync(outputPath) && !options.force)
+            fail(`output already exists: ${outputPath}; pass --force to replace it`);
+
+        const {output, warnings, rounds, actions} = await convert(options);
+        writePrivate(outputPath, `${JSON.stringify(output, null, 2)}\n`, {force: options.force});
+        console.log(`Wrote ${path.basename(outputPath)} (${rounds} rounds, ${actions} actions)`);
+        for (const warning of warnings)
+            console.warn(`Warning: ${warning}`);
+    } catch (error) {
+        console.error(`Conversion failed: ${error.message}`);
+        process.exitCode = 1;
+    }
+};
+
+await main();
