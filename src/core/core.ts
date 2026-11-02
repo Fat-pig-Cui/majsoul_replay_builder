@@ -39,6 +39,7 @@ import {
 import {huleOnePlayer, huleOnePlayerChuanma, huleOnePlayerGuobiao} from "./huleOnePlayer";
 import {calcFan, calcFanChuanma} from "./calcFan";
 import {calcGangPoint} from "./activityFunction";
+import {calcFlowerPigDeltas} from "./chuanmaSettlement";
 import {editOffline} from "./offline-adapter";
 import {Constants} from "./constants";
 
@@ -1202,8 +1203,31 @@ export const huangpai = (): void => {
         }
     else {
         // 罚符, 川麻查大叫, 花猪
-        if (ting_cnt !== 0 && no_ting_cnt !== 0 && !is_guobiao()) {
-            if (!is_chuanma()) {
+        if (!is_guobiao()) {
+            if (is_chuanma()) {
+                // 花猪支付不要求场上同时存在听牌者和未听牌者。
+                // 查大叫仍只在听牌／未听牌并存时结算。
+                const huazhu = Array.from({length: base_info.player_cnt}, (_, seat) =>
+                    isHuazhu(seat as Seat));
+                const possible_points = Array.from({length: base_info.player_cnt}, (_, seat) =>
+                    huled[seat] ? 0 : calcSudianChuanma(calcFanChuanma(seat as Seat, false, true)));
+                const flower_pig_deltas = calcFlowerPigDeltas(huazhu, huled, possible_points);
+                for (let payer = 0; payer < base_info.player_cnt; payer++)
+                    delta_scores[payer] += flower_pig_deltas[payer].reduce((sum, value) => sum + value, 0);
+                if (ting_cnt !== 0 && no_ting_cnt !== 0) {
+                    for (let seat = 0; seat < base_info.player_cnt; seat++) {
+                        for (let tmp_seat = 0; tmp_seat < base_info.player_cnt; tmp_seat++) {
+                            if (huled[seat] || huled[tmp_seat] || tmp_seat === seat || huazhu[tmp_seat])
+                                continue;
+                            if (!ting_info[tmp_seat].tingpai && ting_info[seat].tingpai) {
+                                const points = calcSudianChuanma(calcFanChuanma(seat as Seat, false, true));
+                                delta_scores[seat] += points;
+                                delta_scores[tmp_seat] -= points;
+                            }
+                        }
+                    }
+                }
+            } else if (ting_cnt !== 0 && no_ting_cnt !== 0) {
                 const fafu = get_fafu(ting_cnt, no_ting_cnt);
                 for (let seat = 0; seat < base_info.player_cnt; seat++) {
                     if (huled[seat])
@@ -1212,20 +1236,6 @@ export const huangpai = (): void => {
                         delta_scores[seat] += fafu * no_ting_cnt / ting_cnt * times;
                     else
                         delta_scores[seat] -= fafu * times;
-                }
-            } else { // seat 向 tmp_seat 查大叫, 查花猪
-                for (let seat = 0; seat < base_info.player_cnt; seat++) {
-                    for (let tmp_seat = 0; tmp_seat < base_info.player_cnt; tmp_seat++) {
-                        if (huled[seat] || huled[tmp_seat] || tmp_seat === seat)
-                            continue;
-                        let points = 0;
-                        if (isHuazhu(tmp_seat as Seat))
-                            points = Math.max(calcSudianChuanma(calcFanChuanma(seat as Seat, false, true)), 8000);
-                        else if (!ting_info[tmp_seat].tingpai && ting_info[seat].tingpai)
-                            points = calcSudianChuanma(calcFanChuanma(seat as Seat, false, true));
-                        delta_scores[seat] += points;
-                        delta_scores[tmp_seat] -= points;
-                    }
                 }
             }
         }

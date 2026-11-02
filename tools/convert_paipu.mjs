@@ -186,17 +186,88 @@ const makeUuid = (scriptSource, seed) => {
     return `000000-${digest.slice(0, 8)}-${digest.slice(8, 12)}-4${digest.slice(12, 15)}-8${digest.slice(15, 18)}-${digest.slice(18, 30)}`;
 };
 
+const suitOrder = ['m', 'p', 's', 'z'];
+
+// ['1m', '0m', '7z'] -> '01m7z'，与 begin_tiles 写法一致，便于对照脚本。
+const compactTiles = tiles => {
+    const groups = new Map();
+    const other = [];
+    for (const tile of tiles) {
+        const match = /^([0-9])([mpsz])$/.exec(tile);
+        if (!match) {
+            other.push(tile);
+            continue;
+        }
+        groups.set(match[2], (groups.get(match[2]) ?? '') + match[1]);
+    }
+    const text = suitOrder.filter(suit => groups.has(suit))
+        .map(suit => [...groups.get(suit)].sort().join('') + suit).join('');
+    return [text, ...other].filter(Boolean).join(' ');
+};
+
+const describeDiagnostics = (diagnostics, roundPrefix) => {
+    // warn/error 全部保留；info 只保留失败小局的，例如“起手牌数量不够, 补全至14张”。
+    const relevant = (diagnostics ?? []).filter(item =>
+        item.level !== 'info' || (roundPrefix && item.message.startsWith(roundPrefix)));
+    return relevant.slice(-20).map(item => `    [${item.level}] ${item.message}`);
+};
+
+const describeFailure = (payload, scriptPath, scriptSource) => {
+    const {error, diagnostics, round} = payload;
+    const lines = [`离线脚本执行失败: ${error.message}`];
+    if (error.location) {
+        const sourceLine = scriptSource.split(/\r?\n/)[error.location.line - 1];
+        lines.push(`  位置: ${path.relative(process.cwd(), scriptPath) || scriptPath}:${error.location.line}`);
+        if (sourceLine !== undefined)
+            lines.push(`    ${error.location.line} | ${sourceLine.trim()}`);
+    }
+    if (Number.isInteger(error.completed_rounds))
+        lines.push(`  已完成小局: ${error.completed_rounds}`);
+    if (Array.isArray(round?.hands) && round.hands.some(hand => hand.length > 0)) {
+        lines.push('  出错时手牌:');
+        round.hands.forEach((hand, seat) => {
+            const role = seat === round.dealer ? '庄' : '闲';
+            lines.push(`    seat ${seat} (${role}) ${String(hand.length).padStart(2)} 张: ${compactTiles(hand)}`);
+        });
+    }
+    const roundPrefix = /^(第\d+局)/.exec(error.message)?.[1];
+    const notes = describeDiagnostics(diagnostics, roundPrefix);
+    if (notes.length > 0)
+        lines.push('  核心诊断:', ...notes);
+    lines.push('  提示: 先核对该局 begin_tiles 的张数（庄家14张、闲家13张）和牌山顺序。');
+    return lines.join('\n');
+};
+
+const parseWorkerOutput = buffer => {
+    try {
+        return JSON.parse(buffer.toString('utf8'));
+    } catch {
+        return undefined;
+    }
+};
+
 const runReplayScript = async (scriptPath, scriptSource, options) => {
     buildRuntime();
+    let output;
     try {
-        const output = execFileSync(process.execPath, [
+        output = execFileSync(process.execPath, [
             path.join(repoDir, 'tools', 'lib', 'replay-worker.mjs'),
             scriptPath, path.join(runtimeRoot, 'offline.js'), String(options.seed),
         ], {timeout: options.timeoutMs, maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']});
-        return JSON.parse(output.toString('utf8'));
-    } catch {
-        fail('离线脚本执行失败或超时；仅支持可信的自制牌谱脚本');
+    } catch (error) {
+        if (error.code === 'ETIMEDOUT' || error.signal === 'SIGTERM')
+            fail(`离线脚本超过 ${options.timeoutMs} ms 仍未结束；检查是否有死循环或未完成的 Promise，或调大 --timeout-ms`);
+        const payload = error.stdout ? parseWorkerOutput(error.stdout) : undefined;
+        if (payload && payload.ok === false && payload.error)
+            fail(describeFailure(payload, scriptPath, scriptSource));
+        const stderr = error.stderr?.toString('utf8').trim().split(/\r?\n/).slice(-8).join('\n    ');
+        fail(`离线脚本执行失败（退出码 ${error.status ?? error.signal}）；仅支持可信的自制牌谱脚本` +
+            (stderr ? `\n    ${stderr}` : ''));
     }
+    const payload = parseWorkerOutput(output);
+    if (!payload || payload.ok !== true)
+        fail('离线脚本宿主没有返回有效结果');
+    return payload;
 };
 
 const convert = async options => {
@@ -210,7 +281,7 @@ const convert = async options => {
     if (/\bfetchGameRecord\b|\bfetchData\s*\(/.test(scriptSource))
         fail('this is a network record fetcher, not a self-made replay generator');
 
-    const allData = await runReplayScript(scriptPath, scriptSource, options);
+    const {all_data: allData, diagnostics} = await runReplayScript(scriptPath, scriptSource, options);
     if (!allData || !Array.isArray(allData.all_actions) || !Array.isArray(allData.player_datas) || !allData.config)
         fail('the script did not produce all_data in the replay-editor format');
     if (allData.all_actions.length === 0)
@@ -228,7 +299,8 @@ const convert = async options => {
     if (options.includeCurrent && allData.cur_actions.length > 0)
         rounds.push(allData.cur_actions);
 
-    const warnings = [];
+    // 不致命的核心警告也要让使用者看到，例如起手牌数超过正常值。
+    const warnings = (diagnostics ?? []).filter(item => item.level !== 'info').map(item => item.message);
     const actions = rounds.flat().map(normalizeAction);
     const accounts = allData.player_datas.map((player, seat) => normalizeAccount(player, seat, warnings));
     const output = {
