@@ -17,6 +17,7 @@ import {
 import {calcTingpai, getLstAction, isEqualTile} from "./exportedUtils";
 import {simplify} from "./baseUtils";
 import {Constants} from "./constants";
+import {host} from "./offline-adapter";
 
 /**
  * 获取当前模式各种牌的数量分布
@@ -68,7 +69,7 @@ export const getTileNum = (): TileNumAll => {
         cnt['0m'] = cnt['0p'] = cnt['0s'] = 0;
         cnt['5m'] = cnt['5p'] = cnt['5s'] = 4;
         // 用 HUAPAI 当做国标的花牌
-        if (is_guobiao_huapai() && typeof editFunction == 'function')
+        if (is_guobiao_huapai() && host.editFunction)
             cnt[Constants.HUAPAI] = 8;
     }
     if (is_mingjing()) {

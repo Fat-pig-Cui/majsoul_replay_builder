@@ -40,14 +40,14 @@ import {huleOnePlayer, huleOnePlayerChuanma, huleOnePlayerGuobiao} from "./huleO
 import {calcFan, calcFanChuanma} from "./calcFan";
 import {calcGangPoint} from "./activityFunction";
 import {calcFlowerPigDeltas} from "./chuanmaSettlement";
-import {editOffline} from "./offline-adapter";
+import {editOffline, host} from "./offline-adapter";
 import {Constants} from "./constants";
 
 /**
  * 初始化必要变量
  */
 export const clearProject = (): void => {
-    if (view?.DesktopMgr?.Inst?.active)
+    if (host.desktopActive)
         throw new Error('clearProject: 请退出当前牌谱后再载入自制牌谱');
 
     game_begin_once = round_begin_once = true;
@@ -767,9 +767,9 @@ export const zimingpai = (...args: unknown[]): void => {
     // 拔西, 并入拔北
     is_babei ||= tile_cnt >= 1 && base_info.player_cnt === 2 && isEqualTile(tile, '3z') && (!type || type === 'baxi');
     // 国标补花'拔花', 需要载入 add_function.js
-    is_babei ||= is_guobiao() && tile === Constants.HUAPAI && type === 'babei' && typeof editFunction == 'function';
+    is_babei ||= is_guobiao() && tile === Constants.HUAPAI && type === 'babei' && host.editFunction;
     // 强制拔北, 需要载入 add_function.js
-    is_babei ||= tile_cnt >= 1 && type === 'babei' && typeof editFunction == 'function';
+    is_babei ||= tile_cnt >= 1 && type === 'babei' && host.editFunction;
 
     const is_angang = tile_cnt >= 4 && (!type || type === 'angang');
 
@@ -866,7 +866,7 @@ export const zimingpai = (...args: unknown[]): void => {
     // seat 号玩家尝试自家鸣牌, 按照顺序: 国标补花, 拔北, 拔西, 暗杠, 加杠
     function trying(): boolean {
         // 国标补花
-        if (is_guobiao() && typeof editFunction == 'function' && inTiles(Constants.HUAPAI, player_tiles[seat])) {
+        if (is_guobiao() && host.editFunction && inTiles(Constants.HUAPAI, player_tiles[seat])) {
             zimingpai(seat, Constants.HUAPAI, 'babei');
             return true;
         }
@@ -881,7 +881,7 @@ export const zimingpai = (...args: unknown[]): void => {
                 }
         }
         // 拔西
-        if (base_info.player_cnt === 2 && typeof editFunction == 'function') {
+        if (base_info.player_cnt === 2 && host.editFunction) {
             all_tiles = allEqualTiles('3z').reverse();
             for (const tile of all_tiles)
                 if (inTiles(tile, player_tiles[seat])) {
@@ -1007,7 +1007,7 @@ export const hupai = (...args: unknown[]): void => {
         for (const seat of seats)
             ret.push(!is_guobiao() ? huleOnePlayer(seat) : huleOnePlayerGuobiao(seat));
         // 国标错和陪打
-        if (is_guobiao() && is_cuohupeida() && typeof editFunction == 'function' && ret[0].cuohu) {
+        if (is_guobiao() && is_cuohupeida() && host.editFunction && ret[0].cuohu) {
             const old_scores = scores.slice() as Players_Number;
             for (let seat = 0; seat < base_info.player_cnt; seat++)
                 if (seat === seats[0])

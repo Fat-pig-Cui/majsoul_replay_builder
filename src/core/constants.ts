@@ -200,9 +200,20 @@ export class Constants {
     } as const;
 }
 
+// 番种表条目。离线核心不接入浏览器 cfg；保留函数和赋值文本供 scripts/test_custom_fans.py 交叉核对。
+type FanRow = {
+    id: number;
+    name_chs: string;
+    show_index: number;
+    sound: string;
+    name_chs_t?: string;
+    name_jp?: string;
+    name_en?: string;
+};
+
 // 自定义番种: 役种名称的汉字需要在已有的里面选, 否则不会显示
 export const DIYFans = (): void => {
-    const _ = cfg.fan.fan.map_;
+    const _: Record<number, FanRow> = {};
     // 9000: 诈和, '诈'字无法显示, 原名称为'振和'
     // 9001: 天地创造: '创造'无法显示, 原名称为'天地大白'
     // 9002: 万物生长: '万生长'无法显示, 原名称为'龙发杠载'
@@ -401,7 +412,7 @@ export const DIYFans = (): void => {
 
 // 国标麻将番种
 export const guobiaoFans = (): void => {
-    const _ = cfg.fan.fan.map_;
+    const _: Record<number, FanRow> = {};
     _[8000] = {id: 8000, name_chs: '大四喜', show_index: 8000, sound: 'fan_dasixi'};
     _[8001] = {id: 8001, name_chs: '大三元', show_index: 8001, sound: 'fan_dasanyuan'};
     _[8002] = {id: 8002, name_chs: '绿一色', show_index: 8002, sound: 'fan_lvyise'};
