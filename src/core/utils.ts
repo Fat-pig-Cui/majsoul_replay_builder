@@ -325,7 +325,8 @@ export const updateShoumoqie = (seat: Seat): void => {
                 while (shoumoqie[seat][j] === flag && j < shoumoqie[seat].length)
                     j++;
                 len = Math.max(len, j - i);
-                i = j + 1;
+                // 外层 for 还会 i++，这里回退一格，避免跳过当前连续段之后的第一张牌。
+                i = j - 1;
             }
         yongchang_data[seat][flag ? 'shouqie_count' : 'moqie_count'] = len;
         yongchang_data[seat][flag ? 'shouqie_bonus' : 'moqie_bonus'] = calcBonus(seat, flag);
