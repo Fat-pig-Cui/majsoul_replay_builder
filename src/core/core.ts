@@ -42,9 +42,10 @@ import {calcGangPoint} from "./activityFunction";
 import {calcFlowerPigDeltas} from "./chuanmaSettlement";
 import {editOffline, host} from "./offline-adapter";
 import {Constants} from "./constants";
-import {resetReplayState, resetRoundState} from "./state";
+import {initializeReplayState, resetReplayState, resetRoundState} from "./state";
 import {random, shuffle} from "./rng";
 import {recordTransfer} from "./settlement";
+import {advanceRoundNumber, commitFinishedRound} from "./round";
 
 /**
  * 初始化必要变量
@@ -1402,63 +1403,7 @@ let round_begin_once: boolean;
 export const gameBegin = (): void => {
     if (!game_begin_once)
         return;
-
-    if (config.mode.mode >= 20 && config.mode.mode <= 29)
-        base_info.player_cnt = 2;
-    else if (config.mode.mode >= 10 && config.mode.mode <= 19)
-        base_info.player_cnt = 3;
-    else
-        base_info.player_cnt = 4;
-
-    all_data.config = config;
-    player_datas.splice(base_info.player_cnt);
-    all_data.player_datas = player_datas;
-
-    if (base_info.player_cnt === 3 || base_info.player_cnt === 2) { // 三麻, 二麻屏蔽以下模式
-        const x = config.mode.detail_rule;
-        x.wanxiangxiuluo_mode = x.xuezhandaodi = x.muyu_mode = x.chuanma = false;
-    }
-
-    base_info.liqi_need = get_liqi_need();
-    if (get_field_spell_mode(3) === 2) // 幻境传说: 命运卡2
-        base_info.liqi_need = 2;
-
-    [base_info.chang, base_info.ju, base_info.ben, base_info.liqibang] = get_chang_ju_ben_num();
-    if (!base_info.liqibang)
-        base_info.liqibang = 0;
-    base_info.lianzhuang_cnt = 0;
-
-    let init_point = get_init_point();
-    if (init_point === -1) {
-        if (base_info.player_cnt === 2)  // 二麻
-            init_point = 50000;
-        else if (base_info.player_cnt === 3)  // 三麻
-            init_point = 35000;
-        else { // 四麻
-            if (is_guobiao())
-                init_point = 300 * scale_points();
-            else if (is_chuanma() || is_tianming())
-                init_point = 50000;
-            else if (is_muyu())
-                init_point = 40000;
-            else if (is_dora3())
-                init_point = 35000;
-            else
-                init_point = 25000;
-        }
-    }
-    scores.splice(base_info.player_cnt);
-    for (let seat = 0; seat < base_info.player_cnt; seat++)
-        scores[seat] = init_point;
-
-    base_info.base_point = scores[0];
-
-    const tmp_scores = get_init_scores() as Players_Number;
-    for (const seat of tmp_scores.keys())
-        scores[seat] = tmp_scores[seat];
-
-    base_info.all_tile_nums = getTileNum();
-
+    initializeReplayState();
     game_begin_once = false;
 };
 
@@ -1573,25 +1518,8 @@ export const roundEnd = (): void => {
     if (is_chuanma() && chuanma_gangs.not_over.length > 0 && getLstAction().name !== 'RecordNoTile' && getLstAction().name !== 'RecordHuleXueZhanEnd')
         calcGangPoint(true);
 
-    all_data.all_actions.push(all_data.cur_actions.slice());
-    all_data.xun.push(xun.slice() as Players_NumberArray);
-
-    for (let seat = 0; seat < base_info.player_cnt; seat++) {
-        begin_tiles[seat] = '';
-        discard_tiles[seat] = [];
-        deal_tiles[seat] = [];
-        xun[seat] = [];
-    }
-    muyu.seats = '';
-    paishan.length = 0;
-    all_data.cur_actions.length = 0;
-    if (is_chuanma() && base_info.first_hu_seat !== -1)
-        base_info.ju = base_info.first_hu_seat;
-    if (base_info.ju === base_info.player_cnt) {
-        base_info.chang++;
-        base_info.ju = 0;
-    }
-    base_info.chang %= base_info.player_cnt;
+    commitFinishedRound();
+    advanceRoundNumber();
 
     gameEnd();
 

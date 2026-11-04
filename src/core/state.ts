@@ -8,7 +8,11 @@
  */
 
 import {gameState} from "./data";
-import {is_dora3, is_muyu, no_liujumanguan} from "./misc";
+import {
+    get_chang_ju_ben_num, get_field_spell_mode, get_init_point, get_init_scores, get_liqi_need,
+    is_chuanma, is_dora3, is_guobiao, is_muyu, is_tianming, no_liujumanguan, scale_points,
+} from "./misc";
+import {getTileNum} from "./utils";
 import {clearSettlementLedger} from "./settlement";
 
 /**
@@ -116,4 +120,67 @@ export const resetRoundState = (): void => {
     state.base_info.lst_draw_type = state.base_info.draw_type = 1;
     state.base_info.baogang_seat = -1;
     state.awaiting_tiles.length = 0;
+};
+
+/**
+ * 整份对局开始时的初始化（原 `gameBegin()` 的主体）。
+ *
+ * 只确定玩家数、初始点数、场/局/本和牌山数量；每个小局的清理由 `resetRoundState()` 负责。
+ */
+export const initializeReplayState = (): void => {
+    const state = gameState;
+    const mode = state.config.mode.mode;
+    if (mode >= 20 && mode <= 29)
+        state.base_info.player_cnt = 2;
+    else if (mode >= 10 && mode <= 19)
+        state.base_info.player_cnt = 3;
+    else
+        state.base_info.player_cnt = 4;
+
+    state.all_data.config = state.config;
+    state.player_datas.splice(state.base_info.player_cnt);
+    state.all_data.player_datas = state.player_datas;
+
+    if (state.base_info.player_cnt === 3 || state.base_info.player_cnt === 2) {
+        const rule = state.config.mode.detail_rule;
+        rule.wanxiangxiuluo_mode = rule.xuezhandaodi = rule.muyu_mode = rule.chuanma = false;
+    }
+
+    state.base_info.liqi_need = get_liqi_need();
+    if (get_field_spell_mode(3) === 2)
+        state.base_info.liqi_need = 2;
+
+    [state.base_info.chang, state.base_info.ju, state.base_info.ben, state.base_info.liqibang] = get_chang_ju_ben_num();
+    if (!state.base_info.liqibang)
+        state.base_info.liqibang = 0;
+    state.base_info.lianzhuang_cnt = 0;
+
+    let initPoint = get_init_point();
+    if (initPoint === -1) {
+        if (state.base_info.player_cnt === 2)
+            initPoint = 50000;
+        else if (state.base_info.player_cnt === 3)
+            initPoint = 35000;
+        else if (is_guobiao())
+            initPoint = 300 * scale_points();
+        else if (is_chuanma() || is_tianming())
+            initPoint = 50000;
+        else if (is_muyu())
+            initPoint = 40000;
+        else if (is_dora3())
+            initPoint = 35000;
+        else
+            initPoint = 25000;
+    }
+    state.scores.splice(state.base_info.player_cnt);
+    for (let seat = 0; seat < state.base_info.player_cnt; seat++)
+        state.scores[seat] = initPoint;
+
+    state.base_info.base_point = state.scores[0];
+
+    const initialScores = get_init_scores() as Players_Number;
+    for (const seat of initialScores.keys())
+        state.scores[seat] = initialScores[seat];
+
+    state.base_info.all_tile_nums = getTileNum();
 };
