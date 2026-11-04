@@ -497,11 +497,10 @@ export const mingpai = (...args: unknown[]): void => {
                 for (let i = from + 1; i < from + base_info.player_cnt; i++) {
                     const tmp_seat = i % base_info.player_cnt as Seat;
                     const cnt: TileNum = {};
-                    for (const tile of player_tiles[tmp_seat])
-                        if (cnt[simplify(tile)] === undefined)
-                            cnt[simplify(tile)] = 0;
-                        else
-                            cnt[simplify(tile)]++;
+                    for (const tile of player_tiles[tmp_seat]) {
+                        const key = simplify(tile);
+                        cnt[key] = (cnt[key] ?? 0) + 1;
+                    }
                     if (tiles.length === 3 && cnt[simplify(tiles[0])] >= 3)
                         seat = tmp_seat;
                     else if (tiles.length === 2 && cnt[simplify(tiles[0])] >= 2)
