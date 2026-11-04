@@ -9,6 +9,7 @@
 
 import {gameState} from "./data";
 import {is_dora3, is_muyu, no_liujumanguan} from "./misc";
+import {clearSettlementLedger} from "./settlement";
 
 /**
  * 重置整份牌谱的状态（原 `clearProject()` 的内容，另补上 `all_data.cur_actions` 清空）。
@@ -53,6 +54,7 @@ export const resetReplayState = (): void => {
     state.all_data.player_datas = state.player_datas;
     state.all_data.config = state.config;
     state.all_data.players = [null, null];
+    clearSettlementLedger();
 };
 
 /**
@@ -104,7 +106,8 @@ export const resetRoundState = (): void => {
     state.muyu_info.id = state.muyu_info.seat = state.muyu_info.count = 0;
     state.lst_liqi.valid = false;
     state.chuanma_gangs.over = [];
-    state.chuanma_gangs.not_over = null;
+    state.chuanma_gangs.not_over = [];
+    clearSettlementLedger();
     state.dora_cnt.cnt = state.dora_cnt.li_cnt = is_dora3() || is_muyu() ? 3 : 1;
     state.dora_cnt.lastype = state.dora_cnt.bonus = 0;
     state.hules_history.length = 0;

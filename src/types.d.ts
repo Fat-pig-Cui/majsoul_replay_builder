@@ -246,8 +246,8 @@ type GapInputType = string;
 type ChuanmaGangs = {
     /** 已结算的杠。 */
     over: { from: Seat; to: Seat; val: number }[];
-    /** 尚未结算的杠；下一次荒牌/和牌时结转。 */
-    not_over: { from: Seat; to: Seat; val: number } | null;
+    /** 尚未结算的杠；每个付款人一条，下一次荒牌/和牌时逐笔结转（JS-04）。 */
+    not_over: { from: Seat; to: Seat; val: number }[];
 };
 
 /** 咏唱之战：每名玩家的最大连续手摸切/手切计数与奖励番。 */

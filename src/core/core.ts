@@ -43,6 +43,7 @@ import {calcFlowerPigDeltas} from "./chuanmaSettlement";
 import {editOffline, host} from "./offline-adapter";
 import {Constants} from "./constants";
 import {resetReplayState, resetRoundState} from "./state";
+import {recordTransfer} from "./settlement";
 
 /**
  * 初始化必要变量
@@ -566,7 +567,7 @@ export const mingpai = (...args: unknown[]): void => {
         dora_cnt.lastype = is_dora_jifan() ? 2 : 1;
 
         if (is_chuanma())
-            chuanma_gangs.not_over = {from: from, to: seat, val: 2000};
+            chuanma_gangs.not_over.push({from: from, to: seat, val: 2000});
         else {
             if (!is_guobiao()) {
                 let gang_num = 0; // 查是否四杠子确定, 用于包牌
@@ -800,7 +801,7 @@ export const zimingpai = (...args: unknown[]): void => {
                 for (let from_seat = 0; from_seat < base_info.player_cnt; from_seat++) {
                     if (from_seat === seat || huled[from_seat])
                         continue;
-                    chuanma_gangs.not_over = {from: from_seat as Seat, to: seat, val: 2000};
+                    chuanma_gangs.not_over.push({from: from_seat as Seat, to: seat, val: 2000});
                 }
         } else {
             if (is_begin_open())
@@ -820,7 +821,7 @@ export const zimingpai = (...args: unknown[]): void => {
                 for (let from_seat = 0; from_seat < base_info.player_cnt; from_seat++) {
                     if (from_seat === seat || huled[from_seat])
                         continue;
-                    chuanma_gangs.not_over = {from: from_seat as Seat, to: seat, val: 1000};
+                    chuanma_gangs.not_over.push({from: from_seat as Seat, to: seat, val: 1000});
                 }
         }
         player_tiles[seat].sort(cmp);
@@ -917,7 +918,7 @@ export const hupai = (...args: unknown[]): void => {
 
     // 川麻枪杠, 则杠不收取点数
     if (is_chuanma())
-        chuanma_gangs.not_over = null;
+        chuanma_gangs.not_over.length = 0;
 
     if (type === undefined)
         type = false;
@@ -1182,29 +1183,35 @@ export const huangpai = (): void => {
                     huled[seat] ? 0 : calcSudianChuanma(calcFanChuanma(seat as Seat, false, true)));
                 const flower_pig_deltas = calcFlowerPigDeltas(huazhu, huled, possible_points);
                 for (let payer = 0; payer < base_info.player_cnt; payer++)
-                    delta_scores[payer] += flower_pig_deltas[payer].reduce((sum, value) => sum + value, 0);
+                    for (let recipient = 0; recipient < base_info.player_cnt; recipient++) {
+                        const amount = flower_pig_deltas[payer][recipient];
+                        if (amount < 0)
+                            recordTransfer(-amount, payer as Seat, recipient as Seat, 'flowerPig');
+                    }
                 if (ting_cnt !== 0 && no_ting_cnt !== 0) {
                     for (let seat = 0; seat < base_info.player_cnt; seat++) {
                         for (let tmp_seat = 0; tmp_seat < base_info.player_cnt; tmp_seat++) {
                             if (huled[seat] || huled[tmp_seat] || tmp_seat === seat || huazhu[tmp_seat])
                                 continue;
-                            if (!ting_info[tmp_seat].tingpai && ting_info[seat].tingpai) {
-                                const points = calcSudianChuanma(calcFanChuanma(seat as Seat, false, true));
-                                delta_scores[seat] += points;
-                                delta_scores[tmp_seat] -= points;
-                            }
+                            if (!ting_info[tmp_seat].tingpai && ting_info[seat].tingpai)
+                                recordTransfer(
+                                    calcSudianChuanma(calcFanChuanma(seat as Seat, false, true)),
+                                    tmp_seat as Seat, seat as Seat, 'noten',
+                                );
                         }
                     }
                 }
             } else if (ting_cnt !== 0 && no_ting_cnt !== 0) {
                 const fafu = get_fafu(ting_cnt, no_ting_cnt);
-                for (let seat = 0; seat < base_info.player_cnt; seat++) {
-                    if (huled[seat])
+                // 每名未听者向每名听牌者支付 fafu/ting_cnt; 等价于原“未听付 fafu、听牌按人数均分”。
+                for (let noten = 0; noten < base_info.player_cnt; noten++) {
+                    if (huled[noten] || ting_info[noten].tingpai)
                         continue;
-                    if (ting_info[seat].tingpai) // 幻境传说: 命运卡1
-                        delta_scores[seat] += fafu * no_ting_cnt / ting_cnt * times;
-                    else
-                        delta_scores[seat] -= fafu * times;
+                    for (let ting = 0; ting < base_info.player_cnt; ting++) {
+                        if (huled[ting] || !ting_info[ting].tingpai)
+                            continue;
+                        recordTransfer(fafu * times / ting_cnt, noten as Seat, ting as Seat, 'noten'); // 幻境传说: 命运卡1
+                    }
                 }
             }
         }
@@ -1562,7 +1569,7 @@ export const roundBegin = (): void => {
 export const roundEnd = (): void => {
     if (all_data.cur_actions.length === 0)
         return;
-    if (is_chuanma() && chuanma_gangs.not_over && getLstAction().name !== 'RecordNoTile' && getLstAction().name !== 'RecordHuleXueZhanEnd')
+    if (is_chuanma() && chuanma_gangs.not_over.length > 0 && getLstAction().name !== 'RecordNoTile' && getLstAction().name !== 'RecordHuleXueZhanEnd')
         calcGangPoint(true);
 
     all_data.all_actions.push(all_data.cur_actions.slice());

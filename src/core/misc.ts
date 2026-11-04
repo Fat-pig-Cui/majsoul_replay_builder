@@ -158,7 +158,7 @@ export const get_fafu = (ting_cnt: number, no_ting_cnt: number): number => {
             return typeof fafu_2ting == 'number' ? fafu_2ting : no_ting_cnt === 1 ? 2000 : 1500;
 // 三个玩家听牌的罚符, 默认为段位规则: 3000
         case 3:
-            return typeof fafu_3ting == 'number' ? fafu_3ting : 1000;
+            return typeof fafu_3ting == 'number' ? fafu_3ting : 3000;
         default:
             return 0;
     }

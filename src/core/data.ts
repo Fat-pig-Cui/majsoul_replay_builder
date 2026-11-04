@@ -124,7 +124,7 @@ export const muyu_info: MuyuInfo = {id: 0, seat: 0, count: 0, count_max: 5};
 export const gaps: Gaps = [0, 0, 0, 0];
 
 // 川麻: 开杠刮风下雨
-export const chuanma_gangs: ChuanmaGangs = {over: [], not_over: null};
+export const chuanma_gangs: ChuanmaGangs = {over: [], not_over: []};
 
 // 幻境传说: 命运卡3(厄运沙漏): 各家立直后舍牌数量
 export const spell_hourglass: Players_Number = [0, 0];
