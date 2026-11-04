@@ -11,12 +11,6 @@ const [scriptPath, runtimePath, seed] = process.argv.slice(2);
 // 核心的宿主能力由 core/offline-adapter.ts 的默认值提供（编辑功能开启、桌面 UI 不活动）；
 // 这里不再注入 view/editFunction 全局变量。window 仅为兼容旧自制脚本对浏览器的假设。
 globalThis.window = globalThis;
-let state = Number(seed);
-Math.random = () => {
-    state = Math.imul(state ^ (state >>> 15), 1 | state);
-    state ^= state + Math.imul(state ^ (state >>> 7), 61 | state);
-    return ((state ^ (state >>> 14)) >>> 0) / 4294967296;
-};
 
 // 核心用 console 报告不合规输入（牌数、牌山、切牌不存在等），收集起来交给父进程。
 const diagnostics = [];
@@ -50,6 +44,10 @@ const finish = (payload, code) => {
 try {
     const runtimeUrl = pathToFileURL(runtimePath);
     await import(runtimeUrl.href);
+    // 显式种子注入：核心使用 core/rng.ts；旧脚本若仍调用 Math.random，也共享同一序列。
+    const rng = await import(new URL('./core/rng.js', runtimeUrl).href);
+    rng.seedRng(Number(seed));
+    Math.random = rng.random;
     // 与 offline.js 共享同一模块实例，只读取庄家座位用于报错。
     ({base_info: baseInfo} = await import(new URL('./core/data.js', runtimeUrl).href));
     const result = vm.runInThisContext(fs.readFileSync(scriptPath, 'utf8'), {filename: SCRIPT_FILENAME});

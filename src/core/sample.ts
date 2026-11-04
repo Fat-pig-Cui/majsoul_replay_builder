@@ -9,7 +9,8 @@ import {all_data, base_info, begin_tiles} from "./data";
 import {gameBegin, huangpai, hupai, liuju, mingpai, mopai, qiepai, randomPaishan, roundEnd, zimingpai} from "./core";
 import {moqieLiqi, normalMoqie} from "./simplifyFunction";
 import {isEqualTile, separate} from "./exportedUtils";
-import {errRoundInfo, randomCmp} from "./baseUtils";
+import {errRoundInfo} from "./baseUtils";
+import {shuffle} from "./rng";
 import {is_report_yakus} from "./misc";
 import {Constants} from "./constants";
 
@@ -175,7 +176,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
                 if (cnt[tile] < 0)
                     console.warn(errRoundInfo() + `${4 - cnt[tile]} 个 ${tile}`);
             }
-            remain_tiles.sort(randomCmp);
+            shuffle(remain_tiles);
 
             for (let seat = 0; seat < base_info.player_cnt; seat++) {
                 const num = base_info.ju === seat ? Constants.QIN_TILE_NUM : Constants.XIAN_TILE_NUM;

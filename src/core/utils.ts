@@ -18,6 +18,7 @@ import {calcTingpai, getLstAction, isEqualTile} from "./exportedUtils";
 import {simplify} from "./baseUtils";
 import {Constants} from "./constants";
 import {host} from "./offline-adapter";
+import {random} from "./rng";
 
 /**
  * 获取当前模式各种牌的数量分布
@@ -271,7 +272,7 @@ export const updateMuyu = (): void => {
             muyu_info.seat = parseInt(muyu.seats[0]) as Seat;
             muyu.seats = muyu.seats.substring(1) as MuyuSeats;
         } else
-            muyu_info.seat = Math.floor(Math.random() * base_info.player_cnt) as Seat;
+            muyu_info.seat = Math.floor(random() * base_info.player_cnt) as Seat;
         for (let i = 0; i < base_info.player_cnt; i++)
             muyu.times[i] = 1;
         muyu.times[muyu_info.seat]++;

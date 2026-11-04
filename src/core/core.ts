@@ -29,7 +29,7 @@ import {
 } from "./utils";
 import {
     allEqualTiles, cmp, errRoundInfo, inTiles, isAwaitingIndex, isBeishuiType, isHuazhu,
-    isTile, isValidSeat, randomCmp, simplify
+    isTile, isValidSeat, simplify
 } from "./baseUtils";
 import {
     addAnGangAddGang, addBaBei, addChiPengGang, addCuohu, endHule, addDealTile, addDiscardTile, addFillAwaitingTiles,
@@ -43,6 +43,7 @@ import {calcFlowerPigDeltas} from "./chuanmaSettlement";
 import {editOffline, host} from "./offline-adapter";
 import {Constants} from "./constants";
 import {resetReplayState, resetRoundState} from "./state";
+import {random, shuffle} from "./rng";
 import {recordTransfer} from "./settlement";
 
 /**
@@ -111,7 +112,7 @@ export const randomPaishan = (ps_head: string = '', ps_tail: string = ''): void 
         for (let i = 0; i < cnt[tile + Constants.SPT_SUFFIX]; i++)
             remain_tiles.push(tile + Constants.SPT_SUFFIX as Tile);
     }
-    remain_tiles.sort(randomCmp);
+    shuffle(remain_tiles);
 
     for (const para_tile of para_tiles)
         randomize(para_tile);
@@ -1533,7 +1534,7 @@ export const roundBegin = (): void => {
                 begin_len++;
                 random_tiles[seat].push(is_tianming() ? tile[0] + tile[1] as Tile : tile);
             }
-        random_tiles[seat].sort(randomCmp);
+        shuffle(random_tiles[seat]);
     }
     if (has_integrity && begin_len + paishan.length <= Constants.PAISHAN_MAX_LEN) {
         is_sha256 = true;
@@ -1555,7 +1556,7 @@ export const roundBegin = (): void => {
     const hash_len = is_sha256 ? 64 : 32;
     let fake_hash_code = '';
     for (let i = 0; i < hash_len; i++)
-        fake_hash_code += hash_code_set[Math.floor(hash_code_set.length * Math.random())];
+        fake_hash_code += hash_code_set[Math.floor(hash_code_set.length * random())];
 
     addNewRound(left_cnt, fake_hash_code, opens, is_sha256);
 
