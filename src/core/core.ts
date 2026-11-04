@@ -17,7 +17,7 @@ import {
     is_baogang, is_begin_open, is_beishuizhizhan, is_chuanma, is_cuohupeida, is_dora3, is_dora_jifan, is_fufenliqi,
     is_guobiao, is_guobiao_lianzhuang, is_hunzhiyiji, is_mingjing, is_muyu, is_openhand,
     is_report_yakus, is_ronghuzhahu, is_sanxiangliuju, is_tianming, is_toutiao, is_wanxiangxiuluo, is_xueliu,
-    is_xuezhandaodi, is_yongchang, is_zhanxing, no_liujumanguan, no_zimosun, scale_points
+    is_xuezhandaodi, is_yongchang, is_zhanxing, no_zimosun, scale_points
 } from "./misc";
 import {
     separate, separateWithParam, judgeTile, getLstAction, isEqualTile, calcHupai, calcTingpai, getLeftTileCnt
@@ -42,6 +42,7 @@ import {calcGangPoint} from "./activityFunction";
 import {calcFlowerPigDeltas} from "./chuanmaSettlement";
 import {editOffline, host} from "./offline-adapter";
 import {Constants} from "./constants";
+import {resetReplayState, resetRoundState} from "./state";
 
 /**
  * 初始化必要变量
@@ -51,39 +52,7 @@ export const clearProject = (): void => {
         throw new Error('clearProject: 请退出当前牌谱后再载入自制牌谱');
 
     game_begin_once = round_begin_once = true;
-    for (let seat = 0; seat < 4; seat++) {
-        player_datas[seat] = {
-            nickname: `电脑${seat}`,
-            avatar_id: 400101,
-            title: 600001,
-            avatar_frame: 0,
-            verified: 0,
-            views: []
-        };
-        begin_tiles[seat] = '';
-        player_tiles[seat] = [];
-        discard_tiles[seat] = [];
-        deal_tiles[seat] = [];
-        muyu.times[seat] = 1;
-    }
-
-    config.category = 1;
-    config.meta = {mode_id: 0};
-    config.mode = {mode: 1, detail_rule: {}};
-
-    muyu.seats = '';
-    paishan.length = 0;
-    base_info.chang = base_info.ju = base_info.ben = base_info.liqibang = base_info.benchangbang = base_info.lianzhuang_cnt = 0;
-    base_info.liqi_need = base_info.draw_type = base_info.lst_draw_type = 1;
-    base_info.baogang_seat = base_info.first_hu_seat = -1;
-    base_info.base_point = 25000;
-    base_info.all_tile_nums = {};
-
-    all_data.all_actions = [];
-    all_data.xun = [];
-    all_data.player_datas = player_datas;
-    all_data.config = config;
-    all_data.players = [null, null];
+    resetReplayState();
 };
 
 /**
@@ -1491,43 +1460,7 @@ export const roundBegin = (): void => {
     if (!round_begin_once)
         return;
 
-    for (let seat = 0; seat < base_info.player_cnt; seat++) {
-        fulu[seat] = [];
-        baopai[seat] = [];
-        xun[seat] = [];
-        shoumoqie[seat] = [];
-        huled[seat] = false;
-        sigang_bao[seat] = false;
-        cuohu[seat] = false;
-        zhenting.tongxun[0][seat] = false;
-        zhenting.tongxun[1][seat] = false;
-        zhenting.liqi[0][seat] = false;
-        zhenting.liqi[1][seat] = false;
-        zhenting.shezhang[seat] = false;
-        zhenting.result[seat] = false;
-        gaps[seat] = 0;
-        delta_scores[seat] = 0;
-        spell_hourglass[seat] = 0;
-        muyu.times[seat] = 1;
-        mingpais[seat] = {};
-        paihe[seat] = {liujumanguan: !no_liujumanguan(), tiles: []};
-        liqi_info[seat] = {liqi: 0, yifa: 1, kai: false};
-        hunzhiyiji_info[seat] = {seat: seat as Seat, liqi: 0, continue_deal_count: 0, overload: false};
-        yongchang_data[seat] = {seat: seat as Seat, moqie_count: 0, moqie_bonus: 0, shouqie_count: 0, shouqie_bonus: 0};
-    }
-    muyu_info.id = muyu_info.seat = muyu_info.count = 0;
-    lst_liqi.valid = false;
-    chuanma_gangs.over = [];
-    chuanma_gangs.not_over = null;
-    dora_cnt.cnt = dora_cnt.li_cnt = is_dora3() || is_muyu() ? 3 : 1;
-    dora_cnt.lastype = dora_cnt.bonus = 0;
-    hules_history.length = 0;
-    base_info.first_hu_seat = -1;
-    base_info.benchangbang = base_info.ben;
-    base_info.lst_draw_type = base_info.draw_type = 1;
-    base_info.baogang_seat = -1;
-
-    awaiting_tiles.length = 0;
+    resetRoundState();
 
     dora_indicator[0].length = dora_indicator[1].length = 0;
     for (let i = 0; i < 5; i++) {

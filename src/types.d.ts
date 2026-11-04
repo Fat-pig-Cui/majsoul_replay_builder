@@ -424,6 +424,50 @@ type AllData = {
     cur_actions: Action[];
 };
 
+/**
+ * 全部可变对局状态的兼容视图（data.ts 的 `gameState`）。
+ *
+ * 迁移期各模块仍直接导入 `player_tiles` 等别名；这些别名和本对象的字段指向同一批
+ * 数组/对象。后续阶段可以逐步改为把 `GameState` 作为显式参数传入纯函数。
+ */
+type GameState = {
+    player_datas: PlayerDatas;
+    begin_tiles: Players_String;
+    player_tiles: Players_TileArray;
+    all_data: AllData;
+    base_info: BaseInfo;
+    config: Config;
+    paishan: Tile[];
+    scores: Players_Number;
+    delta_scores: Players_Number;
+    discard_tiles: Players_TileMoqieArray;
+    deal_tiles: Players_TileMoqieArray;
+    fulu: Fulu;
+    paihe: Paihe;
+    liqi_info: LiqiInfo;
+    lst_liqi: LstLiqi;
+    dora_indicator: DoraIndicator;
+    dora_cnt: DoraCnt;
+    hules_history: HuleInfo[];
+    huled: Players_Boolean;
+    baopai: Baopai;
+    xun: Players_NumberArray;
+    sigang_bao: Players_Boolean;
+    mingpais: [TileNum, TileNum, TileNum?, TileNum?];
+    muyu: Muyu;
+    muyu_info: MuyuInfo;
+    gaps: Gaps;
+    chuanma_gangs: ChuanmaGangs;
+    spell_hourglass: Players_Number;
+    awaiting_tiles: [Tile?, Tile?, Tile?];
+    shoumoqie: Players_BooleanArray;
+    yongchang_data: YongChangData;
+    hunzhiyiji_info: HunzhiyijiInfo;
+    cuohu: Players_Boolean;
+    zhenting: ZhenTing;
+    views_pool: { [p: number]: number[] };
+};
+
 // ============================================================================
 // sample.ts：截图牌谱与天凤牌谱输入
 // ============================================================================

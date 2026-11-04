@@ -173,3 +173,16 @@ export const zhenting: ZhenTing = {
 
 // 回放用装扮随机池, 键是 slot, 值是对应的装扮id数组
 export const views_pool: { [p: number]: number[] } = {};
+
+/**
+ * 全部可变对局状态的兼容视图。字段与上方导出别名指向同一批对象；
+ * 迁移期函数仍直接导入别名，后续可逐步改为显式接收 GameState。
+ */
+export const gameState: GameState = {
+    player_datas, begin_tiles, player_tiles, all_data, base_info, config,
+    paishan, scores, delta_scores, discard_tiles, deal_tiles, fulu, paihe,
+    liqi_info, lst_liqi, dora_indicator, dora_cnt, hules_history, huled,
+    baopai, xun, sigang_bao, mingpais, muyu, muyu_info, gaps, chuanma_gangs,
+    spell_hourglass, awaiting_tiles, shoumoqie, yongchang_data,
+    hunzhiyiji_info, cuohu, zhenting, views_pool,
+};
