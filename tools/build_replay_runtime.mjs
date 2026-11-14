@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
@@ -8,10 +9,45 @@ import ts from 'typescript';
 export const toolsRoot = path.dirname(fileURLToPath(import.meta.url));
 export const repositoryRoot = path.dirname(toolsRoot);
 export const runtimeRoot = path.join(toolsRoot, '.generated', 'replay-editor');
+const manifestPath = path.join(runtimeRoot, '.build-manifest.json');
 
 const require = createRequire(import.meta.url);
 const TSC_PATH = path.join(path.dirname(require.resolve('typescript')), 'tsc.js');
 const TSCONFIG_PATH = path.join(repositoryRoot, 'third_party', 'replay-editor', 'tsconfig.json');
+
+const sourceFiles = () => ['offline.ts', ...fs.readdirSync(path.join(repositoryRoot, 'third_party', 'replay-editor', 'core'))
+    .filter(name => name.endsWith('.ts')).map(name => `core/${name}`)];
+
+const buildFingerprint = files => {
+    const hash = crypto.createHash('sha256');
+    hash.update(`typescript:${ts.version}\n`);
+    hash.update('target:ES2022,module:ES2022\n');
+    for (const relative of ['tsconfig.json', 'types.d.ts', ...files]) {
+        const absolute = path.join(repositoryRoot, 'third_party', 'replay-editor', relative);
+        hash.update(relative);
+        hash.update('\0');
+        hash.update(fs.readFileSync(absolute));
+        hash.update('\0');
+    }
+    return hash.digest('hex');
+};
+
+const readManifest = () => {
+    try {
+        return JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    } catch {
+        return undefined;
+    }
+};
+
+const cacheIsValid = (manifest, fingerprint, files) => {
+    if (!manifest || manifest.fingerprint !== fingerprint || manifest.files?.length !== files.length)
+        return false;
+    return files.every(relative => {
+        const target = path.join(runtimeRoot, relative.replace(/\.ts$/, '.js'));
+        return fs.existsSync(target);
+    });
+};
 
 /** 在转译前运行 TypeScript 类型检查；失败时抛出带路径的错误。 */
 export function typeCheckRuntime() {
@@ -23,10 +59,13 @@ export function typeCheckRuntime() {
 }
 
 export function buildRuntime() {
-    typeCheckRuntime();
     const sourceRoot = path.join(repositoryRoot, 'third_party', 'replay-editor');
-    const files = ['offline.ts', ...fs.readdirSync(path.join(sourceRoot, 'core'))
-        .filter(name => name.endsWith('.ts')).map(name => `core/${name}`)];
+    const files = sourceFiles();
+    const fingerprint = buildFingerprint(files);
+    if (cacheIsValid(readManifest(), fingerprint, files))
+        return files.length;
+
+    typeCheckRuntime();
     for (const relative of files) {
         const source = fs.readFileSync(path.join(sourceRoot, relative), 'utf8');
         const result = ts.transpileModule(source, {
@@ -45,6 +84,9 @@ export function buildRuntime() {
         fs.writeFileSync(temporary, code);
         fs.renameSync(temporary, target);
     }
+    const manifestTmp = `${manifestPath}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(manifestTmp, JSON.stringify({version: 1, fingerprint, files}, null, 2) + '\n');
+    fs.renameSync(manifestTmp, manifestPath);
     return files.length;
 }
 

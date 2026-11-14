@@ -43,8 +43,8 @@ import {calcFlowerPigDeltas} from "./chuanmaSettlement";
 import {editOffline, host} from "./offline-adapter";
 import {Constants} from "./constants";
 import {initializeReplayState, resetReplayState, resetRoundState} from "./state";
+import {recordTransfer, recordTransferTo} from "./settlement";
 import {random, shuffle} from "./rng";
-import {recordTransfer} from "./settlement";
 import {advanceRoundNumber, commitFinishedRound} from "./round";
 
 /**
@@ -981,10 +981,8 @@ export const hupai = (...args: unknown[]): void => {
         if (is_guobiao() && is_cuohupeida() && host.editFunction && ret[0].cuohu) {
             const old_scores = scores.slice() as Players_Number;
             for (let seat = 0; seat < base_info.player_cnt; seat++)
-                if (seat === seats[0])
-                    delta_scores[seat] = -3 * cuohu_points() * scale_points();
-                else
-                    delta_scores[seat] = cuohu_points() * scale_points();
+                if (seat !== seats[0])
+                    recordTransfer(cuohu_points() * scale_points(), seats[0], seat as Seat, 'penalty');
             for (let seat = 0; seat < base_info.player_cnt; seat++)
                 scores[seat] += delta_scores[seat];
 
@@ -1158,7 +1156,7 @@ export const huangpai = (): void => {
             if (!paihe[seat].liujumanguan || huled[seat])
                 continue;
 
-            const cur_delta_scores: Players_Number = [0, 0];
+            const cur_delta_scores: Players_Number = Array(base_info.player_cnt).fill(0) as Players_Number;
             for (let seat = 0; seat < base_info.player_cnt; seat++)
                 cur_delta_scores[seat] = 0;
             const score = calcScore(seat, cur_delta_scores as Players_Number);
@@ -1259,12 +1257,10 @@ export const huangpai = (): void => {
                 continue;
             // 幻境传说: 命运卡1
             if (seat === base_info.ju || tmp_seat === base_info.ju) {
-                cur_delta_scores[tmp_seat] -= 4000 * times;
-                cur_delta_scores[seat] += 4000 * times;
+                recordTransferTo(cur_delta_scores, 4000 * times, tmp_seat as Seat, seat, 'other');
                 score += 4000 * times;
             } else {
-                cur_delta_scores[tmp_seat] -= 2000 * times;
-                cur_delta_scores[seat] += 2000 * times;
+                recordTransferTo(cur_delta_scores, 2000 * times, tmp_seat as Seat, seat, 'other');
                 score += 2000 * times;
             }
         }
@@ -1274,12 +1270,10 @@ export const huangpai = (): void => {
                 if (seat === tmp_seat || huled[tmp_seat])
                     continue;
                 if (seat === base_info.ju) {
-                    cur_delta_scores[tmp_seat] -= base_points * 2;
-                    cur_delta_scores[seat] += base_points * 2;
+                    recordTransferTo(cur_delta_scores, base_points * 2, tmp_seat as Seat, seat, 'other');
                     score += base_points * 2;
                 } else {
-                    cur_delta_scores[tmp_seat] -= base_points;
-                    cur_delta_scores[seat] += base_points;
+                    recordTransferTo(cur_delta_scores, base_points, tmp_seat as Seat, seat, 'other');
                     score += base_points;
                 }
             }

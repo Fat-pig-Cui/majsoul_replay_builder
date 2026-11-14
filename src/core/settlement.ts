@@ -57,13 +57,24 @@ export const recordTransfer = (
     to: Seat,
     reason: SettlementReason = 'other',
 ): void => {
+    recordTransferTo(delta_scores, amount, from, to, reason);
+};
+
+/** 记录一笔转账到指定的临时结算向量，并同步写入台账。 */
+export const recordTransferTo = (
+    target: Players_Number,
+    amount: number,
+    from: Seat,
+    to: Seat,
+    reason: SettlementReason = 'other',
+): void => {
     if (!Number.isFinite(amount))
         throw new Error(`结算金额不是有限数: ${amount} (${reason})`);
     if (amount === 0)
         return;
     ledger.push({from, to, amount, reason});
-    delta_scores[from] -= amount;
-    delta_scores[to] += amount;
+    target[from] -= amount;
+    target[to] += amount;
 };
 
 /** 记录一笔来自牌桌的点数（立直棒/供托）并写入 delta_scores。 */
