@@ -137,7 +137,8 @@ type ConfigDetailRule = {
     [key: string]: any;
 };
 
-type Config = {
+/** `setConfig()` 的入参：所有字段都可省略，缺省时保留当前值。 */
+type ConfigInput = {
     /** 对局类别。 */
     category?: number;
     /** 模式元数据，如 `{mode_id}`。 */
@@ -147,6 +148,16 @@ type Config = {
         mode?: number;
         /** 模式细则开关字典。 */
         detail_rule?: ConfigDetailRule;
+    };
+};
+
+/** 运行时规则配置。data.ts 初始化和 clearProject() 都会写入完整的 mode 与 detail_rule。 */
+type Config = {
+    category: number;
+    meta: { mode_id?: number };
+    mode: {
+        mode: number;
+        detail_rule: ConfigDetailRule;
     };
 };
 
@@ -418,7 +429,8 @@ type ScoresInfo = {
 type AllData = {
     all_actions: Action[][];
     xun: Players_NumberArray[];
-    config: Config;
+    /** 初始为 null，clearProject()/initializeReplayState() 后指向 config。 */
+    config: Config | null;
     player_datas: PlayerDatas;
     players: Players;
     cur_actions: Action[];

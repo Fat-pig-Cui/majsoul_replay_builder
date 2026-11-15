@@ -150,7 +150,7 @@ export const initializeReplayState = (): void => {
     if (get_field_spell_mode(3) === 2)
         state.base_info.liqi_need = 2;
 
-    [state.base_info.chang, state.base_info.ju, state.base_info.ben, state.base_info.liqibang] = get_chang_ju_ben_num();
+    [state.base_info.chang, state.base_info.ju, state.base_info.ben, state.base_info.liqibang] = get_chang_ju_ben_num() as [Seat, Seat, number, number];
     if (!state.base_info.liqibang)
         state.base_info.liqibang = 0;
     state.base_info.lianzhuang_cnt = 0;

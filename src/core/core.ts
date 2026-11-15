@@ -123,9 +123,9 @@ export const randomPaishan = (ps_head: string = '', ps_tail: string = ''): void 
     // 补全玩家起手
     for (let seat = 0; seat < base_info.player_cnt; seat++) {
         while (tiles[seat].length < Constants.XIAN_TILE_NUM)
-            tiles[seat].push(remain_tiles.pop());
+            tiles[seat].push(remain_tiles.pop()!);
         if (seat === base_info.ju && tiles[seat].length < Constants.QIN_TILE_NUM)
-            tiles[seat].push(remain_tiles.pop());
+            tiles[seat].push(remain_tiles.pop()!);
     }
 
     // 回写
@@ -146,16 +146,16 @@ export const randomPaishan = (ps_head: string = '', ps_tail: string = ''): void 
         for (const i of tls.keys())
             if (['H', 'T'].includes(tls[i][0])) {
                 const index = remain_tiles.findIndex((tile: Tile) => judgeTile(tile, tls[i][0]));
-                tls[i] = index > -1 ? remain_tiles.splice(index, 1)[0] : remain_tiles.pop();
+                tls[i] = index > -1 ? remain_tiles.splice(index, 1)[0] : remain_tiles.pop()!;
             }
         for (const i of tls.keys())
             if (['Y', 'D', 'M', 'P', 'S'].includes(tls[i][0])) {
                 const index = remain_tiles.findIndex((tile: Tile) => judgeTile(tile, tls[i][0]));
-                tls[i] = index > -1 ? remain_tiles.splice(index, 1)[0] : remain_tiles.pop();
+                tls[i] = index > -1 ? remain_tiles.splice(index, 1)[0] : remain_tiles.pop()!;
             }
         for (const i of tls.keys())
             if (tls[i][0] === '.')
-                tls[i] = remain_tiles.pop();
+                tls[i] = remain_tiles.pop()!;
     }
 };
 
@@ -166,7 +166,7 @@ export const randomPaishan = (ps_head: string = '', ps_tail: string = ''): void 
  * - {AwaitingIndex} - 占星之战: 牌候选池中选择的牌位置, 后面会变为 AwaitingIndex 类型
  */
 export const mopai = (...args: unknown[]): void => {
-    let seat: Seat, tile: Tile, index: AwaitingIndex;
+    let seat!: Seat, tile!: Tile, index!: AwaitingIndex;
     // 参数预处理
     for (const arg of args)
         if (typeof arg == 'string') {
@@ -186,8 +186,8 @@ export const mopai = (...args: unknown[]): void => {
                 console.error(errRoundInfo() + `mopai: 不合规的 awaiting_index: ${arg[0]}`);
         }
 
-    let liqi: Liqi = null;
-    let hunzhiyiji_data: HunzhiyijiInfo_Player = null;
+    let liqi: Liqi = null!;
+    let hunzhiyiji_data: HunzhiyijiInfo_Player = null!;
 
     lstActionCompletion();
 
@@ -224,7 +224,7 @@ export const mopai = (...args: unknown[]): void => {
     if (tile === undefined && deal_tiles[seat].length > 0) {
         const tmp_tile = deal_tiles[seat].shift();
         if (tmp_tile !== '..')
-            tile = tmp_tile;
+            tile = tmp_tile!;
     }
 
     // 是否明牌
@@ -254,7 +254,7 @@ export const mopai = (...args: unknown[]): void => {
     if (tile !== undefined)
         draw_card = tile;
     else if (is_zhanxing())
-        draw_card = awaiting_tiles.splice(index, 1)[0];
+        draw_card = awaiting_tiles.splice(index, 1)[0]!;
     else if (base_info.draw_type === 0)
         draw_card = paishan[paishan.length - 1];
 
@@ -326,8 +326,8 @@ export const mopai = (...args: unknown[]): void => {
  * - {[BeishuiType]} - 背水之战: 立直类型, 有效值为 '[0]', '[1]', '[2]', 默认为普通立直, 需要配合 is_liqi 使用
  */
 export const qiepai = (...args: unknown[]): void => {
-    let seat: Seat, tile: Tile, is_liqi: boolean, anpai: 'anpai' | 'anpai_ignore_1000',
-        beishui_type: BeishuiType;
+    let seat!: Seat, tile!: Tile, is_liqi!: boolean, anpai!: 'anpai' | 'anpai_ignore_1000',
+        beishui_type!: BeishuiType;
     let is_kailiqi = false;
     // 参数预处理
     for (const arg of args)
@@ -371,7 +371,7 @@ export const qiepai = (...args: unknown[]): void => {
     if (tile === undefined && discard_tiles[seat].length > 0) {
         const tmp_tile = discard_tiles[seat].shift();
         if (tmp_tile !== '..')
-            tile = tmp_tile;
+            tile = tmp_tile!;
     }
     if (tile === undefined)
         tile = player_tiles[seat][player_tiles[seat].length - 1];
@@ -474,7 +474,7 @@ export const qiepai = (...args: unknown[]): void => {
  * - {boolean} - 川麻: 开杠刮风下雨是否击飞, 默认不击飞
  */
 export const mingpai = (...args: unknown[]): void => {
-    let seat: Seat, tiles: Tile[], jifei: boolean;
+    let seat!: Seat, tiles!: Tile[], jifei!: boolean;
     // 参数预处理
     for (const arg of args)
         if (typeof arg == 'number') {
@@ -544,7 +544,7 @@ export const mingpai = (...args: unknown[]): void => {
         for (const tile of tiles)
             tile_states.push(eraseMingpai(seat, tile));
 
-    let type: ChiPengGangType, tiles_from: Seat[], fulu_tiles: Tile[];
+    let type!: ChiPengGangType, tiles_from!: Seat[], fulu_tiles!: Tile[];
     if (!isEqualTile(tiles[0], tile)) { // 吃
         type = 0;
         tiles_from = [seat, seat, from];
@@ -691,7 +691,7 @@ export const mingpai = (...args: unknown[]): void => {
  * - {boolean} - 川麻: 开杠刮风下雨是否击飞, 默认不击飞
  */
 export const zimingpai = (...args: unknown[]): void => {
-    let seat: Seat, tile: Tile, type: ZiMingInputType, jifei: boolean;
+    let seat!: Seat, tile!: Tile, type!: ZiMingInputType, jifei!: boolean;
     // 参数预处理
     for (const arg of args)
         if (['babei', 'angang', 'jiagang', 'baxi'].includes(arg as string))
@@ -807,7 +807,7 @@ export const zimingpai = (...args: unknown[]): void => {
         } else {
             if (is_begin_open())
                 tile_states.push(eraseMingpai(seat, tile));
-            let index: number;
+            let index!: number;
             for (const f of fulu[seat])
                 if (isEqualTile(f.tile[0], tile) && f.type === 1) {
                     f.type = 2;
@@ -901,7 +901,7 @@ export const zimingpai = (...args: unknown[]): void => {
  * - {boolean} - 修罗/川麻: 是否为最终和牌, 默认为中途和牌
  */
 export const hupai = (...args: unknown[]): void => {
-    let seats: Seat[], type: boolean;
+    let seats!: Seat[], type!: boolean;
     // 参数预处理
     for (const arg of args)
         if (typeof arg == 'number') {
@@ -1291,7 +1291,7 @@ export const huangpai = (): void => {
 export const liuju = (liuju_type?: LiujuType): void => {
     const all_liuju = [jiuZhongJiuPai, siFengLianDa, siGangSanLe, siJiaLiZhi, sanJiaHuLe];
     const seat = getLstAction().data.seat;
-    let type: LiujuType, tiles: Tile[];
+    let type!: LiujuType, tiles!: Tile[];
 
     const allplayertiles = ['', '', '', ''];
     for (let seat = 0; seat < base_info.player_cnt; seat++)
@@ -1321,7 +1321,8 @@ export const liuju = (liuju_type?: LiujuType): void => {
 
     // 九种九牌
     function jiuZhongJiuPai(): void {
-        const has_tile: boolean[] = [];
+        // 以牌编码为键；保持原来的数组对象，避免改变运行时形状。
+        const has_tile = [] as unknown as Record<string, boolean>;
         let type_num = 0;
         for (const tile of player_tiles[seat])
             if (Constants.YAOJIU_TILE.includes(simplify(tile)) && !has_tile[simplify(tile)]) {
@@ -1419,10 +1420,10 @@ export const roundBegin = (): void => {
         for (let i = 0; i < 3; i++)
             for (let seat = 0; seat < base_info.player_cnt; seat++)
                 for (let k = 0; k < 4; k++)
-                    tiles[seat].push(paishan.shift());
+                    tiles[seat].push(paishan.shift()!);
         for (let seat = 0; seat < base_info.player_cnt; seat++)
-            tiles[seat].push(paishan.shift());
-        tiles[0].push(paishan.shift());
+            tiles[seat].push(paishan.shift()!);
+        tiles[0].push(paishan.shift()!);
 
         tiles.push(...tiles.splice(0, base_info.ju));
     }
@@ -1538,7 +1539,7 @@ export const gameEnd = (): void => {
         return 0;
     };
 
-    const players: Players = [null, null];
+    const players = [null, null] as unknown as Player_Player[];
     for (let seat = 0; seat < base_info.player_cnt; seat++)
         players[seat] = {
             seat: seat as Seat,

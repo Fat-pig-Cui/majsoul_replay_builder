@@ -89,7 +89,7 @@ export class Constants {
      *
      * 数组长度为37
      */
-    public static readonly NXT2 = {
+    public static readonly NXT2: Readonly<Record<string, Tile>> = {
         '1m': '2m',
         '2m': '3m',
         '3m': '4m',
@@ -134,7 +134,7 @@ export class Constants {
      *
      * 数组长度35
      */
-    public static readonly DORA_NXT = {
+    public static readonly DORA_NXT: Readonly<Record<string, Tile>> = {
         '1m': '2m',
         '2m': '3m',
         '3m': '4m',

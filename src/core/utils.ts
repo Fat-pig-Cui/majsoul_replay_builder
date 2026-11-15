@@ -174,7 +174,7 @@ export const getAllTingpai = (): { seat: number, tingpais1: { tile: string }[] }
         if (tingpais1.length > 0)
             tingpai.push({seat: seat, tingpais1: tingpais1});
     }
-    player_tiles[base_info.ju].push(lastile);
+    player_tiles[base_info.ju].push(lastile!);
     return tingpai;
 };
 
@@ -253,8 +253,8 @@ export const lstLiqi2Liqi = (type: boolean = false): Liqi => {
  * @param tile - 牌的种类
  */
 export const eraseMingpai = (seat: Seat, tile: Tile): boolean => {
-    if (mingpais[seat][tile] > 0) {
-        mingpais[seat][tile]--;
+    if (mingpais[seat]![tile] > 0) {
+        mingpais[seat]![tile]--;
         return true;
     }
     return false;

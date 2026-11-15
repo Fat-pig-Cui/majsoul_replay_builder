@@ -60,7 +60,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
         // 预处理
         (function () {
             // 解析 fulu 至 new_fulu
-            const json_fulus: string[][] = [json.fulu0, json.fulu1, json.fulu2, json.fulu3];
+            const json_fulus = [json.fulu0, json.fulu1, json.fulu2, json.fulu3] as string[][];
             for (let seat = 0; seat < base_info.player_cnt; seat++) {
                 for (const tmp_fulu of json_fulus[seat]) {
                     const tile_type: string = tmp_fulu[tmp_fulu.length - 1];
@@ -115,7 +115,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
             }
             // 解析 paihe 至 new_discard_tiles
             (function () {
-                const tmp_qiepai_set: string[] = [json.paihe0, json.paihe1, json.paihe2, json.paihe3];
+                const tmp_qiepai_set = [json.paihe0, json.paihe1, json.paihe2, json.paihe3] as string[];
                 const new_qiepai_set: string[][] = [[], [], [], []];
                 for (let seat = 0; seat < base_info.player_cnt; seat++) {
                     new_qiepai_set[seat] = separate_tiles(tmp_qiepai_set[seat]);
@@ -139,7 +139,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
                     if (tmp_fulu.type !== 'jiagang')
                         new_deal_tiles[seat].push(...tmp_fulu.own_tiles);
                     else
-                        new_deal_tiles[seat].push(tmp_fulu.ming_tile);
+                        new_deal_tiles[seat].push(tmp_fulu.ming_tile!);
             }
             for (let seat = 0; seat < base_info.player_cnt; seat++)
                 for (const discard_tile of new_discard_tiles[seat]) {
@@ -150,7 +150,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
                 }
             new_discard_tiles[base_info.ju].unshift(first_tile);
             for (let seat = 0; seat < base_info.player_cnt; seat++) {
-                new_deal_tiles[seat].push(...separate(json['tiles' + seat]));
+                new_deal_tiles[seat].push(...separate((json as Record<string, any>)['tiles' + seat]));
                 for (const tile of new_deal_tiles[seat])
                     cnt[tile]--;
             }
@@ -253,7 +253,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
                 let tile: Tile = new_discard_tiles[seat][0].tile;
                 if (!new_discard_tiles[seat][0].moqie || nxt_step === 'angang') {
                     if (new_deal_tiles[seat].length === 0)
-                        tile = remain_tiles.pop();
+                        tile = remain_tiles.pop()!;
                     else
                         tile = new_deal_tiles[seat].shift() as Tile;
                 }
@@ -263,8 +263,8 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
 
             // 先看其他家谁可以鸣主视角的牌, 再看主视角自己切什么牌
             function new_qiepai(): void {
-                const tile_info: NewTile = new_discard_tiles[seat].shift();
-                const para_tile: Tile = tile_info.moqie ? undefined : tile_info.tile;
+                const tile_info: NewTile = new_discard_tiles[seat].shift()!;
+                const para_tile: Tile | undefined = tile_info.moqie ? undefined : tile_info.tile;
                 const tile: Tile = tile_info.tile;
 
                 qiepai(seat, para_tile, tile_info.is_liqi);
@@ -275,7 +275,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
                     for (let i = seat + 1; i < seat + base_info.player_cnt; i++) {
                         const tmp_seat = i % base_info.player_cnt as Seat;
                         const tmp_fulu: NewFuluInfo = new_fulu[tmp_seat][0];
-                        if (tmp_fulu && tmp_fulu.type === op && tmp_fulu.from === seat && isEqualTile(tmp_fulu.ming_tile, tile)) {
+                        if (tmp_fulu && tmp_fulu.type === op && tmp_fulu.from === seat && isEqualTile(tmp_fulu.ming_tile!, tile)) {
                             nxt_step = op;
                             seat = tmp_seat as Seat;
                             return;
@@ -284,7 +284,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
 
                 const tmp_seat = (seat + 1) % base_info.player_cnt as Seat;
                 const tmp_fulu: NewFuluInfo = new_fulu[tmp_seat][0];
-                if (tmp_fulu && tmp_fulu.type === 'chi' && tmp_fulu.from === seat && isEqualTile(tmp_fulu.ming_tile, tile)) {
+                if (tmp_fulu && tmp_fulu.type === 'chi' && tmp_fulu.from === seat && isEqualTile(tmp_fulu.ming_tile!, tile)) {
                     nxt_step = 'chi';
                     seat = tmp_seat;
                     return;
@@ -295,7 +295,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
             }
 
             function new_mingpai(): void {
-                const tmp_fulu: NewFuluInfo = new_fulu[seat].shift();
+                const tmp_fulu: NewFuluInfo = new_fulu[seat].shift()!;
 
                 mingpai(seat, tmp_fulu.own_tiles.join(''));
 
@@ -306,7 +306,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
             }
 
             function new_zimingpai(): void {
-                const tmp_fulu: NewFuluInfo = new_fulu[seat].shift();
+                const tmp_fulu: NewFuluInfo = new_fulu[seat].shift()!;
 
                 zimingpai(seat, tmp_fulu.own_tiles[0], tmp_fulu.type);
 
@@ -317,7 +317,7 @@ export const setPlayGame = (jsons: RoundJson | RoundJson[]): void => {
             mopai(json.lst_mopai);
 
         if (json.end_mode === 1) {
-            if (json.hu_seat.length === 0)
+            if (json.hu_seat!.length === 0)
                 hupai();
             else
                 hupai(json.hu_seat);
@@ -343,7 +343,8 @@ export const tenhou2Majsoul = (json: TenhouJSON) => {
     const tmp_scores = log[0].shift() as number[];
     const biao_dora = log[0].shift() as number[];
     const li_dora = log[0].shift() as number[];
-    const dict = Constants.TOUHOU_DICT;
+    // 天凤数字编码 -> 牌编码；这里只按数字查表。
+    const dict = Constants.TOUHOU_DICT as Readonly<Record<number, Tile>>;
 
     // 起手
     const tiles: number[][] = [];
