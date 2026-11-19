@@ -163,6 +163,16 @@ export const addUnveilTile = (seat: Seat): void => {
     });
 };
 
+/** 强夺之战：记录下一局开始时各供牌玩家公开提交的牌组。 */
+export const addQiangduoSubmit = (submits: QiangduoSubmitInfo[]): void => {
+    pushAction('RecordSubmit', {submits});
+};
+
+/** 强夺之战：记录和牌玩家从供牌玩家处取走的牌。 */
+export const addQiangduoTake = (takes: QiangduoTakeInfo[]): void => {
+    pushAction('RecordTake', {takes});
+};
+
 /**
  * 胶水代码: 他家鸣牌(吃/碰/明杠)
  * @param seat - 鸣牌的玩家

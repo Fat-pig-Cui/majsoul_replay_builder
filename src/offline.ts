@@ -11,7 +11,7 @@ import {clearProject, randomPaishan, mopai, qiepai, mingpai, zimingpai, hupai, h
 
 import {setConfig, setDiscardTiles, setDealTiles, setPaishan, setRound, setScores} from './core/shortFunction';
 
-import {setMuyuSeats, huanpai, dingque, kaipai, kaipaiLock} from './core/activityFunction';
+import {setMuyuSeats, huanpai, dingque, kaipai, kaipaiLock, qiangduoSubmit, qiangduoTake} from './core/activityFunction';
 
 import {normalMoqie, moqieLiqi, comboMopai, mingQiepai, zimoHu, moqieLiuju} from './core/simplifyFunction';
 
@@ -44,6 +44,8 @@ import {demoGame, setPlayGame, tenhou2Majsoul, reportYaku, reportYaku_yiji} from
 (globalThis as any).dingque = dingque;
 (globalThis as any).kaipai = kaipai;
 (globalThis as any).kaipaiLock = kaipaiLock;
+(globalThis as any).qiangduoSubmit = qiangduoSubmit;
+(globalThis as any).qiangduoTake = qiangduoTake;
 (globalThis as any).setRound = setRound;
 (globalThis as any).getLeftTileCnt = getLeftTileCnt;
 (globalThis as any).normalMoqie = normalMoqie;

@@ -351,6 +351,15 @@ type ChangeTileInfo = (null | {
 /** 暗夜之战锁牌状态：0 未锁定、1 锁定、2 无人开牌。 */
 type LockState = 0 | 1 | 2;
 
+/** 强夺之战：上一局和牌后下一局的公开供牌分组。 */
+type QiangduoSubmitGroup = { count: number; tiles: Tile[] };
+
+/** 强夺之战：每名供牌玩家提交的牌组。 */
+type QiangduoSubmitInfo = { submit_seat: Seat; groups: QiangduoSubmitGroup[] };
+
+/** 强夺之战：和牌玩家从供牌玩家处取牌，count 与 tiles 保持一致。 */
+type QiangduoTakeInfo = { take_seat: Seat; from_seat: Seat; count: number; tiles: Tile[] };
+
 // ============================================================================
 // 胶水层动作与结算
 // ============================================================================

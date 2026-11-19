@@ -109,6 +109,14 @@ export const is_wanxiangxiuluo = (): boolean => config.mode.detail_rule.wanxiang
 // 是否为背水之战模式
 export const is_beishuizhizhan = (): boolean => config.mode.detail_rule.beishuizhizhan_mode;
 
+// 是否为强夺之战模式（官方活动场 54 使用 amusement_switches=19）
+export const is_qiangduozhizhan = (): boolean =>
+    config.mode.detail_rule.amusement_switches instanceof Array
+    && config.mode.detail_rule.amusement_switches.includes(19);
+
+// 是否为宝牌双刃模式（官方活动场 55）
+export const is_baopaishuangren = (): boolean => config.mode.detail_rule.baopaishuangren_mode === true;
+
 // 是否为下克上模式
 export const is_xiakeshang = (): boolean => config.mode.detail_rule.amusement_switches instanceof Array && config.mode.detail_rule.amusement_switches.includes(18);
 

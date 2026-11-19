@@ -10,7 +10,7 @@
 import {gameState} from "./data";
 import {
     get_chang_ju_ben_num, get_field_spell_mode, get_init_point, get_init_scores, get_liqi_need,
-    is_chuanma, is_dora3, is_guobiao, is_muyu, is_tianming, no_liujumanguan, scale_points,
+    is_baopaishuangren, is_chuanma, is_dora3, is_guobiao, is_muyu, is_tianming, no_liujumanguan, scale_points,
 } from "./misc";
 import {getTileNum} from "./utils";
 import {clearSettlementLedger} from "./settlement";
@@ -112,7 +112,7 @@ export const resetRoundState = (): void => {
     state.chuanma_gangs.over = [];
     state.chuanma_gangs.not_over = [];
     clearSettlementLedger();
-    state.dora_cnt.cnt = state.dora_cnt.li_cnt = is_dora3() || is_muyu() ? 3 : 1;
+    state.dora_cnt.cnt = state.dora_cnt.li_cnt = is_dora3() || is_muyu() || is_baopaishuangren() ? 3 : 1;
     state.dora_cnt.lastype = state.dora_cnt.bonus = 0;
     state.hules_history.length = 0;
     state.base_info.first_hu_seat = -1;
