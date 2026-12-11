@@ -167,6 +167,8 @@ export const initializeReplayState = (): void => {
             initPoint = 50000;
         else if (is_muyu())
             initPoint = 40000;
+        else if (is_baopaishuangren())
+            initPoint = 50000;
         else if (is_dora3())
             initPoint = 35000;
         else

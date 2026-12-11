@@ -11,7 +11,7 @@ import {
 } from "./data";
 import {
     get_aka_cnt, get_fanfu, get_field_spell_mode, is_chuanma, is_fufenliqi, is_guobiao, is_guobiao_huapai, is_mingjing,
-    is_qieshang, is_qingtianjing, is_wanxiangxiuluo, is_xiakeshang, no_composite_yakuman,
+    is_qieshang, is_qingtianjing, is_wanxiangxiuluo, is_xiakeshang, is_baopaishuangren, no_composite_yakuman,
     no_dora, no_gangdora, no_ganglidora, no_leijiyiman, no_lidora, no_zhenting, scale_points
 } from "./misc";
 import {calcTingpai, getLstAction, isEqualTile} from "./exportedUtils";
@@ -384,6 +384,17 @@ export const calcXiaKeShang = (): Players_Number => {
     return times;
 };
 
+// FanInfo.val 是 uint32；影牌记录正数张数，仅在合计时扣减。
+// 最低一番只作用于已有役的最终番数，不伪造宝牌明细。
+export const calcFanCount = (x: CalcFanRet): number => {
+    const val = x.fans.reduce((sum, fan) => sum + (fan.id === 810 ? -fan.val : fan.val), 0);
+    if (is_baopaishuangren() && !x.yiman) {
+        const hasYaku = x.fans.some(fan => ![31, 32, 33, 34, 810].includes(fan.id) && fan.val > 0);
+        return hasYaku ? Math.max(1, val) : 0;
+    }
+    return val;
+};
+
 /**
  * calcSudian 组 - 立直
  *
@@ -393,7 +404,7 @@ export const calcXiaKeShang = (): Players_Number => {
  */
 export const calcSudian = (x: CalcFanRet, type: number = 0): number => {
     const fanfu = get_fanfu();
-    const val = x.fans.reduce((sum, fan) => sum + fan.val, 0);
+    const val = calcFanCount(x);
     if (is_qingtianjing())
         return x.fu * Math.pow(2, val + 2);
 
