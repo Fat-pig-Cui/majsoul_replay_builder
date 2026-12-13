@@ -94,6 +94,12 @@ type Players_NumberArray = number[][];
 type Players_TileArray = Tile[][];
 type Players_TileMoqieArray = TileWithMoqie[][];
 
+/** 牌谱玩家资料中的单个装扮槽位。 */
+type PlayerView = {
+    slot: number;
+    item_id: number;
+};
+
 /** 牌谱玩家资料（`player_datas` 的元素）；字段来自 core.ts `clearProject()` 的赋值。 */
 type PlayerProfile = {
     nickname: string;
@@ -101,7 +107,7 @@ type PlayerProfile = {
     title: number;
     avatar_frame: number;
     verified: number;
-    views: number[];
+    views: PlayerView[];
 };
 
 /** 每名玩家的个人资料，未初始化时为 null。 */
