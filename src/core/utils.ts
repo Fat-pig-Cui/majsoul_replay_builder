@@ -14,10 +14,10 @@ import {
     is_qieshang, is_qingtianjing, is_wanxiangxiuluo, is_xiakeshang, is_baopaishuangren, no_composite_yakuman,
     no_dora, no_gangdora, no_ganglidora, no_leijiyiman, no_lidora, no_zhenting, scale_points
 } from "./misc";
-import {calcTingpai, getLstAction, isEqualTile} from "./exportedUtils";
-import {simplify} from "./baseUtils";
+import {calcTingpai, getLstAction, isEqualTile} from "./exported_utils";
+import {simplify} from "./base_utils";
 import {Constants} from "./constants";
-import {host} from "./offline-adapter";
+import {host} from "./offline_adapter";
 import {random} from "./rng";
 
 /**

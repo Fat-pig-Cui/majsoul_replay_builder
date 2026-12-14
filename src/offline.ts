@@ -9,14 +9,14 @@ import {player_datas, begin_tiles, player_tiles, all_data} from './core/data';
 
 import {clearProject, randomPaishan, mopai, qiepai, mingpai, zimingpai, hupai, huangpai, liuju} from './core/core';
 
-import {setConfig, setDiscardTiles, setDealTiles, setPaishan, setRound, setScores} from './core/shortFunction';
+import {setConfig, setDiscardTiles, setDealTiles, setPaishan, setRound, setScores} from './core/short_function';
 
-import {setMuyuSeats, huanpai, dingque, kaipai, kaipaiLock, qiangduoSubmit, qiangduoTake} from './core/activityFunction';
+import {setMuyuSeats, huanpai, dingque, kaipai, kaipaiLock, qiangduoSubmit, qiangduoTake} from './core/activity_function';
 
-import {normalMoqie, moqieLiqi, comboMopai, mingQiepai, zimoHu, moqieLiuju} from './core/simplifyFunction';
+import {normalMoqie, moqieLiqi, comboMopai, mingQiepai, zimoHu, moqieLiuju} from './core/simplify_function';
 
-import {getLeftTileCnt, judgeTile, isEqualTile} from "./core/exportedUtils";
-import {separate, calcHupai, calcTingpai, getLstAction} from './core/exportedUtils';
+import {getLeftTileCnt, judgeTile, isEqualTile} from "./core/exported_utils";
+import {separate, calcHupai, calcTingpai, getLstAction} from './core/exported_utils';
 
 import {demoGame, setPlayGame, tenhou2Majsoul, reportYaku, reportYaku_yiji} from "./core/sample";
 

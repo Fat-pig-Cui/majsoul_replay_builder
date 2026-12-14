@@ -10,7 +10,7 @@ import {
     player_tiles, all_data, base_info
 } from "./data";
 import {is_chuanma, is_hunzhiyiji, is_muyu, is_xiakeshang, is_yongchang, is_zhanxing} from "./misc";
-import {calcTingpai, getLeftTileCnt, getLstAction} from "./exportedUtils";
+import {calcTingpai, getLeftTileCnt, getLstAction} from "./exported_utils";
 import {calcDoras, calcXiaKeShang, calcXun, getAllTingpai} from "./utils";
 
 /**

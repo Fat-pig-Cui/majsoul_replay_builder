@@ -21,7 +21,7 @@ import {
 } from "./misc";
 import {
     separate, separateWithParam, judgeTile, getLstAction, isEqualTile, calcHupai, calcTingpai, getLeftTileCnt
-} from "./exportedUtils";
+} from "./exported_utils";
 import {
     calcDoras, calcSudian, calcSudianChuanma, eraseMingpai,
     fulu2Ming, isDora, push2PlayerTiles, updateMuyu, prejudgeZhenting, judgeShezhangzt,
@@ -30,17 +30,17 @@ import {
 import {
     allEqualTiles, cmp, errRoundInfo, inTiles, isAwaitingIndex, isBeishuiType, isHuazhu,
     isTile, isValidSeat, simplify
-} from "./baseUtils";
+} from "./base_utils";
 import {
     addAnGangAddGang, addBaBei, addChiPengGang, addCuohu, endHule, addDealTile, addDiscardTile, addFillAwaitingTiles,
     addHuleXueLiuMid, addHuleXueZhanMid, addRevealTile, endHuleXueLiuEnd, endHuleXueZhanEnd, endLiuJu, endNoTile,
     addLockTile, addNewRound
 } from "./glue";
-import {huleOnePlayer, huleOnePlayerChuanma, huleOnePlayerGuobiao} from "./huleOnePlayer";
-import {calcFan, calcFanChuanma} from "./calcFan";
-import {calcGangPoint} from "./activityFunction";
-import {calcFlowerPigDeltas} from "./chuanmaSettlement";
-import {editOffline, host} from "./offline-adapter";
+import {huleOnePlayer, huleOnePlayerChuanma, huleOnePlayerGuobiao} from "./hule_one_player";
+import {calcFan, calcFanChuanma} from "./calc_fan";
+import {calcGangPoint} from "./activity_function";
+import {calcFlowerPigDeltas} from "./chuanma_settlement";
+import {editOffline, host} from "./offline_adapter";
 import {Constants} from "./constants";
 import {initializeReplayState, resetReplayState, resetRoundState} from "./state";
 import {recordTransfer, recordTransferTo} from "./settlement";

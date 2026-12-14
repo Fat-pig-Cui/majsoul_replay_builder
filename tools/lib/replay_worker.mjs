@@ -8,7 +8,7 @@ const SCRIPT_FILENAME = 'trusted-replay.js';
 const MAX_DIAGNOSTICS = 200;
 
 const [scriptPath, runtimePath, seed] = process.argv.slice(2);
-// 核心的宿主能力由 core/offline-adapter.ts 的默认值提供（编辑功能开启、桌面 UI 不活动）；
+// 核心的宿主能力由 core/offline_adapter.ts 的默认值提供（编辑功能开启、桌面 UI 不活动）；
 // 这里不再注入 view/editFunction 全局变量。window 仅为兼容旧自制脚本对浏览器的假设。
 globalThis.window = globalThis;
 

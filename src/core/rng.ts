@@ -8,7 +8,7 @@
  * 指向同一个 `random()` 函数；核心自身只使用本模块。
  */
 
-/** 与 tools/convert-paipu.mjs 默认种子一致。 */
+/** 与 tools/convert_paipu.mjs 默认种子一致。 */
 export const DEFAULT_SEED = 0x6d2b79f5;
 
 let state = DEFAULT_SEED >>> 0;

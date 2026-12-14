@@ -54,7 +54,7 @@ type TileNumAll = Record<Tile, number>;
 
 /**
  * 划分统计表：键为牌种，值为 8 类划分的数量。
- * 下标含义见 calcFan.ts 注释：0 明顺、1 明刻、2 明杠、3 暗杠、4 北宝、5 暗顺、6 暗刻、7 对子。
+ * 下标含义见 calc_fan.ts 注释：0 明顺、1 明刻、2 明杠、3 暗杠、4 北宝、5 暗顺、6 暗刻、7 对子。
  */
 type TypeCnt = Record<Tile, number[]>;
 
@@ -77,8 +77,8 @@ type CalcFanRet = {
 };
 
 /**
- * 手牌划分结果。`calcFan.ts` 的 DFS 会把一个划分（4 面子 + 雀头等）表示为
- * `{type, tile}` 的数组，`type` 取值见 calcFan.ts 的 switch（0..8）。
+ * 手牌划分结果。`calc_fan.ts` 的 DFS 会把一个划分（4 面子 + 雀头等）表示为
+ * `{type, tile}` 的数组，`type` 取值见 calc_fan.ts 的 switch（0..8）。
  */
 type Partition = { type: number; tile: Tile[] }[];
 
@@ -298,7 +298,7 @@ type ZhenTing = {
 type Baopai = { seat: Seat; val: number }[][];
 
 /**
- * 副露类型：0 吃、1 碰、2 明杠、3 暗杠、4 国标花牌（core.ts 与 calcFan.ts 的用法）。
+ * 副露类型：0 吃、1 碰、2 明杠、3 暗杠、4 国标花牌（core.ts 与 calc_fan.ts 的用法）。
  */
 type FuLuType = 0 | 1 | 2 | 3 | 4;
 
