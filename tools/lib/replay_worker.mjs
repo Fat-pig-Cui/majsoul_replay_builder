@@ -15,8 +15,11 @@ globalThis.window = globalThis;
 // 核心用 console 报告不合规输入（牌数、牌山、切牌不存在等），收集起来交给父进程。
 const diagnostics = [];
 const record = level => (...args) => {
+    const item = {level, message: args.map(String).join(' ')};
     if (diagnostics.length < MAX_DIAGNOSTICS)
-        diagnostics.push({level, message: args.map(String).join(' ')});
+        diagnostics.push(item);
+    else if (level === 'error' && !diagnostics.some(diagnostic => diagnostic.level === 'error'))
+        diagnostics[diagnostics.length - 1] = item;
 };
 console.log = console.info = record('info');
 console.warn = record('warn');

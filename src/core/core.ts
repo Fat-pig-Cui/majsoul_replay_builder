@@ -317,19 +317,10 @@ export const mopai = (...args: unknown[]): void => {
     }
 };
 
-/**
- * 切牌, 参数顺序可以不一致, 包含
- * - {Seat} - 切牌的玩家, 没有此参数时按照正常对局流程
- * - {Tile} - 切的牌, 没有此参数时将根据 discard_tiles 确定或摸切
- * - {boolean|'kailiqi'} - 是否立直, 默认不立直, 若为 'kailiqi', 则为开立直
- * - {'anpai' | 'anpai_ignore_1000'}  - 暗夜之战: 当值为字符串 'anpai' 时, 表示暗牌, 若为 'anpai_ignore_1000' 则不会支付1000点, 默认不暗牌
- * - {[BeishuiType]} - 背水之战: 立直类型, 有效值为 '[0]', '[1]', '[2]', 默认为普通立直, 需要配合 is_liqi 使用
- */
-export const qiepai = (...args: unknown[]): void => {
-    let seat!: Seat, tile!: Tile, is_liqi!: boolean, anpai!: 'anpai' | 'anpai_ignore_1000',
-        beishui_type!: BeishuiType;
+const parseDiscardArgs = (args: unknown[]) => {
+    let seat: Seat | undefined, tile: Tile | undefined, is_liqi = false, anpai: 'anpai' | 'anpai_ignore_1000' | undefined,
+        beishui_type: BeishuiType | undefined;
     let is_kailiqi = false;
-    // 参数预处理
     for (const arg of args)
         if (['anpai', 'anpai_ignore_1000'].includes(arg as string))
             anpai = arg as 'anpai' | 'anpai_ignore_1000';
@@ -353,29 +344,48 @@ export const qiepai = (...args: unknown[]): void => {
             else
                 throw new Error(errRoundInfo() + `qiepai: 不合规的牌: ${arg}`);
         }
+    return {seat, tile, is_liqi, anpai, beishui_type, is_kailiqi};
+};
 
-    lstActionCompletion();
-
-    const lst_name = getLstAction().name;
-    if (seat === undefined)
-        seat = getLstAction().data.seat;
-    if (is_liqi === undefined)
-        is_liqi = false;
+/**
+ * 切牌, 参数顺序可以不一致, 包含
+ * - {Seat} - 切牌的玩家, 没有此参数时按照正常对局流程
+ * - {Tile} - 切的牌, 没有此参数时将根据 discard_tiles 确定或摸切
+ * - {boolean|'kailiqi'} - 是否立直, 默认不立直, 若为 'kailiqi', 则为开立直
+ * - {'anpai' | 'anpai_ignore_1000'}  - 暗夜之战: 当值为字符串 'anpai' 时, 表示暗牌, 若为 'anpai_ignore_1000' 则不会支付1000点, 默认不暗牌
+ * - {[BeishuiType]} - 背水之战: 立直类型, 有效值为 '[0]', '[1]', '[2]', 默认为普通立直, 需要配合 is_liqi 使用
+ */
+export const qiepai = (...args: unknown[]): void => {
+    const parsed = parseDiscardArgs(args);
+    const {is_liqi, is_kailiqi} = parsed;
+    let {tile, anpai, beishui_type} = parsed;
+    const previous = getLstAction();
+    const lst_name = previous.name;
+    const seat: Seat = parsed.seat ?? previous.data.seat;
     if (is_beishuizhizhan() && beishui_type === undefined)
         beishui_type = 0;
 
-    let moqie = true;
-    // 如果 tile 参数原生不空, 且在手牌出现不止一次, 则一定是手切
-    if (tile !== undefined && player_tiles[seat].indexOf(tile) !== player_tiles[seat].length - 1)
-        moqie = false;
-    if (tile === undefined && discard_tiles[seat].length > 0) {
-        const tmp_tile = discard_tiles[seat].shift();
-        if (tmp_tile !== '..')
-            tile = tmp_tile!;
+    const hand = player_tiles[seat];
+    const moqieAllowed = tile === undefined || hand.indexOf(tile) === hand.length - 1;
+    const queue = discard_tiles[seat];
+    const useQueue = tile === undefined && queue.length > 0;
+    if (useQueue && queue[0] !== '..')
+        tile = queue[0];
+    tile ??= hand[hand.length - 1];
+    const index = hand.lastIndexOf(tile);
+    const afterKan = lst_name === 'RecordAnGangAddGang' ||
+        (lst_name === 'RecordChiPengGang' && previous.data.type === 2);
+    if (afterKan || index === -1) {
+        const actionNumber = all_data.all_actions.reduce((sum, actions) => sum + actions.length, 0)
+            + all_data.cur_actions.length + 1;
+        const reason = afterKan ? '开杠后须先补摸再切' : '手牌不存在要切的牌: ';
+        throw new Error(errRoundInfo() + `qiepai: 全谱第 ${actionNumber} 个动作，seat: ${seat}, ${reason}${tile}`);
     }
-    if (tile === undefined)
-        tile = player_tiles[seat][player_tiles[seat].length - 1];
-    moqie &&= player_tiles[seat][player_tiles[seat].length - 1] === tile && !['RecordNewRound', 'RecordChiPengGang'].includes(lst_name);
+
+    lstActionCompletion();
+    if (useQueue)
+        queue.shift();
+    const moqie = moqieAllowed && hand[hand.length - 1] === tile && !['RecordNewRound', 'RecordChiPengGang'].includes(lst_name);
 
     // 切牌解除同巡振听
     zhenting.tongxun[0][seat] = zhenting.tongxun[1][seat] = false;
@@ -429,10 +439,7 @@ export const qiepai = (...args: unknown[]): void => {
         };
 
     // 切的牌从 player_tiles 中移除
-    const index = player_tiles[seat].lastIndexOf(tile);
-    if (index === -1) // 要切的牌手牌中没有, 则报错
-        console.error(errRoundInfo() + `qiepai: seat: ${seat} 手牌不存在要切的牌: ${tile}`);
-    player_tiles[seat].splice(index, 1);
+    hand.splice(index, 1);
     if (!moqie)
         player_tiles[seat].sort(cmp);
 

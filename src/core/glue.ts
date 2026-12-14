@@ -96,7 +96,7 @@ export const addFillAwaitingTiles = (seat: Seat, liqi: Liqi): void => {
  * @param tile_state - 配牌明牌: 切的牌是否为明的牌
  * @param beishui_type - 背水之战: 立直类型
  */
-export const addDiscardTile = (seat: Seat, tile: Tile, moqie: boolean, is_liqi: boolean, is_wliqi: boolean, is_kailiqi: boolean, tile_state: boolean, beishui_type: BeishuiType): void => {
+export const addDiscardTile = (seat: Seat, tile: Tile, moqie: boolean, is_liqi: boolean, is_wliqi: boolean, is_kailiqi: boolean, tile_state: boolean, beishui_type?: BeishuiType): void => {
     pushAction('RecordDiscardTile', {
         seat: seat,
         tile: tile,
