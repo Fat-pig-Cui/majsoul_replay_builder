@@ -200,7 +200,7 @@ export class Constants {
     } as const;
 }
 
-// 番种表条目。离线核心不接入浏览器 cfg；保留函数和赋值文本供 scripts/test_custom_fans.py 交叉核对。
+// 番种表条目。离线核心不接入浏览器 cfg；通过 tools/export_fans.mjs 导出。
 type FanRow = {
     id: number;
     name_chs: string;
@@ -212,7 +212,7 @@ type FanRow = {
 };
 
 // 自定义番种: 役种名称的汉字需要在已有的里面选, 否则不会显示
-export const DIYFans = (): void => {
+export const DIYFans = (): Record<number, FanRow> => {
     const _: Record<number, FanRow> = {};
     // 9000: 诈和, '诈'字无法显示, 原名称为'振和'
     // 9001: 天地创造: '创造'无法显示, 原名称为'天地大白'
@@ -408,10 +408,11 @@ export const DIYFans = (): void => {
     ].forEach(id => {
         _[id].name_chs_t = _[id].name_jp = _[id].name_en = '';
     });
+    return _;
 };
 
 // 国标麻将番种
-export const guobiaoFans = (): void => {
+export const guobiaoFans = (): Record<number, FanRow> => {
     const _: Record<number, FanRow> = {};
     _[8000] = {id: 8000, name_chs: '大四喜', show_index: 8000, sound: 'fan_dasixi'};
     _[8001] = {id: 8001, name_chs: '大三元', show_index: 8001, sound: 'fan_dasanyuan'};
@@ -541,4 +542,5 @@ export const guobiaoFans = (): void => {
     ].forEach(id => {
         _[id].name_chs_t = _[id].name_jp = _[id].name_en = '';
     });
+    return _;
 };

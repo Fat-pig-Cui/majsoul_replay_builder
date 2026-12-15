@@ -1,0 +1,755 @@
+{
+  "source": "https://github.com/Fat-pig-Cui/majsoul-replay-editor (local checkout; examples/ and selected products/ files)",
+  "source_date": "2026-10-03/2026-07-24 files; copied 2026-11-04",
+  "license": "MIT",
+  "seed": "1831565813",
+  "scenarios": {
+    "activity/an_ye_zhi_zhan_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/暗夜之战/demo01.js"
+    },
+    "activity/an_ye_zhi_zhan_si_jia_liu_man.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/暗夜之战/四家流满.js"
+    },
+    "activity/bao_pai_kuang_re_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/宝牌狂热/demo01.js"
+    },
+    "activity/bei_shui_zhi_zhan_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/背水之战/demo01.js"
+    },
+    "activity/huan_jing_chuan_shuo_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/幻境传说/demo01.js"
+    },
+    "activity/hun_zhi_yi_ji_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/魂之一击/demo01.js"
+    },
+    "activity/hun_zhi_yi_ji_hun_zhi_yi_ji_xiao_guo_yin_an_gang_yan_zhang_san_xun.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/魂之一击/魂之一击效果因暗杠延长三巡.js"
+    },
+    "activity/long_zhi_mu_yu_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/龙之目玉/demo01.js"
+    },
+    "activity/ming_jing_zhi_zhan_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/明镜之战/demo01.js"
+    },
+    "activity/mixed_mode_extremes.js": {
+      "rounds": 1
+    },
+    "activity/pei_pai_ming_pai_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/配牌明牌/demo01.js"
+    },
+    "activity/tian_ming_zhi_zhan_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/天命之战/demo01.js"
+    },
+    "activity/wan_xiang_xiu_luo_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/万象修罗/demo01.js"
+    },
+    "activity/wan_xiang_xiu_luo_guo_shi_wu_shuang_shi_san_mian_qiang_an_gang.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/万象修罗/国士无双十三面枪暗杠.js"
+    },
+    "activity/wan_xiang_xiu_luo_wei_qi_bei_yi_man.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/万象修罗/伪七倍役满.js"
+    },
+    "activity/xia_ke_shang_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/下克上/demo01.js"
+    },
+    "activity/yong_chang_zhi_zhan_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/咏唱之战/demo01.js"
+    },
+    "activity/zhan_xing_zhi_zhan_demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/占星之战/demo01.js"
+    },
+    "ancient_yaku/ichifan.js": {
+      "rounds": 15
+    },
+    "ancient_yaku/majsoul.js": {
+      "rounds": 14
+    },
+    "cosmetics/dao_jian_shen_yu_lian_dong_gan_bi_zhi_jie.js": {
+      "rounds": 1,
+      "source": "products/预设模版/刀剑神域联动/绀碧之界.js"
+    },
+    "cosmetics/dao_jian_shen_yu_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/刀剑神域联动/契约.js"
+    },
+    "cosmetics/dao_jian_shen_yu_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/刀剑神域联动/原皮.js"
+    },
+    "cosmetics/dong_nan_xi_bei_si_gui_ren_qi_yue_ming_cheng_zuo_ci_dui_ying.js": {
+      "rounds": 1,
+      "source": "products/预设模版/东南西北四贵人/契约_名称座次对应.js"
+    },
+    "cosmetics/dong_nan_xi_bei_si_gui_ren_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/东南西北四贵人/契约.js"
+    },
+    "cosmetics/dong_nan_xi_bei_si_gui_ren_yuan_pi_ming_cheng_zuo_ci_dui_ying.js": {
+      "rounds": 1,
+      "source": "products/预设模版/东南西北四贵人/原皮_名称座次对应.js"
+    },
+    "cosmetics/dong_nan_xi_bei_si_gui_ren_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/东南西北四贵人/原皮.js"
+    },
+    "cosmetics/dou_pai_chuan_shuo_lian_dong_qi_yue_guang_an_dui_jue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/斗牌传说联动/契约_光暗对决.js"
+    },
+    "cosmetics/dou_pai_chuan_shuo_lian_dong_yuan_pi_guang_an_dui_jue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/斗牌传说联动/原皮_光暗对决.js"
+    },
+    "cosmetics/dou_pai_chuan_shuo_lian_dong_yuan_pi_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/斗牌传说联动/原皮_契约.js"
+    },
+    "cosmetics/fate_lian_dong_ming_yun_zhi_ye.js": {
+      "rounds": 1,
+      "source": "products/预设模版/Fate联动/命运之夜.js"
+    },
+    "cosmetics/fate_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/Fate联动/契约.js"
+    },
+    "cosmetics/fate_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/Fate联动/原皮.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_fu_yu_man_shi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/馥郁满室.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_he_jin_chao.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/贺今朝.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_liu_lian_shen_lan.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/流连深蓝.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_mi_ren_li_song.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/迷人礼颂.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_qi_chun_ge.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/绮春歌.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_qi_yu_xing_guang.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/奇遇星光.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_sheng_di_yi_zhang.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/圣谛遗章.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_wu_ju_le_qu.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/无拘乐趣.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_xin_tiao_shi_su.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/心跳时速.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_yuan_jie_qi_sui.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/缘结祈岁.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_yun_quan_yi_nuan.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/云泉意暖.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_zhen_bian_si_yu.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/枕边私语.js"
+    },
+    "cosmetics/fu_shi_xi_lie_3p_zu_jian_du_bai.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/足尖独白.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_bai_se_li_zan_xi_xue_cheng_rui.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/白色礼赞_细雪呈瑞.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_bu_mei_zhi_ban.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/不寐之绊.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_chun_bai_le_zhang.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/纯白乐章.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_chun_chi_xiao_qi_yin_yun_fu_guang.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/春池小憩_氤氲浮光.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_chun_ri_fan_xiao_ji.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/春日返校季.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_dong_ri_xin_yuan_bu.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/冬日心愿簿.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_hai_tan_pai_dui.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/海滩派对.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_hua_huo_zhi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/花火之约.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_hua_zhuang_wu_hui.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/化妆舞会.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_ji_dong_zhi_xia.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/悸动之夏.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_jia_qi_bu_fu_xia_ri_feng_wu_shi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/佳期不负_夏日风物诗.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_jia_ri_zhi_bin.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/假日之滨.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_jing_hong_sui.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/惊鸿岁.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_ming_yun_zhi_xia.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/命运之夏.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_nuan_dong_xie_hou_xin_sui_jing_ming.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/暖冬邂逅_新岁景明.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_qing_liang_xia_ri.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/清凉夏日.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_sheng_dan_jia_nian_hua.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/圣诞嘉年华.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_shui_qian_gu_shi_man_fen_jia_qi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/睡前故事_满分假期.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_si_fang_que_zhe.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/四方雀者.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_tian_hei_qing_bi_yan.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/天黑请闭眼.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_tian_mi_cha_dian_chun_xiang_chu_xia.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/甜蜜茶点_醇香初夏.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_tian_mi_mo_fa_xin_sui_tian_xi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/甜蜜魔法_新岁添喜.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_wan_zhuan_xia_ri.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/玩转夏日.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_xia_feng_chui_fu.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/夏风吹拂.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_xiao_yuan_wei_feng.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/校园微风.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_xin_nian_chu_yi_wan_xiang_mu_chun.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/新年初诣_万象沐春.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_xue_ye_xu_yu_rui_xue_ying_xin.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/雪夜絮语_瑞雪迎新.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_yan_mo_zhi_yue_an_ye_fa_ze.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/魇魔之约_暗夜法则.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_yao_ye_xin_qing.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/摇曳心情.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_yuan_wei_hua_zhi_ye_wen_cun_shao_guang.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/鸢尾花之夜_温存韶光.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_yue_ye_hua_er_zi_fu_xiao_deg_da_diao.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/月夜华尔兹_拂晓的G大调.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_yun_chuang_chun_ji_zhi_xue_jian_chun_xin.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/云窗春几枝_雪间春信.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_yun_zong_xia_ying.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/云踪侠影.js"
+    },
+    "cosmetics/fu_shi_xi_lie_4p_zhao_hua_nian_ze_fang_yi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/昭华年_择芳意.js"
+    },
+    "cosmetics/fu_shi_xi_lie_san_li_ou_lian_dong_yi_xiang_lan_man.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/三丽鸥联动_异想烂漫.js"
+    },
+    "cosmetics/hui_ye_da_xiao_jie_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/辉夜大小姐联动/契约.js"
+    },
+    "cosmetics/hui_ye_da_xiao_jie_lian_dong_tou_xin_guai_dao.js": {
+      "rounds": 1,
+      "source": "products/预设模版/辉夜大小姐联动/偷心怪盗.js"
+    },
+    "cosmetics/hui_ye_da_xiao_jie_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/辉夜大小姐联动/原皮.js"
+    },
+    "cosmetics/kuang_du_zhi_yuan_lian_dong_bai_hua_liao_luan.js": {
+      "rounds": 1,
+      "source": "products/预设模版/狂赌之渊联动/百花撩乱.js"
+    },
+    "cosmetics/kuang_du_zhi_yuan_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/狂赌之渊联动/契约.js"
+    },
+    "cosmetics/kuang_du_zhi_yuan_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/狂赌之渊联动/原皮.js"
+    },
+    "cosmetics/lu_lu_xiu_lian_dong_qi_pan_wan_yan.js": {
+      "rounds": 1,
+      "source": "products/预设模版/鲁鲁修联动/棋盘晚宴.js"
+    },
+    "cosmetics/lu_lu_xiu_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/鲁鲁修联动/契约.js"
+    },
+    "cosmetics/lu_lu_xiu_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/鲁鲁修联动/原皮.js"
+    },
+    "cosmetics/ou_xiang_da_shi_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/偶像大师联动/契约.js"
+    },
+    "cosmetics/ou_xiang_da_shi_lian_dong_you_ran_ge_diao.js": {
+      "rounds": 1,
+      "source": "products/预设模版/偶像大师联动/悠然格调.js"
+    },
+    "cosmetics/ou_xiang_da_shi_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/偶像大师联动/原皮.js"
+    },
+    "cosmetics/preview.js": {
+      "rounds": 2
+    },
+    "cosmetics/tian_ma_er_qi_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻二期联动/契约.js"
+    },
+    "cosmetics/tian_ma_er_qi_lian_dong_tu_er_pai_dui.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻二期联动/兔耳派对.js"
+    },
+    "cosmetics/tian_ma_er_qi_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻二期联动/原皮.js"
+    },
+    "cosmetics/tian_ma_yi_qi_lian_dong_lin_ran_hua_kai.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻一期联动/凛然花开.js"
+    },
+    "cosmetics/tian_ma_yi_qi_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻一期联动/契约.js"
+    },
+    "cosmetics/tian_ma_yi_qi_lian_dong_tu_er_pai_dui.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻一期联动/兔耳派对.js"
+    },
+    "cosmetics/tian_ma_yi_qi_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻一期联动/原皮.js"
+    },
+    "cosmetics/wei_lan_dang_an_lian_dong_hua_fang_ya_yun.js": {
+      "rounds": 1,
+      "source": "products/预设模版/蔚蓝档案联动/华芳雅韵.js"
+    },
+    "cosmetics/wei_lan_dang_an_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/蔚蓝档案联动/契约.js"
+    },
+    "cosmetics/wei_lan_dang_an_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/蔚蓝档案联动/原皮.js"
+    },
+    "cosmetics/xiao_qing_shui_ya_mei_pei_yin.js": {
+      "rounds": 1,
+      "source": "products/预设模版/小清水亚美配音.js"
+    },
+    "cosmetics/yi_li_ya_lian_dong_prism_live.js": {
+      "rounds": 1,
+      "source": "products/预设模版/伊莉雅联动/Prism_Live.js"
+    },
+    "cosmetics/yi_li_ya_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/伊莉雅联动/契约.js"
+    },
+    "cosmetics/yi_li_ya_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/伊莉雅联动/原皮.js"
+    },
+    "cosmetics/yin_hun_lian_dong_ma_jiang_zhuo_ji_ren_sheng.js": {
+      "rounds": 1,
+      "source": "products/预设模版/银魂联动/麻将桌即人生.js"
+    },
+    "cosmetics/yin_hun_lian_dong_qi_yue.js": {
+      "rounds": 1,
+      "source": "products/预设模版/银魂联动/契约.js"
+    },
+    "cosmetics/yin_hun_lian_dong_yuan_pi.js": {
+      "rounds": 1,
+      "source": "products/预设模版/银魂联动/原皮.js"
+    },
+    "cosmetics/zhi_tian_jia_nai_pei_yin.js": {
+      "rounds": 1,
+      "source": "products/预设模版/植田佳奈配音.js"
+    },
+    "custom/er_ren_ma_jiang_demo01.js": {
+      "rounds": 1,
+      "source": "products/自制模式/二人麻将/demo01.js"
+    },
+    "custom/kai_li_zhi_demo01.js": {
+      "rounds": 1,
+      "source": "products/自制模式/开立直/demo01.js"
+    },
+    "custom/kai_li_zhi_demo02.js": {
+      "rounds": 1,
+      "source": "products/自制模式/开立直/demo02.js"
+    },
+    "custom/xue_liu_cheng_he_demo01.js": {
+      "rounds": 1,
+      "source": "products/自制模式/血流成河/demo01.js"
+    },
+    "custom/xue_liu_cheng_he_demo02.js": {
+      "rounds": 1,
+      "source": "products/自制模式/血流成河/demo02.js"
+    },
+    "examples/1.js": {
+      "rounds": 9
+    },
+    "examples/3.js": {
+      "rounds": 3
+    },
+    "examples/4.js": {
+      "rounds": 22
+    },
+    "examples/demo.js": {
+      "rounds": 1
+    },
+    "four_player/100fu.js": {
+      "rounds": 14
+    },
+    "four_player/all_red_draw.js": {
+      "rounds": 1
+    },
+    "four_player/bao.js": {
+      "rounds": 1
+    },
+    "four_player/chuanma_kai_gang_ji_fei.js": {
+      "rounds": 1,
+      "source": "products/4P/赤羽之战相关/开杠击飞.js"
+    },
+    "four_player/chuanma_li_lun_zui_da_pai_xing.js": {
+      "rounds": 1,
+      "source": "products/4P/赤羽之战相关/理论最大牌型.js"
+    },
+    "four_player/chuanma_tian_he_bu_po_de_he.js": {
+      "rounds": 1,
+      "source": "products/4P/赤羽之战相关/天和不破地和.js"
+    },
+    "four_player/chuanma_zui_gao_zui_di_xun_mu_pai_he_zui_duo_zui_shao.js": {
+      "rounds": 6,
+      "source": "products/4P/赤羽之战相关/最高最低巡目_牌河最多最少.js"
+    },
+    "four_player/fan_font_size.js": {
+      "rounds": 5
+    },
+    "four_player/fiction_saki_dian_guang_du_long_zuan_a_zhi_he_pian_quan_guo_ban_jue_sai_xian_feng_qian_ban_zhan_zhao_jie_zi_mo_qin_tiao_man.js": {
+      "rounds": 1,
+      "source": "products/4P/影视作品名场面还原/天才麻将少女/电光毒龙钻_阿知贺篇全国半决赛先锋前半战照姐自摸亲跳满.js"
+    },
+    "four_player/fiction_saki_gong_yong_xiaovs_tian_jiang_yi_yu_xuan_tuan_ti_sai_jue_sai_da_jiang_hou_ban_zhan_si_ju.js": {
+      "rounds": 5,
+      "source": "products/4P/影视作品名场面还原/天才麻将少女/宫永咲vs天江衣_预选团体赛决赛大将后半战四局.js"
+    },
+    "four_player/fiction_saki_liang_fan_qi_shi_fu_gong_yong_xiao_chu_chu_mao_lu_zheng_fu_ling.js": {
+      "rounds": 1,
+      "source": "products/4P/影视作品名场面还原/天才麻将少女/两番七十符_宫永咲初出茅庐正负零.js"
+    },
+    "four_player/fiction_saki_teru_deals_into_baiman.js": {
+      "rounds": 1,
+      "source": "products/4P/影视作品名场面还原/天才麻将少女/照姐铳倍满_阿知贺篇全国半决赛先锋后半战最后一局.js"
+    },
+    "four_player/fiction_ten_tian_gui_shivs_yuan_tian_ke_mei_zui_zhong_er_ren_ma_jiang_jue_zhan.js": {
+      "rounds": 1,
+      "source": "products/4P/影视作品名场面还原/天和街浪子/天贵史VS原田克美_最终二人麻将决战.js"
+    },
+    "four_player/four_kingdoms.js": {
+      "rounds": 1
+    },
+    "four_player/hule_and_bust.js": {
+      "rounds": 2
+    },
+    "four_player/kan_damage.js": {
+      "rounds": 2
+    },
+    "four_player/ling_ben_chang_er_san_wei_zui_gao_fen_zui_di_fen.js": {
+      "rounds": 3,
+      "source": "products/4P/零本场二三位最高分最低分.js"
+    },
+    "four_player/max_min_xun.js": {
+      "rounds": 4
+    },
+    "four_player/multi_bao_gang.js": {
+      "rounds": 2
+    },
+    "four_player/no_dora_limit.js": {
+      "rounds": 5
+    },
+    "four_player/player_wish.js": {
+      "rounds": 1
+    },
+    "four_player/random_start.js": {
+      "rounds": 1
+    },
+    "four_player/ron_vs_tsumo.js": {
+      "rounds": 2
+    },
+    "four_player/san_jia_he_le_liu_ju.js": {
+      "rounds": 1,
+      "source": "products/4P/三家和了流局.js"
+    },
+    "four_player/san_zhong_tu_zhong_liu_ju_si_hu_tong_shi_chu_xian.js": {
+      "rounds": 1,
+      "source": "products/4P/三种途中流局似乎同时出现.js"
+    },
+    "four_player/score_choice.js": {
+      "rounds": 13
+    },
+    "four_player/shi_yi_bei_chong_man_ling_ben_chang_yi_wei_zui_gao_fen_si_wei_zui_di_fen.js": {
+      "rounds": 1,
+      "source": "products/4P/十一倍铳满_零本场一位最高分四位最低分.js"
+    },
+    "four_player/sui_ji_pi_fu_sui_ji_zhuang_ban_zhan_shi.js": {
+      "rounds": 1,
+      "source": "products/4P/随机皮肤随机装扮展示.js"
+    },
+    "four_player/ten_times_ron.js": {
+      "rounds": 1
+    },
+    "four_player/three_liuju_mangan.js": {
+      "rounds": 1
+    },
+    "four_player/true_all_honors.js": {
+      "rounds": 1
+    },
+    "four_player/xiuluo_fang_chong_bu_po_liu_man.js": {
+      "rounds": 1,
+      "source": "products/4P/修罗之战相关/放铳不破流满.js"
+    },
+    "four_player/xiuluo_tian_he_po_de_he.js": {
+      "rounds": 1,
+      "source": "products/4P/修罗之战相关/天和破地和.js"
+    },
+    "four_player/xiuluo_zui_gao_xun_mu_pai_he_zui_duo.js": {
+      "rounds": 1,
+      "source": "products/4P/修罗之战相关/最高巡目_牌河最多.js"
+    },
+    "four_player/yakuman_wait.js": {
+      "rounds": 10,
+      "source": "products/4P/切任何一张牌都是非振听役满听牌.js"
+    },
+    "four_player/zui_zhang_cai_ming_yu_zui_gao_fan_shu.js": {
+      "rounds": 2,
+      "source": "products/4P/最长菜名与最高番数.js"
+    },
+    "guobiao/88_32.js": {
+      "rounds": 18
+    },
+    "guobiao/fan_only_2_24dao12fan.js": {
+      "rounds": 20,
+      "source": "products/国标麻将/国标所有番种nomi/2_24到12番.js"
+    },
+    "guobiao/fan_only_3_8dao4fan.js": {
+      "rounds": 20,
+      "source": "products/国标麻将/国标所有番种nomi/3_8到4番.js"
+    },
+    "guobiao/fan_only_4_2dao1fan.js": {
+      "rounds": 24,
+      "source": "products/国标麻将/国标所有番种nomi/4_2到1番.js"
+    },
+    "guobiao/fan_only_5_ming_an_gang_tian_de_ren_he.js": {
+      "rounds": 5,
+      "source": "products/国标麻将/国标所有番种nomi/5_明暗杠_天地人和.js"
+    },
+    "guobiao/fan_tests_zu_he_long_ping_he.js": {
+      "rounds": 1,
+      "source": "products/国标麻将/番种测试/组合龙_平和.js"
+    },
+    "guobiao/jin_ba_fan_jin_ba_fan_pai_li_hui_zong.js": {
+      "rounds": 26,
+      "source": "products/国标麻将/金八番/金八番牌例汇总.js"
+    },
+    "guobiao/no_flower_max.js": {
+      "rounds": 1
+    },
+    "guobiao/once_principle.js": {
+      "rounds": 7
+    },
+    "guobiao/you_hua_pai_li_lun_zui_da_pai_xing.js": {
+      "rounds": 1,
+      "source": "products/国标麻将/有花牌理论最大牌型.js"
+    },
+    "special/da_xiao_si_xi_tong_shi_chu_xian_de_pan_bie.js": {
+      "rounds": 1,
+      "source": "products/作弊牌型/大小四喜同时出现的判别.js"
+    },
+    "special/tian_de_chuang_zao.js": {
+      "rounds": 1,
+      "source": "products/作弊牌型/天地创造.js"
+    },
+    "special/wan_wu_sheng_zhang.js": {
+      "rounds": 1,
+      "source": "products/作弊牌型/万物生长.js"
+    },
+    "special/zao_qi_yi_xie_ce_shi_yang_li.js": {
+      "rounds": 4,
+      "source": "products/作弊牌型/早期一些测试样例.js"
+    },
+    "templates/all_yaku_voices.js": {
+      "rounds": 20,
+      "source": "products/4P/所有报菜名合集/template.js"
+    },
+    "templates/chuanma_yaku_voices.js": {
+      "rounds": 7,
+      "source": "products/4P/赤羽之战相关/template.js"
+    },
+    "templates/pao_and_kan_honba.js": {
+      "rounds": 8,
+      "source": "products/4P/包牌与包杠的本场划分/template.js"
+    },
+    "templates/report_yaku_yiji.js": {
+      "rounds": 10,
+      "source": "products/作弊牌型/纯享版报菜名/template_branch.js"
+    },
+    "templates/report_yaku.js": {
+      "rounds": 2,
+      "source": "products/作弊牌型/纯享版报菜名/template.js"
+    },
+    "templates/three_player_action_voices.js": {
+      "rounds": 2,
+      "source": "products/3P/对局操作语音合集/template.js"
+    },
+    "three_player/max_min_xun.js": {
+      "rounds": 4
+    },
+    "three_player/san_jia_liu_man.js": {
+      "rounds": 1,
+      "source": "products/3P/三家流满.js"
+    },
+    "three_player/three_kingdoms.js": {
+      "rounds": 1
+    },
+    "three_player/zero_ben_extremes.js": {
+      "rounds": 3
+    },
+    "three_player/zui_zhang_cai_ming_yu_zui_gao_fan_shu.js": {
+      "rounds": 3,
+      "source": "products/3P/最长菜名与最高番数.js"
+    },
+    "yakuman/01_single.js": {
+      "rounds": 11,
+      "source": "products/4P/所有役满合集/01_单倍役满.js",
+      "yakumanMultiplier": 1
+    },
+    "yakuman/02_double_single_yaku.js": {
+      "rounds": 4,
+      "source": "products/4P/所有役满合集/02_双倍役满_非复合.js",
+      "yakumanMultiplier": 2
+    },
+    "yakuman/03_double_composite.js": {
+      "rounds": 23,
+      "source": "products/4P/所有役满合集/03_双倍役满_复合.js",
+      "yakumanMultiplier": 2
+    },
+    "yakuman/04_triple_2_1.js": {
+      "rounds": 15,
+      "source": "products/4P/所有役满合集/04_三倍役满_21.js",
+      "yakumanMultiplier": 3
+    },
+    "yakuman/05_triple_1_1_1.js": {
+      "rounds": 9,
+      "source": "products/4P/所有役满合集/05_三倍役满_111.js",
+      "yakumanMultiplier": 3
+    },
+    "yakuman/06_quadruple_1_1_1_1_or_2_2.js": {
+      "rounds": 3,
+      "source": "products/4P/所有役满合集/06_四倍役满_1111_22.js",
+      "yakumanMultiplier": 4
+    },
+    "yakuman/07_quadruple_2_1_1.js": {
+      "rounds": 20,
+      "source": "products/4P/所有役满合集/07_四倍役满_211.js",
+      "yakumanMultiplier": 4
+    },
+    "yakuman/08_quintuple_2_2_1.js": {
+      "rounds": 4,
+      "source": "products/4P/所有役满合集/08_五倍役满_221.js",
+      "yakumanMultiplier": 5
+    },
+    "yakuman/09_quintuple_2_1_1_1.js": {
+      "rounds": 7,
+      "source": "products/4P/所有役满合集/09_五倍役满_2111.js",
+      "yakumanMultiplier": 5
+    },
+    "yakuman/10_sextuple_2_2_1_1.js": {
+      "rounds": 3,
+      "source": "products/4P/所有役满合集/10_六倍役满_2211.js",
+      "yakumanMultiplier": 6
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+"diagnostics": [],
+"all_data": {"xun":[[[0,6,12,18],[2,8,14],[4,10,16]]],"config":{"category":1,"meta":{"mode_id":0},"mode":{"mode":11,"detail_rule":{"_no_zimosun":true,"chuanma":false,"muyu_mode":false,"xuezhandaodi":false,"wanxiangxiuluo_mode":false}}},"player_datas":[{"nickname":"电脑0","avatar_id":400101,"title":600001,"avatar_frame":0,"verified":0,"views":[]},{"nickname":"电脑1","avatar_id":400101,"title":600001,"avatar_frame":0,"verified":0,"views":[]},{"nickname":"电脑2","avatar_id":400101,"title":600001,"avatar_frame":0,"verified":0,"views":[]}],"players":[{"seat":0,"gold":0,"grading_score":0,"part_point_1":47000,"part_point_2":0,"total_point":22000},{"seat":1,"gold":0,"grading_score":0,"part_point_1":29000,"part_point_2":0,"total_point":-6000},{"seat":2,"gold":0,"grading_score":0,"part_point_1":29000,"part_point_2":0,"total_point":-16000}],"cur_actions":[], "all_actions": [
+[
+{"name":"RecordNewRound","data":{"chang":0,"ju":0,"ben":0,"seat":0,"left_tile_count":54,"liqibang":0,"tiles0":["9m","1p","1p","2p","2p","3p","3p","4s","5s","6s","7s","8s","9s","5z"],"tiles1":["1s","1s","1s","2s","2s","2s","3s","3s","3s","4s","4s","4s","9s"],"tiles2":["1z","1z","1z","2z","2z","2z","3z","3z","3z","6z","6z","6z","7z"],"tiles3":[],"paishan":"1p9m1p6s4s2s3s1s6z3z2z6z2p9s3p5z3s3s9s1s3z2z6z1z4s7s8s3p4s2s2s4s2z3z1z7z5s1s1z2p5s3p7s5z9s3s1m8p9m5z1m4p7z2p6p1p8p1m1m8s6p6p8s6s7z9p6s9p4p9m6z5z2z7s7s8s4p4p1z8p6s1s5p8p9p7p7z7p5s1p5p2s3z9s9p4z4z4z2p3p0s7p4z0p7p9m5p6p","scores":[35000,35000,35000],"tingpai":[{"seat":0,"tingpais1":[{"tile":"9m"}]},{"seat":1,"tingpais1":[{"tile":"9s"}]},{"seat":2,"tingpais1":[{"tile":"7z"}]}],"doras":["3p"],"sha256":"a413d679d815891cf54f9fb3f4747c1b58ba5caee69204108c330cc264256054"}},
+{"name":"RecordDiscardTile","data":{"seat":0,"tile":"9m","moqie":false,"is_liqi":false,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"5z"}]}},
+{"name":"RecordDealTile","data":{"seat":1,"tile":"5s","left_tile_count":53,"doras":["3p"]}},
+{"name":"RecordDiscardTile","data":{"seat":1,"tile":"5s","moqie":true,"is_liqi":false,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"9s"}]}},
+{"name":"RecordDealTile","data":{"seat":2,"tile":"3p","left_tile_count":52,"doras":["3p"]}},
+{"name":"RecordDiscardTile","data":{"seat":2,"tile":"3p","moqie":true,"is_liqi":false,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"7z"}]}},
+{"name":"RecordDealTile","data":{"seat":0,"tile":"1z","left_tile_count":51,"doras":["3p"]}},
+{"name":"RecordDiscardTile","data":{"seat":0,"tile":"1z","moqie":true,"is_liqi":true,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"5z"}]}},
+{"name":"RecordDealTile","data":{"seat":1,"tile":"5z","left_tile_count":50,"liqi":{"seat":0,"liqibang":1,"score":34000,"xia_ke_shang":{"score_coefficients":[1,1,1,1]}},"doras":["3p"]}},
+{"name":"RecordDiscardTile","data":{"seat":1,"tile":"5z","moqie":true,"is_liqi":false,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"9s"}]}},
+{"name":"RecordDealTile","data":{"seat":2,"tile":"9s","left_tile_count":49,"doras":["3p"]}},
+{"name":"RecordDiscardTile","data":{"seat":2,"tile":"9s","moqie":true,"is_liqi":false,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"7z"}]}},
+{"name":"RecordDealTile","data":{"seat":0,"tile":"2z","left_tile_count":48,"doras":["3p"]}},
+{"name":"RecordDiscardTile","data":{"seat":0,"tile":"2z","moqie":true,"is_liqi":false,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"5z"}]}},
+{"name":"RecordDealTile","data":{"seat":1,"tile":"1m","left_tile_count":47,"doras":["3p"]}},
+{"name":"RecordDiscardTile","data":{"seat":1,"tile":"1m","moqie":true,"is_liqi":false,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"9s"}]}},
+{"name":"RecordDealTile","data":{"seat":2,"tile":"8p","left_tile_count":46,"doras":["3p"]}},
+{"name":"RecordDiscardTile","data":{"seat":2,"tile":"8p","moqie":true,"is_liqi":false,"is_wliqi":false,"is_kailiqi":false,"doras":["3p"],"tingpais":[{"tile":"7z"}]}},
+{"name":"RecordDealTile","data":{"seat":0,"tile":"5z","left_tile_count":45,"doras":["3p"]}},
+{"name":"RecordHule","data":{"hules":[{"count":5,"doras":["3p"],"li_doras":["2p"],"fans":[{"val":1,"id":2},{"val":1,"id":1},{"val":1,"id":13},{"val":2,"id":33}],"fu":30,"hand":["1p","1p","2p","2p","3p","3p","4s","5s","6s","7s","8s","9s","5z"],"hu_tile":"5z","liqi":true,"ming":[],"point_rong":12000,"point_sum":12000,"point_zimo_qin":4000,"point_zimo_xian":6000,"qinjia":true,"seat":0,"title_id":1,"yiman":false,"zimo":true,"baopai_seats":[]}],"old_scores":[34000,35000,35000],"delta_scores":[13000,-6000,-6000],"scores":[47000,29000,29000],"baopai":0}}
+]
+]}
+}

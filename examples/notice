@@ -1,0 +1,12 @@
+majsoul-replay-editor examples/products snippets
+
+Copyright (c) GrandDawn and Fat-pig-Cui
+Source: https://github.com/Fat-pig-Cui/majsoul-replay-editor
+
+The rights holder authorized distribution of these example files under the MIT License.
+See license in this directory.
+Local modifications: player nicknames were replaced with synthetic seat names,
+and replay links were removed from comments where present. The examples retain
+their gameplay actions, hands, and configuration values.
+The Teru baiman reconstruction adds the missing replacement draw after
+the open kan.

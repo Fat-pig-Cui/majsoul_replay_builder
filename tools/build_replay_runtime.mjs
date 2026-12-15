@@ -13,9 +13,9 @@ const manifestPath = path.join(runtimeRoot, '.build-manifest.json');
 
 const require = createRequire(import.meta.url);
 const TSC_PATH = path.join(path.dirname(require.resolve('typescript')), 'tsc.js');
-const TSCONFIG_PATH = path.join(repositoryRoot, 'third_party', 'replay_editor', 'tsconfig.json');
+const TSCONFIG_PATH = path.join(repositoryRoot, 'src', 'tsconfig.json');
 
-const sourceFiles = () => ['offline.ts', ...fs.readdirSync(path.join(repositoryRoot, 'third_party', 'replay_editor', 'core'))
+const sourceFiles = () => ['offline.ts', ...fs.readdirSync(path.join(repositoryRoot, 'src', 'core'))
     .filter(name => name.endsWith('.ts')).map(name => `core/${name}`)];
 
 const buildFingerprint = files => {
@@ -23,7 +23,7 @@ const buildFingerprint = files => {
     hash.update(`typescript:${ts.version}\n`);
     hash.update('target:ES2022,module:ES2022\n');
     for (const relative of ['tsconfig.json', 'types.d.ts', ...files]) {
-        const absolute = path.join(repositoryRoot, 'third_party', 'replay_editor', relative);
+        const absolute = path.join(repositoryRoot, 'src', relative);
         hash.update(relative);
         hash.update('\0');
         hash.update(fs.readFileSync(absolute));
@@ -59,7 +59,7 @@ export function typeCheckRuntime() {
 }
 
 export function buildRuntime() {
-    const sourceRoot = path.join(repositoryRoot, 'third_party', 'replay_editor');
+    const sourceRoot = path.join(repositoryRoot, 'src');
     const files = sourceFiles();
     const fingerprint = buildFingerprint(files);
     if (cacheIsValid(readManifest(), fingerprint, files))

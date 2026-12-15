@@ -1,0 +1,18 @@
+{
+  "name": "majsoul-replay-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build_replay_runtime.mjs",
+    "benchmark": "node benchmarks/replay_editor.mjs",
+    "export-paipu": "node convert_paipu.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "typescript": "5.9.3"
+  }
+}

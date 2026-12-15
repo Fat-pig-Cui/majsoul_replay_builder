@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 // Adapted from majsoul-replay-editor/tools/convert_paipu.mjs.
 // 本转换工具经唯一权利人授权采用 MIT，许可全文见仓库根目录 license。
-// 依赖的离线生成核心也采用 MIT，见 third_party/replay_editor/license。
+// 依赖的离线生成核心也采用 MIT，见 src/license。
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {buildRuntime, runtimeRoot} from './build_replay_runtime.mjs';
 import {checkPrivateOutput, writePrivate} from './lib/private_files.mjs';
-import {replayDiagnostics} from './lib/replay_codec.mjs';
+import {pathToFileURL} from 'node:url';
 
 const toolPath = fileURLToPath(import.meta.url);
 const repoDir = path.dirname(path.dirname(toolPath));
@@ -279,7 +279,7 @@ const runReplayScript = async (scriptPath, scriptSource, options) => {
     return payload;
 };
 
-const convert = async options => {
+const convert = async (options, replayDiagnostics) => {
     const scriptPath = path.resolve(options.script);
     if (path.extname(scriptPath) !== '.js')
         fail(`input must be a .js replay script: ${scriptPath}`);
@@ -333,32 +333,34 @@ const convert = async options => {
         data_url: '',
     };
 
-    const compatibility = replayDiagnostics(output, options);
+    const compatibility = replayDiagnostics?.(output, options) ?? {errors: [], warnings: []};
     if (options.requirePlayable && compatibility.errors.length)
         fail(compatibility.errors.join('\n'));
     warnings.push(...compatibility.warnings, ...compatibility.errors);
     return {output, warnings, rounds: rounds.length, actions: actions.length};
 };
 
-const main = async () => {
+export async function main({replayDiagnostics, outputRoot = repoDir, checkOutput = checkPrivateOutput} = {}) {
     let options;
     try {
         options = parseArgs(process.argv.slice(2));
         if (options.help) {
-            console.log(usage);
+            console.log(replayDiagnostics ? usage : usage.replace(/^.*--(?:legacy-replay-actions|require-playable).*\n/gm, ''));
             return;
         }
 
+        if (!replayDiagnostics && (options.requirePlayable || options.legacyActions))
+            fail('Playback options require a client protocol adapter');
         const sourcePath = path.resolve(options.script);
-        const outputPath = path.resolve(options.output ?? path.join(repoDir, 'tools', '.local', 'replays',
+        const outputPath = path.resolve(options.output ?? path.join(outputRoot, 'tools', '.local', 'replays',
             path.basename(sourcePath, '.js') + '.paipu.json'));
         if (sourcePath === outputPath)
             fail('output path must differ from the input script');
-        checkPrivateOutput(outputPath);
+        checkOutput(outputPath);
         if (fs.existsSync(outputPath) && !options.force)
             fail(`output already exists: ${outputPath}; pass --force to replace it`);
 
-        const {output, warnings, rounds, actions} = await convert(options);
+        const {output, warnings, rounds, actions} = await convert(options, replayDiagnostics);
         writePrivate(outputPath, `${JSON.stringify(output, null, 2)}\n`, {force: options.force});
         console.log(`Wrote ${path.basename(outputPath)} (${rounds} rounds, ${actions} actions)`);
         for (const warning of warnings)
@@ -367,6 +369,7 @@ const main = async () => {
         console.error(`Conversion failed: ${error.message}`);
         process.exitCode = 1;
     }
-};
+}
 
-await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+    await main();
