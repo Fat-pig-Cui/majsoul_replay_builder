@@ -1,6 +1,6 @@
 # 成品牌谱
 
-原仓库 `products/` 中收录的成品按上游目录和文件名组织。四个来自上游独立 `examples/` 目录的入门脚本归在这里的 `examples/` 下。脚本使用合成座位名，来源逐项登记在 [manifest.json](manifest.json)。 [来源声明](notice) · [MIT 许可证](license)
+原仓库 `products/` 中收录的成品按上游目录和文件名组织。四个来自上游独立 `examples/` 目录的入门脚本归在这里的 `examples/` 下。脚本使用合成座位名，来源逐项登记在 [manifest.json](manifest.json)。 [来源声明](NOTICE) · [MIT 许可证](LICENSE)
 
 | 目录 | 内容 |
 | :---: | :---: |
@@ -14,10 +14,10 @@
 
 ## 牌例说明和索引
 
-- [自然役满合集逐局索引](../docs/yakuman_cases.md)
-- [国标番种牌例索引](../docs/guobiao_fan_cases.md)
-- [金八番的牌型分析](../docs/golden_eight_fan.md)
-- [装扮预设索引](../docs/cosmetic_templates.md)
+- [自然役满合集逐局索引](4P/所有役满合集/README.md)
+- [国标番种牌例索引](国标麻将/国标所有番种nomi/README.md)
+- [金八番的牌型分析](国标麻将/金八番/README.md)
+- [装扮预设索引](预设模版/README.md)
 - [活动场配置](../docs/replay_authoring.md#活动场配置补充)
 
 从构造器根目录可单独生成单倍役满篇。

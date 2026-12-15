@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 // Adapted from majsoul-replay-editor/tools/convert_paipu.mjs.
 // 本转换工具经唯一权利人授权采用 MIT，许可全文见仓库根目录 license。
-// 依赖的离线生成核心也采用 MIT，见 src/license。
+// 依赖的离线生成核心也采用 MIT，见 src/LICENSE。
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';

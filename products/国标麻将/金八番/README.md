@@ -2,7 +2,7 @@
 
 原文分析使用下文所列的计番口径。当前构造器的 26 局牌例均合计 8 番，其中 11 局将两个同类的 1 番合并显示为一条 2 番。原文参考 [幾愿的文章](https://www.bilibili.com/read/cv23418283)。
 
-承自 GrandDawn 与 Fat-pig-Cui 的上游项目文档，按 MIT 发布。 [原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E5%9B%BD%E6%A0%87%E9%BA%BB%E5%B0%86/%E9%87%91%E5%85%AB%E7%95%AA/README.md) · [许可](../license)
+承自 GrandDawn 与 Fat-pig-Cui 的上游项目文档，按 MIT 发布。 [原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E5%9B%BD%E6%A0%87%E9%BA%BB%E5%B0%86/%E9%87%91%E5%85%AB%E7%95%AA/README.md) · [许可](../../../LICENSE)
 
 ## 概念与分析
 
@@ -61,4 +61,4 @@
 
 ## 金八番总数量
 
-结合上表可知, **金八番的组合一共有26种**, 例子可见: [金八番牌例汇总](../products/国标麻将/金八番/金八番牌例汇总.js)
+结合上表可知, **金八番的组合一共有26种**, 例子可见: [金八番牌例汇总](金八番牌例汇总.js)

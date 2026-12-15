@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAX_PUBLIC_FILE_BYTES = 2 * 1024 * 1024
 FIXED_PATH_NAMES = {Path("AGENTS.md"), Path("tools/package-lock.json")}
+CONVENTIONAL_FILE_NAMES = {"README.md", "LICENSE", "NOTICE", "CONTRIBUTING.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"}
 PUBLIC_PATH_COMPONENT = re.compile(r"[a-z0-9_.]+")
 FORBIDDEN_SUFFIXES = {
     ".majset", ".recorddata", ".head", ".gz", ".wasm", ".data",
@@ -72,11 +73,14 @@ def main() -> None:
         and name.isprintable()
         and "\\" not in name
     }
+    product_readmes = {Path(name).with_name("README.md").as_posix() for name in product_sources}
+    upstream_paths = product_sources | product_readmes
     for path in files:
         relative = path.relative_to(ROOT)
-        preserves_upstream_name = unicodedata.normalize("NFC", relative.as_posix()) in product_sources
+        preserves_upstream_name = unicodedata.normalize("NFC", relative.as_posix()) in upstream_paths
+        name_parts = relative.parts[:-1] if relative.name in CONVENTIONAL_FILE_NAMES else relative.parts
         if (relative not in FIXED_PATH_NAMES and not preserves_upstream_name
-                and any(not PUBLIC_PATH_COMPONENT.fullmatch(part) for part in relative.parts)):
+                and any(not PUBLIC_PATH_COMPONENT.fullmatch(part) for part in name_parts)):
             errors.append(f"public path must use lowercase and underscores: {relative}")
             continue
         if path.is_symlink():
@@ -123,9 +127,9 @@ def main() -> None:
                     break
 
     required = {
-        Path("license"),
-        Path("src/license"), Path("src/notice"),
-        Path("products/license"), Path("products/notice"), Path("products/manifest.json"),
+        Path("LICENSE"),
+        Path("src/LICENSE"), Path("src/NOTICE"),
+        Path("products/LICENSE"), Path("products/NOTICE"), Path("products/manifest.json"),
     }
     available = {path.relative_to(ROOT) for path in files}
     for path in sorted(required - available):

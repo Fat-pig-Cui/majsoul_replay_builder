@@ -93,4 +93,4 @@ node tools/convert_paipu.mjs tests/fixtures/synthetic_generator.js \
 
 本场点数单独结算。荣和由放铳者承担。自摸时，有有效包杠则由包杠家承担全部本场。有且仅有一家包牌、且和牌点数全部属于包牌时，由该责任者承担全部本场。其余自摸情况由仍在局内的对手分摊。 [八局示例](../products/4P/包牌与包杠的本场划分/template.js) · [结算实现](../src/core/hule_one_player.ts)
 
-本文补充内容据 GrandDawn 与 Fat-pig-Cui 的上游中文指南及成品说明整理，按 MIT 发布。 [上游中文指南](https://github.com/Fat-pig-Cui/majsoul-replay-editor/tree/main/doc) · [活动场脚本](../products/其他活动场特殊规则/) · [许可](../license)
+本文补充内容据 GrandDawn 与 Fat-pig-Cui 的上游中文指南及成品说明整理，按 MIT 发布。 [上游中文指南](https://github.com/Fat-pig-Cui/majsoul-replay-editor/tree/main/doc) · [活动场脚本](../products/其他活动场特殊规则/) · [许可](../LICENSE)

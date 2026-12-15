@@ -10,7 +10,7 @@
 - `core/settlement.ts` 按付款人记录逐笔整数转账及牌桌奖励。自摸 `point_sum` 取各家实际取整后付款之和。赤羽花猪支付取 `max(8000, 查大叫点数)`。
 - `core/rng.ts` 提供可注入种子的 Fisher–Yates 洗牌。百搭候选比较时排除里宝，同分候选使用种子随机顺序，最终结算按正常规则计入里宝。
 
-修改 TypeScript 后运行 `npm test --prefix tools`。定点规则回归覆盖合成状态下的计番、结算和动作分支，golden 测试对照完整合成牌谱的动作与诊断。上游脚本兼容性由独立门禁覆盖。文件入口见 [规则回归](../tools/tests/known_rule_issues.test.mjs) 和 [上游示例](../products/readme.md)。
+修改 TypeScript 后运行 `npm test --prefix tools`。定点规则回归覆盖合成状态下的计番、结算和动作分支，golden 测试对照完整合成牌谱的动作与诊断。上游脚本兼容性由独立门禁覆盖。文件入口见 [规则回归](../tools/tests/known_rule_issues.test.mjs) 和 [上游示例](../products/README.md)。
 
 提交前的核心功能组按以下接口约定维护。每个用例只准备所需状态，直接核对动作结果、拒绝后的状态或手算预期。
 
@@ -35,4 +35,4 @@
 
 ## 来源与许可
 
-本目录的离线构造、计分和结算源码源自 GrandDawn 和 Fat-pig-Cui 的 [majsoul-replay-editor](https://github.com/Fat-pig-Cui/majsoul-replay-editor)。构造器加入了严格类型检查和显式宿主接口。授权范围见[来源声明](notice)，许可条款见 [MIT 许可证](license)。
+本目录的离线构造、计分和结算源码源自 GrandDawn 和 Fat-pig-Cui 的 [majsoul-replay-editor](https://github.com/Fat-pig-Cui/majsoul-replay-editor)。构造器加入了严格类型检查和显式宿主接口。授权范围见[来源声明](NOTICE)，许可条款见 [MIT 许可证](LICENSE)。
