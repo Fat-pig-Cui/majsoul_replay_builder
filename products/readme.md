@@ -12,6 +12,14 @@
 | `作弊牌型/` | 极端牌型及报菜名模板，部分场景的牌张数量超出常规限制 |
 | `examples/` | 上游入门脚本与基准输入 |
 
+## 牌例说明和索引
+
+- [自然役满合集逐局索引](../docs/yakuman_cases.md)
+- [国标番种牌例索引](../docs/guobiao_fan_cases.md)
+- [金八番的牌型分析](../docs/golden_eight_fan.md)
+- [装扮预设索引](../docs/cosmetic_templates.md)
+- [活动场配置](../docs/replay_authoring.md#活动场配置补充)
+
 从构造器根目录可单独生成单倍役满篇。
 
 ```sh

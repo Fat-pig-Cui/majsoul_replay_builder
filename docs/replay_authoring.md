@@ -45,7 +45,7 @@ node tools/convert_paipu.mjs tests/fixtures/synthetic_generator.js \
 | 占星、背水 | 占星 `mopai(seat, [index])` 可选候选牌位置。牌山余三张及以下开杠会触发校验提示。背水以 `qiepai(tile, true, [type])` 选择立直类型，`type` 为 0、1 或 2。 |
 | 魂之一击 | `hunzhiyiji_mode: true`。连续摸牌计数归零后的三次暗杠各接一次岭上摸牌，计数保持 0。见 [动作示例](../tests/fixtures/activity_soul_strike.js)。 |
 | 下克上 | `amusement_switches: [18]`。按和牌当时点数计算倍率，小于 10000 为 4 倍，10000 至 19999 为 3 倍，20000 至 29999 为 2 倍，其余为 1 倍。见 [跨局示例](../tests/fixtures/activity_score_multiplier.js)。 |
-| 强夺、宝牌双刃 | 强夺用 `qiangduoSubmit()` 和 `qiangduoTake()` 写入交牌与取牌动作。模式 ID、开关和宝牌双刃计番口径见 [活动场配置](../readme.md)。 |
+| 强夺、宝牌双刃 | 强夺用 `qiangduoSubmit()` 和 `qiangduoTake()` 写入交牌与取牌动作。强夺设置 `meta.mode_id: 54` 和 `amusement_switches: [19]`。宝牌双刃设置 `meta.mode_id: 55` 和 `baopaishuangren_mode: true`。 |
 | 二人、开立直、血流 | 二人可参考模式 21。血流可以打到荒牌，或显式用 `hupai(true)` 结束。 |
 | 国标、古役 | 国标用 `_guobiao: true`，补花另设 `_guobiao_huapai: true`，当前构造示例用 `0m` 代表花牌。雀魂古役用 `guyi_mode: true`，一番街古役用 `_yifanjieguyi: true`。见 [国标补花](../tests/fixtures/display_flower.js)、[雀魂古役](../products/古役专题/雀魂古役.js) 和 [一番街古役](../products/古役专题/一番街特色古役.js)。 |
 
@@ -57,3 +57,40 @@ node tools/convert_paipu.mjs tests/fixtures/synthetic_generator.js \
 
 两份示例均可作为 `tools/convert_paipu.mjs` 的输入。
 
+
+## 牌山占位、摸切队列与查询
+
+`randomPaishan(head, tail)` 的头尾和 `begin_tiles` 都可使用占位符。除任意剩余牌 `.` 外，还可用字牌 `H`、老头牌 `T`、幺九牌 `Y`、中张牌 `D`，以及按花色限定的 `M`、`P`、`S`。指定类别的牌用完后，从剩余牌中随机补一张。常规四麻可用 `randomPaishan('', '1z....')` 把东设为第一张表宝牌指示牌。
+
+`setDealTiles()` 和 `setDiscardTiles()` 接收按座次排列的牌串，从左往右消耗。显式指定摸牌或切牌时，使用该动作传入的牌。队列中的 `.` 分别表示正常从牌山摸牌和直接摸切。队列耗尽后恢复默认取牌方式。
+
+| 快捷函数 | 行为 |
+| :---: | :---: |
+| `normalMoqie(n)`、`moqieLiqi(n)` | 连续执行 `n` 次摸切或摸牌立直。也可传单张牌码，指定一次摸牌后所切的牌。 |
+| `comboMopai(n)` | 连续执行 `n` 次自家鸣牌和补摸。也可传牌码，指定一次自家鸣牌。 |
+| `mingQiepai(tiles)` | 传两张及以上牌时指定从手中拿出的副露牌，传单张时自动鸣牌后切指定牌。传数字时重复自动鸣切。 |
+| `zimoHu(end?)` | 摸牌后调用 `hupai(end)`。 |
+| `moqieLiuju()` | 按当前可摸牌数摸切，随后提交荒牌流局。 |
+
+`calcHupai(separate('19m19p19s11234567z'))` 返回 `3`，表示国士型。常见返回值为 `0`（未成形）、`1`（一般型）、`2`（七对子）与 `3`（国士型）。国标的 `4` 与 `5` 分别表示不含或含组合龙的全不靠类牌型，`6–11` 表示其他组合龙，一番街古役的 `12` 表示十三不搭。和牌形和计番是两个步骤，是否满足起和条件仍取决于当前规则。 [查询实现](../src/core/exported_utils.ts)
+
+## 活动场配置补充
+
+以下字段写入 `setConfig()` 的 `mode.detail_rule`。
+
+| 字段 | 当前离线实现 |
+| :---: | :---: |
+| `dora3_mode: true`、`muyu_mode: true` | 宝牌狂热与龙之目玉均从三枚表宝牌指示牌开始。龙之目玉还可用 `setMuyuSeats('10')` 按顺序指定座位 1、0。 |
+| `zhanxing: true` | 占星摸牌可以通过 `mopai([index])` 指定位置，索引从 0 开始，未选牌继续保留。 |
+| `tianming_mode: true` | 天命牌使用 `t` 后缀。荣和张及副露中来自他家的牌不计入自有天命牌。 |
+| `yongchang_mode: true` | 咏唱分别按摸切和手切的最长连续段计算绯与苍。 |
+| `jiuchao_mode: true`、`begin_open_mode: true` | 明镜使用带 `t` 后缀的透明牌并采用头跳。配牌明牌记录开局时公开牌张。 |
+| `field_spell_mode: 30504` | 幻境传说按百位、万位、个位分别读取机会卡、命运卡、庄家卡。示例配置对应胜负手、厄运沙漏、炒作。 |
+
+## 包牌、包杠与本场
+
+在当前立直麻将构造器中，包牌对应的役满点数在自摸时由责任者承担。荣和时，责任者与放铳者各承担包牌部分的一半，放铳者另付未包部分。脚本可用 `_baogang: true` 启用包杠，大明杠补摸自摸时由供杠者承担按一般自摸分摊的点数。
+
+本场点数单独结算。荣和由放铳者承担。自摸时，有有效包杠则由包杠家承担全部本场。有且仅有一家包牌、且和牌点数全部属于包牌时，由该责任者承担全部本场。其余自摸情况由仍在局内的对手分摊。 [八局示例](../products/4P/包牌与包杠的本场划分/template.js) · [结算实现](../src/core/hule_one_player.ts)
+
+本文补充内容据 GrandDawn 与 Fat-pig-Cui 的上游中文指南及成品说明整理，按 MIT 发布。 [上游中文指南](https://github.com/Fat-pig-Cui/majsoul-replay-editor/tree/main/doc) · [活动场脚本](../products/其他活动场特殊规则/) · [许可](../license)
