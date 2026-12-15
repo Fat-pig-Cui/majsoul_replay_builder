@@ -24,6 +24,8 @@ node tools/convert_paipu.mjs tests/fixtures/synthetic_generator.js \
 
 [四麻起手示例](../tests/fixtures/synthetic_generator.js) · [三麻](../tests/fixtures/replay_golden/3p_default.js) · [二麻](../tests/fixtures/replay_golden/2p_default.js) · [多局](../tests/fixtures/replay_golden/4p_multi_round.js)
 
+上游三麻成品展示了三局连续构造，包括立直、连续杠和拔北。每局设置完起手后先初始化牌山，再执行首个动作。 [三麻成品](../products/examples/2.js)
+
 ## 摸切、鸣牌与结束小局
 
 | 调用 | 用法 |

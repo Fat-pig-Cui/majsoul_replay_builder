@@ -10,6 +10,8 @@ and replay links were removed from comments where present. The examples retain
 their gameplay actions, hands, and configuration values.
 The Teru baiman reconstruction adds the missing replacement draw after
 the open kan.
+The three-player example products/examples/2.js initializes the wall before
+the first action of its third round.
 
 The migrated Chinese documentation in products/ and docs/ is distributed under the MIT
 License. The documents retain upstream attribution and link to the original

@@ -241,6 +241,10 @@
       "rounds": 9,
       "source": "examples/1.js"
     },
+    "examples/2.js": {
+      "rounds": 3,
+      "source": "examples/2.js"
+    },
     "examples/3.js": {
       "rounds": 3,
       "source": "examples/3.js"
