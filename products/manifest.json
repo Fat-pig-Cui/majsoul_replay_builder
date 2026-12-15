@@ -1,0 +1,785 @@
+{
+  "source": "https://github.com/Fat-pig-Cui/majsoul-replay-editor",
+  "license": "MIT",
+  "seed": "1831565813",
+  "scenarios": {
+    "3P/三国鼎立.js": {
+      "rounds": 1,
+      "source": "products/3P/三国鼎立.js"
+    },
+    "3P/三家流满.js": {
+      "rounds": 1,
+      "source": "products/3P/三家流满.js"
+    },
+    "3P/对局操作语音合集/template.js": {
+      "rounds": 2,
+      "source": "products/3P/对局操作语音合集/template.js"
+    },
+    "3P/最长菜名与最高番数/template.js": {
+      "rounds": 3,
+      "source": "products/3P/最长菜名与最高番数/template.js"
+    },
+    "3P/最高最低巡目_牌河最多最少.js": {
+      "rounds": 4,
+      "source": "products/3P/最高最低巡目_牌河最多最少.js"
+    },
+    "3P/零本场一二三位最高分最低分.js": {
+      "rounds": 3,
+      "source": "products/3P/零本场一二三位最高分最低分.js"
+    },
+    "4P/一些无宝累满或三倍满的牌型.js": {
+      "rounds": 5,
+      "source": "products/4P/一些无宝累满或三倍满的牌型.js"
+    },
+    "4P/一些至少一百符的牌型.js": {
+      "rounds": 14,
+      "source": "products/4P/一些至少一百符的牌型.js"
+    },
+    "4P/三家和了流局.js": {
+      "rounds": 1,
+      "source": "products/4P/三家和了流局.js"
+    },
+    "4P/三家流满.js": {
+      "rounds": 1,
+      "source": "products/4P/三家流满.js"
+    },
+    "4P/三种途中流局似乎同时出现.js": {
+      "rounds": 1,
+      "source": "products/4P/三种途中流局似乎同时出现.js"
+    },
+    "4P/修罗之战相关/天和破地和.js": {
+      "rounds": 1,
+      "source": "products/4P/修罗之战相关/天和破地和.js"
+    },
+    "4P/修罗之战相关/放铳不破流满.js": {
+      "rounds": 1,
+      "source": "products/4P/修罗之战相关/放铳不破流满.js"
+    },
+    "4P/修罗之战相关/最高巡目_牌河最多.js": {
+      "rounds": 1,
+      "source": "products/4P/修罗之战相关/最高巡目_牌河最多.js"
+    },
+    "4P/切任何一张牌都是非振听役满听牌.js": {
+      "rounds": 10,
+      "source": "products/4P/切任何一张牌都是非振听役满听牌.js"
+    },
+    "4P/包牌与包杠的本场划分/template.js": {
+      "rounds": 8,
+      "source": "products/4P/包牌与包杠的本场划分/template.js"
+    },
+    "4P/十一倍铳满_零本场一位最高分四位最低分.js": {
+      "rounds": 1,
+      "source": "products/4P/十一倍铳满_零本场一位最高分四位最低分.js"
+    },
+    "4P/十倍铳满.js": {
+      "rounds": 1,
+      "source": "products/4P/十倍铳满.js"
+    },
+    "4P/和牌却被飞.js": {
+      "rounds": 2,
+      "source": "products/4P/和牌却被飞.js"
+    },
+    "4P/四国鼎立.js": {
+      "rounds": 1,
+      "source": "products/4P/四国鼎立.js"
+    },
+    "4P/大三元大四喜包牌同时出现.js": {
+      "rounds": 1,
+      "source": "products/4P/大三元大四喜包牌同时出现.js"
+    },
+    "4P/大三元大四喜四杠子包牌同时出现.js": {
+      "rounds": 2,
+      "source": "products/4P/大三元大四喜四杠子包牌同时出现.js"
+    },
+    "4P/影视作品名场面还原/天和街浪子/天贵史VS原田克美_最终二人麻将决战.js": {
+      "rounds": 1,
+      "source": "products/4P/影视作品名场面还原/天和街浪子/天贵史VS原田克美_最终二人麻将决战.js"
+    },
+    "4P/影视作品名场面还原/天才麻将少女/两番七十符_宫永咲初出茅庐正负零.js": {
+      "rounds": 1,
+      "source": "products/4P/影视作品名场面还原/天才麻将少女/两番七十符_宫永咲初出茅庐正负零.js"
+    },
+    "4P/影视作品名场面还原/天才麻将少女/宫永咲vs天江衣_预选团体赛决赛大将后半战四局.js": {
+      "rounds": 5,
+      "source": "products/4P/影视作品名场面还原/天才麻将少女/宫永咲vs天江衣_预选团体赛决赛大将后半战四局.js"
+    },
+    "4P/影视作品名场面还原/天才麻将少女/照姐铳倍满_阿知贺篇全国半决赛先锋后半战最后一局.js": {
+      "rounds": 1,
+      "source": "products/4P/影视作品名场面还原/天才麻将少女/照姐铳倍满_阿知贺篇全国半决赛先锋后半战最后一局.js"
+    },
+    "4P/影视作品名场面还原/天才麻将少女/电光毒龙钻_阿知贺篇全国半决赛先锋前半战照姐自摸亲跳满.js": {
+      "rounds": 1,
+      "source": "products/4P/影视作品名场面还原/天才麻将少女/电光毒龙钻_阿知贺篇全国半决赛先锋前半战照姐自摸亲跳满.js"
+    },
+    "4P/所有役满合集/01_单倍役满.js": {
+      "rounds": 11,
+      "source": "products/4P/所有役满合集/01_单倍役满.js",
+      "yakumanMultiplier": 1
+    },
+    "4P/所有役满合集/02_双倍役满_非复合.js": {
+      "rounds": 4,
+      "source": "products/4P/所有役满合集/02_双倍役满_非复合.js",
+      "yakumanMultiplier": 2
+    },
+    "4P/所有役满合集/03_双倍役满_复合.js": {
+      "rounds": 23,
+      "source": "products/4P/所有役满合集/03_双倍役满_复合.js",
+      "yakumanMultiplier": 2
+    },
+    "4P/所有役满合集/04_三倍役满_21.js": {
+      "rounds": 15,
+      "source": "products/4P/所有役满合集/04_三倍役满_21.js",
+      "yakumanMultiplier": 3
+    },
+    "4P/所有役满合集/05_三倍役满_111.js": {
+      "rounds": 9,
+      "source": "products/4P/所有役满合集/05_三倍役满_111.js",
+      "yakumanMultiplier": 3
+    },
+    "4P/所有役满合集/06_四倍役满_1111_22.js": {
+      "rounds": 3,
+      "source": "products/4P/所有役满合集/06_四倍役满_1111_22.js",
+      "yakumanMultiplier": 4
+    },
+    "4P/所有役满合集/07_四倍役满_211.js": {
+      "rounds": 20,
+      "source": "products/4P/所有役满合集/07_四倍役满_211.js",
+      "yakumanMultiplier": 4
+    },
+    "4P/所有役满合集/08_五倍役满_221.js": {
+      "rounds": 4,
+      "source": "products/4P/所有役满合集/08_五倍役满_221.js",
+      "yakumanMultiplier": 5
+    },
+    "4P/所有役满合集/09_五倍役满_2111.js": {
+      "rounds": 7,
+      "source": "products/4P/所有役满合集/09_五倍役满_2111.js",
+      "yakumanMultiplier": 5
+    },
+    "4P/所有役满合集/10_六倍役满_2211.js": {
+      "rounds": 3,
+      "source": "products/4P/所有役满合集/10_六倍役满_2211.js",
+      "yakumanMultiplier": 6
+    },
+    "4P/所有报菜名合集/template.js": {
+      "rounds": 20,
+      "source": "products/4P/所有报菜名合集/template.js"
+    },
+    "4P/所有牌全红并荒牌流局.js": {
+      "rounds": 1,
+      "source": "products/4P/所有牌全红并荒牌流局.js"
+    },
+    "4P/打点计算.js": {
+      "rounds": 13,
+      "source": "products/4P/打点计算.js"
+    },
+    "4P/报菜名的三种字体大小.js": {
+      "rounds": 5,
+      "source": "products/4P/报菜名的三种字体大小.js"
+    },
+    "4P/最长菜名与最高番数/template.js": {
+      "rounds": 2,
+      "source": "products/4P/最长菜名与最高番数/template.js"
+    },
+    "4P/最高最低巡目_牌河最多最少.js": {
+      "rounds": 4,
+      "source": "products/4P/最高最低巡目_牌河最多最少.js"
+    },
+    "4P/真_字一色.js": {
+      "rounds": 1,
+      "source": "products/4P/真_字一色.js"
+    },
+    "4P/立直后开杠打点反而可能变小.js": {
+      "rounds": 2,
+      "source": "products/4P/立直后开杠打点反而可能变小.js"
+    },
+    "4P/荣和只有一番自摸却有满贯的牌型.js": {
+      "rounds": 2,
+      "source": "products/4P/荣和只有一番自摸却有满贯的牌型.js"
+    },
+    "4P/装扮预览.js": {
+      "rounds": 2,
+      "source": "products/4P/装扮预览.js"
+    },
+    "4P/赤羽之战相关/template.js": {
+      "rounds": 7,
+      "source": "products/4P/赤羽之战相关/template.js"
+    },
+    "4P/赤羽之战相关/天和不破地和.js": {
+      "rounds": 1,
+      "source": "products/4P/赤羽之战相关/天和不破地和.js"
+    },
+    "4P/赤羽之战相关/开杠击飞.js": {
+      "rounds": 1,
+      "source": "products/4P/赤羽之战相关/开杠击飞.js"
+    },
+    "4P/赤羽之战相关/最高最低巡目_牌河最多最少.js": {
+      "rounds": 6,
+      "source": "products/4P/赤羽之战相关/最高最低巡目_牌河最多最少.js"
+    },
+    "4P/赤羽之战相关/理论最大牌型.js": {
+      "rounds": 1,
+      "source": "products/4P/赤羽之战相关/理论最大牌型.js"
+    },
+    "4P/起手也随机化的对局.js": {
+      "rounds": 1,
+      "source": "products/4P/起手也随机化的对局.js"
+    },
+    "4P/随机皮肤随机装扮展示.js": {
+      "rounds": 1,
+      "source": "products/4P/随机皮肤随机装扮展示.js"
+    },
+    "4P/雀士的本愿.js": {
+      "rounds": 1,
+      "source": "products/4P/雀士的本愿.js"
+    },
+    "4P/零本场二三位最高分最低分.js": {
+      "rounds": 3,
+      "source": "products/4P/零本场二三位最高分最低分.js"
+    },
+    "examples/1.js": {
+      "rounds": 9,
+      "source": "examples/1.js"
+    },
+    "examples/3.js": {
+      "rounds": 3,
+      "source": "examples/3.js"
+    },
+    "examples/4.js": {
+      "rounds": 22,
+      "source": "examples/4.js"
+    },
+    "examples/demo.js": {
+      "rounds": 1,
+      "source": "examples/demo.js"
+    },
+    "作弊牌型/万物生长.js": {
+      "rounds": 1,
+      "source": "products/作弊牌型/万物生长.js"
+    },
+    "作弊牌型/大小四喜同时出现的判别.js": {
+      "rounds": 1,
+      "source": "products/作弊牌型/大小四喜同时出现的判别.js"
+    },
+    "作弊牌型/天地创造.js": {
+      "rounds": 1,
+      "source": "products/作弊牌型/天地创造.js"
+    },
+    "作弊牌型/早期一些测试样例.js": {
+      "rounds": 4,
+      "source": "products/作弊牌型/早期一些测试样例.js"
+    },
+    "作弊牌型/纯享版报菜名/template.js": {
+      "rounds": 2,
+      "source": "products/作弊牌型/纯享版报菜名/template.js"
+    },
+    "作弊牌型/纯享版报菜名/template_branch.js": {
+      "rounds": 10,
+      "source": "products/作弊牌型/纯享版报菜名/template_branch.js"
+    },
+    "其他活动场特殊规则/万象修罗/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/万象修罗/demo01.js"
+    },
+    "其他活动场特殊规则/万象修罗/伪七倍役满.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/万象修罗/伪七倍役满.js"
+    },
+    "其他活动场特殊规则/万象修罗/国士无双十三面枪暗杠.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/万象修罗/国士无双十三面枪暗杠.js"
+    },
+    "其他活动场特殊规则/下克上/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/下克上/demo01.js"
+    },
+    "其他活动场特殊规则/占星之战/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/占星之战/demo01.js"
+    },
+    "其他活动场特殊规则/咏唱之战/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/咏唱之战/demo01.js"
+    },
+    "其他活动场特殊规则/天命之战/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/天命之战/demo01.js"
+    },
+    "其他活动场特殊规则/宝牌狂热/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/宝牌狂热/demo01.js"
+    },
+    "其他活动场特殊规则/幻境传说/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/幻境传说/demo01.js"
+    },
+    "其他活动场特殊规则/明镜之战/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/明镜之战/demo01.js"
+    },
+    "其他活动场特殊规则/暗夜之战/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/暗夜之战/demo01.js"
+    },
+    "其他活动场特殊规则/暗夜之战/四家流满.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/暗夜之战/四家流满.js"
+    },
+    "其他活动场特殊规则/混合模式_零本场四位最低分.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/混合模式_零本场四位最低分.js"
+    },
+    "其他活动场特殊规则/背水之战/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/背水之战/demo01.js"
+    },
+    "其他活动场特殊规则/配牌明牌/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/配牌明牌/demo01.js"
+    },
+    "其他活动场特殊规则/魂之一击/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/魂之一击/demo01.js"
+    },
+    "其他活动场特殊规则/魂之一击/魂之一击效果因暗杠延长三巡.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/魂之一击/魂之一击效果因暗杠延长三巡.js"
+    },
+    "其他活动场特殊规则/龙之目玉/demo01.js": {
+      "rounds": 1,
+      "source": "products/其他活动场特殊规则/龙之目玉/demo01.js"
+    },
+    "古役专题/一番街特色古役.js": {
+      "rounds": 15,
+      "source": "products/古役专题/一番街特色古役.js"
+    },
+    "古役专题/雀魂古役.js": {
+      "rounds": 14,
+      "source": "products/古役专题/雀魂古役.js"
+    },
+    "国标麻将/国标所有番种nomi/1_88到32番.js": {
+      "rounds": 18,
+      "source": "products/国标麻将/国标所有番种nomi/1_88到32番.js"
+    },
+    "国标麻将/国标所有番种nomi/2_24到12番.js": {
+      "rounds": 20,
+      "source": "products/国标麻将/国标所有番种nomi/2_24到12番.js"
+    },
+    "国标麻将/国标所有番种nomi/3_8到4番.js": {
+      "rounds": 20,
+      "source": "products/国标麻将/国标所有番种nomi/3_8到4番.js"
+    },
+    "国标麻将/国标所有番种nomi/4_2到1番.js": {
+      "rounds": 24,
+      "source": "products/国标麻将/国标所有番种nomi/4_2到1番.js"
+    },
+    "国标麻将/国标所有番种nomi/5_明暗杠_天地人和.js": {
+      "rounds": 5,
+      "source": "products/国标麻将/国标所有番种nomi/5_明暗杠_天地人和.js"
+    },
+    "国标麻将/无花牌理论最大牌型.js": {
+      "rounds": 1,
+      "source": "products/国标麻将/无花牌理论最大牌型.js"
+    },
+    "国标麻将/有花牌理论最大牌型.js": {
+      "rounds": 1,
+      "source": "products/国标麻将/有花牌理论最大牌型.js"
+    },
+    "国标麻将/番种测试/套算一次原则测试.js": {
+      "rounds": 7,
+      "source": "products/国标麻将/番种测试/套算一次原则测试.js"
+    },
+    "国标麻将/番种测试/组合龙_平和.js": {
+      "rounds": 1,
+      "source": "products/国标麻将/番种测试/组合龙_平和.js"
+    },
+    "国标麻将/金八番/金八番牌例汇总.js": {
+      "rounds": 26,
+      "source": "products/国标麻将/金八番/金八番牌例汇总.js"
+    },
+    "自制模式/二人麻将/demo01.js": {
+      "rounds": 1,
+      "source": "products/自制模式/二人麻将/demo01.js"
+    },
+    "自制模式/开立直/demo01.js": {
+      "rounds": 1,
+      "source": "products/自制模式/开立直/demo01.js"
+    },
+    "自制模式/开立直/demo02.js": {
+      "rounds": 1,
+      "source": "products/自制模式/开立直/demo02.js"
+    },
+    "自制模式/血流成河/demo01.js": {
+      "rounds": 1,
+      "source": "products/自制模式/血流成河/demo01.js"
+    },
+    "自制模式/血流成河/demo02.js": {
+      "rounds": 1,
+      "source": "products/自制模式/血流成河/demo02.js"
+    },
+    "预设模版/Fate联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/Fate联动/原皮.js"
+    },
+    "预设模版/Fate联动/命运之夜.js": {
+      "rounds": 1,
+      "source": "products/预设模版/Fate联动/命运之夜.js"
+    },
+    "预设模版/Fate联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/Fate联动/契约.js"
+    },
+    "预设模版/东南西北四贵人/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/东南西北四贵人/原皮.js"
+    },
+    "预设模版/东南西北四贵人/原皮_名称座次对应.js": {
+      "rounds": 1,
+      "source": "products/预设模版/东南西北四贵人/原皮_名称座次对应.js"
+    },
+    "预设模版/东南西北四贵人/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/东南西北四贵人/契约.js"
+    },
+    "预设模版/东南西北四贵人/契约_名称座次对应.js": {
+      "rounds": 1,
+      "source": "products/预设模版/东南西北四贵人/契约_名称座次对应.js"
+    },
+    "预设模版/伊莉雅联动/Prism_Live.js": {
+      "rounds": 1,
+      "source": "products/预设模版/伊莉雅联动/Prism_Live.js"
+    },
+    "预设模版/伊莉雅联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/伊莉雅联动/原皮.js"
+    },
+    "预设模版/伊莉雅联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/伊莉雅联动/契约.js"
+    },
+    "预设模版/偶像大师联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/偶像大师联动/原皮.js"
+    },
+    "预设模版/偶像大师联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/偶像大师联动/契约.js"
+    },
+    "预设模版/偶像大师联动/悠然格调.js": {
+      "rounds": 1,
+      "source": "products/预设模版/偶像大师联动/悠然格调.js"
+    },
+    "预设模版/刀剑神域联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/刀剑神域联动/原皮.js"
+    },
+    "预设模版/刀剑神域联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/刀剑神域联动/契约.js"
+    },
+    "预设模版/刀剑神域联动/绀碧之界.js": {
+      "rounds": 1,
+      "source": "products/预设模版/刀剑神域联动/绀碧之界.js"
+    },
+    "预设模版/天麻一期联动/兔耳派对.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻一期联动/兔耳派对.js"
+    },
+    "预设模版/天麻一期联动/凛然花开.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻一期联动/凛然花开.js"
+    },
+    "预设模版/天麻一期联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻一期联动/原皮.js"
+    },
+    "预设模版/天麻一期联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻一期联动/契约.js"
+    },
+    "预设模版/天麻二期联动/兔耳派对.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻二期联动/兔耳派对.js"
+    },
+    "预设模版/天麻二期联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻二期联动/原皮.js"
+    },
+    "预设模版/天麻二期联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/天麻二期联动/契约.js"
+    },
+    "预设模版/小清水亚美配音.js": {
+      "rounds": 1,
+      "source": "products/预设模版/小清水亚美配音.js"
+    },
+    "预设模版/斗牌传说联动/原皮_光暗对决.js": {
+      "rounds": 1,
+      "source": "products/预设模版/斗牌传说联动/原皮_光暗对决.js"
+    },
+    "预设模版/斗牌传说联动/原皮_契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/斗牌传说联动/原皮_契约.js"
+    },
+    "预设模版/斗牌传说联动/契约_光暗对决.js": {
+      "rounds": 1,
+      "source": "products/预设模版/斗牌传说联动/契约_光暗对决.js"
+    },
+    "预设模版/服饰系列/3P/云泉意暖.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/云泉意暖.js"
+    },
+    "预设模版/服饰系列/3P/圣谛遗章.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/圣谛遗章.js"
+    },
+    "预设模版/服饰系列/3P/奇遇星光.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/奇遇星光.js"
+    },
+    "预设模版/服饰系列/3P/心跳时速.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/心跳时速.js"
+    },
+    "预设模版/服饰系列/3P/无拘乐趣.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/无拘乐趣.js"
+    },
+    "预设模版/服饰系列/3P/枕边私语.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/枕边私语.js"
+    },
+    "预设模版/服饰系列/3P/流连深蓝.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/流连深蓝.js"
+    },
+    "预设模版/服饰系列/3P/绮春歌.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/绮春歌.js"
+    },
+    "预设模版/服饰系列/3P/缘结祈岁.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/缘结祈岁.js"
+    },
+    "预设模版/服饰系列/3P/贺今朝.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/贺今朝.js"
+    },
+    "预设模版/服饰系列/3P/足尖独白.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/足尖独白.js"
+    },
+    "预设模版/服饰系列/3P/迷人礼颂.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/迷人礼颂.js"
+    },
+    "预设模版/服饰系列/3P/馥郁满室.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/3P/馥郁满室.js"
+    },
+    "预设模版/服饰系列/4P/不寐之绊.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/不寐之绊.js"
+    },
+    "预设模版/服饰系列/4P/云窗春几枝_雪间春信.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/云窗春几枝_雪间春信.js"
+    },
+    "预设模版/服饰系列/4P/云踪侠影.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/云踪侠影.js"
+    },
+    "预设模版/服饰系列/4P/佳期不负_夏日风物诗.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/佳期不负_夏日风物诗.js"
+    },
+    "预设模版/服饰系列/4P/假日之滨.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/假日之滨.js"
+    },
+    "预设模版/服饰系列/4P/冬日心愿簿.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/冬日心愿簿.js"
+    },
+    "预设模版/服饰系列/4P/化妆舞会.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/化妆舞会.js"
+    },
+    "预设模版/服饰系列/4P/命运之夏.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/命运之夏.js"
+    },
+    "预设模版/服饰系列/4P/四方雀者.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/四方雀者.js"
+    },
+    "预设模版/服饰系列/4P/圣诞嘉年华.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/圣诞嘉年华.js"
+    },
+    "预设模版/服饰系列/4P/夏风吹拂.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/夏风吹拂.js"
+    },
+    "预设模版/服饰系列/4P/天黑请闭眼.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/天黑请闭眼.js"
+    },
+    "预设模版/服饰系列/4P/悸动之夏.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/悸动之夏.js"
+    },
+    "预设模版/服饰系列/4P/惊鸿岁.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/惊鸿岁.js"
+    },
+    "预设模版/服饰系列/4P/摇曳心情.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/摇曳心情.js"
+    },
+    "预设模版/服饰系列/4P/新年初诣_万象沐春.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/新年初诣_万象沐春.js"
+    },
+    "预设模版/服饰系列/4P/春日返校季.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/春日返校季.js"
+    },
+    "预设模版/服饰系列/4P/春池小憩_氤氲浮光.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/春池小憩_氤氲浮光.js"
+    },
+    "预设模版/服饰系列/4P/昭华年_择芳意.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/昭华年_择芳意.js"
+    },
+    "预设模版/服饰系列/4P/暖冬邂逅_新岁景明.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/暖冬邂逅_新岁景明.js"
+    },
+    "预设模版/服饰系列/4P/月夜华尔兹_拂晓的G大调.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/月夜华尔兹_拂晓的G大调.js"
+    },
+    "预设模版/服饰系列/4P/校园微风.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/校园微风.js"
+    },
+    "预设模版/服饰系列/4P/海滩派对.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/海滩派对.js"
+    },
+    "预设模版/服饰系列/4P/清凉夏日.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/清凉夏日.js"
+    },
+    "预设模版/服饰系列/4P/玩转夏日.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/玩转夏日.js"
+    },
+    "预设模版/服饰系列/4P/甜蜜茶点_醇香初夏.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/甜蜜茶点_醇香初夏.js"
+    },
+    "预设模版/服饰系列/4P/甜蜜魔法_新岁添喜.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/甜蜜魔法_新岁添喜.js"
+    },
+    "预设模版/服饰系列/4P/白色礼赞_细雪呈瑞.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/白色礼赞_细雪呈瑞.js"
+    },
+    "预设模版/服饰系列/4P/睡前故事_满分假期.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/睡前故事_满分假期.js"
+    },
+    "预设模版/服饰系列/4P/纯白乐章.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/纯白乐章.js"
+    },
+    "预设模版/服饰系列/4P/花火之约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/花火之约.js"
+    },
+    "预设模版/服饰系列/4P/雪夜絮语_瑞雪迎新.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/雪夜絮语_瑞雪迎新.js"
+    },
+    "预设模版/服饰系列/4P/魇魔之约_暗夜法则.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/魇魔之约_暗夜法则.js"
+    },
+    "预设模版/服饰系列/4P/鸢尾花之夜_温存韶光.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/4P/鸢尾花之夜_温存韶光.js"
+    },
+    "预设模版/服饰系列/三丽鸥联动_异想烂漫.js": {
+      "rounds": 1,
+      "source": "products/预设模版/服饰系列/三丽鸥联动_异想烂漫.js"
+    },
+    "预设模版/植田佳奈配音.js": {
+      "rounds": 1,
+      "source": "products/预设模版/植田佳奈配音.js"
+    },
+    "预设模版/狂赌之渊联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/狂赌之渊联动/原皮.js"
+    },
+    "预设模版/狂赌之渊联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/狂赌之渊联动/契约.js"
+    },
+    "预设模版/狂赌之渊联动/百花撩乱.js": {
+      "rounds": 1,
+      "source": "products/预设模版/狂赌之渊联动/百花撩乱.js"
+    },
+    "预设模版/蔚蓝档案联动/华芳雅韵.js": {
+      "rounds": 1,
+      "source": "products/预设模版/蔚蓝档案联动/华芳雅韵.js"
+    },
+    "预设模版/蔚蓝档案联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/蔚蓝档案联动/原皮.js"
+    },
+    "预设模版/蔚蓝档案联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/蔚蓝档案联动/契约.js"
+    },
+    "预设模版/辉夜大小姐联动/偷心怪盗.js": {
+      "rounds": 1,
+      "source": "products/预设模版/辉夜大小姐联动/偷心怪盗.js"
+    },
+    "预设模版/辉夜大小姐联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/辉夜大小姐联动/原皮.js"
+    },
+    "预设模版/辉夜大小姐联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/辉夜大小姐联动/契约.js"
+    },
+    "预设模版/银魂联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/银魂联动/原皮.js"
+    },
+    "预设模版/银魂联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/银魂联动/契约.js"
+    },
+    "预设模版/银魂联动/麻将桌即人生.js": {
+      "rounds": 1,
+      "source": "products/预设模版/银魂联动/麻将桌即人生.js"
+    },
+    "预设模版/鲁鲁修联动/原皮.js": {
+      "rounds": 1,
+      "source": "products/预设模版/鲁鲁修联动/原皮.js"
+    },
+    "预设模版/鲁鲁修联动/契约.js": {
+      "rounds": 1,
+      "source": "products/预设模版/鲁鲁修联动/契约.js"
+    },
+    "预设模版/鲁鲁修联动/棋盘晚宴.js": {
+      "rounds": 1,
+      "source": "products/预设模版/鲁鲁修联动/棋盘晚宴.js"
+    }
+  }
+}

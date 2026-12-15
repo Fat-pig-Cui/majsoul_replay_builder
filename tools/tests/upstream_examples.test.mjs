@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// 上游示例门禁：固定种子执行 examples/ 的合成脚本，
+// 上游示例门禁：固定种子执行 products/ 的合成脚本，
 // 检查成功、预期小局数、无 error 诊断，并确认重复执行逐字节一致。
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,15 +8,15 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {repositoryRoot, runtimeRoot} from '../build_replay_runtime.mjs';
 
-const examplesRoot = path.join(repositoryRoot, 'examples');
-const manifest = JSON.parse(fs.readFileSync(path.join(examplesRoot, 'manifest.json'), 'utf8'));
+const productsRoot = path.join(repositoryRoot, 'products');
+const manifest = JSON.parse(fs.readFileSync(path.join(productsRoot, 'manifest.json'), 'utf8'));
 const worker = path.join(repositoryRoot, 'tools', 'lib', 'replay_worker.mjs');
 const runtime = path.join(runtimeRoot, 'offline.js');
 
 const runExample = file => {
     const stdout = execFileSync(
         process.execPath,
-        [worker, path.join(examplesRoot, file), runtime, manifest.seed],
+        [worker, path.join(productsRoot, file), runtime, manifest.seed],
         {maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']},
     );
     return JSON.parse(stdout.toString('utf8'));
@@ -27,10 +27,10 @@ test('示例目录与清单逐项一致', () => {
         return fs.readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
             const relative = prefix + entry.name;
             if (entry.isDirectory()) return scripts(path.join(directory, entry.name), relative + '/');
-            return entry.isFile() && entry.name.endsWith('.js') ? [relative] : [];
+            return entry.isFile() && entry.name.endsWith('.js') ? [relative.normalize('NFC')] : [];
         });
     }
-    assert.deepEqual(scripts(examplesRoot).sort(), Object.keys(manifest.scenarios).sort());
+    assert.deepEqual(scripts(productsRoot).sort(), Object.keys(manifest.scenarios).map(name => name.normalize('NFC')).sort());
 });
 
 for (const [file, expected] of Object.entries(manifest.scenarios)) {

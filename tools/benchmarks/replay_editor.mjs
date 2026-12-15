@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {buildRuntime, repositoryRoot, runtimeRoot} from '../build_replay_runtime.mjs';
 
 const worker = path.join(repositoryRoot, 'tools', 'lib', 'replay_worker.mjs');
-const scenario = path.join(repositoryRoot, 'examples', 'examples', '1.js');
+const scenario = path.join(repositoryRoot, 'products', 'examples', '1.js');
 const seed = '1831565813';
 const repeat = 5;
 

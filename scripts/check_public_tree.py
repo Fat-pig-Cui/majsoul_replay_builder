@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import unicodedata
@@ -61,16 +62,21 @@ def public_files() -> list[Path]:
 def main() -> None:
     errors: list[str] = []
     files = public_files()
+    manifest = json.loads((ROOT / "products/manifest.json").read_text(encoding="utf-8"))
+    product_sources = {
+        unicodedata.normalize("NFC", f"products/{name}")
+        for name, entry in manifest["scenarios"].items()
+        if entry.get("source") == f"products/{name}"
+        and name.endswith(".js")
+        and all(part and not part.startswith(".") for part in name.split("/"))
+        and name.isprintable()
+        and "\\" not in name
+    }
     for path in files:
         relative = path.relative_to(ROOT)
-        if any(unicodedata.name(character, "").startswith(
-            ("CJK UNIFIED IDEOGRAPH-", "CJK COMPATIBILITY IDEOGRAPH-")
-        ) for character in relative.as_posix()):
-            errors.append(f"Chinese characters in public path: {relative}")
-            continue
-        if relative not in FIXED_PATH_NAMES and any(
-            not PUBLIC_PATH_COMPONENT.fullmatch(part) for part in relative.parts
-        ):
+        preserves_upstream_name = unicodedata.normalize("NFC", relative.as_posix()) in product_sources
+        if (relative not in FIXED_PATH_NAMES and not preserves_upstream_name
+                and any(not PUBLIC_PATH_COMPONENT.fullmatch(part) for part in relative.parts)):
             errors.append(f"public path must use lowercase and underscores: {relative}")
             continue
         if path.is_symlink():
@@ -119,7 +125,7 @@ def main() -> None:
     required = {
         Path("license"),
         Path("src/license"), Path("src/notice"),
-        Path("examples/license"), Path("examples/notice"), Path("examples/manifest.json"),
+        Path("products/license"), Path("products/notice"), Path("products/manifest.json"),
     }
     available = {path.relative_to(ROOT) for path in files}
     for path in sorted(required - available):

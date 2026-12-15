@@ -47,7 +47,7 @@ node tools/convert_paipu.mjs tests/fixtures/synthetic_generator.js \
 | 下克上 | `amusement_switches: [18]`。按和牌当时点数计算倍率，小于 10000 为 4 倍，10000 至 19999 为 3 倍，20000 至 29999 为 2 倍，其余为 1 倍。见 [跨局示例](../tests/fixtures/activity_score_multiplier.js)。 |
 | 强夺、宝牌双刃 | 强夺用 `qiangduoSubmit()` 和 `qiangduoTake()` 写入交牌与取牌动作。模式 ID、开关和宝牌双刃计番口径见 [活动场配置](../readme.md)。 |
 | 二人、开立直、血流 | 二人可参考模式 21。血流可以打到荒牌，或显式用 `hupai(true)` 结束。 |
-| 国标、古役 | 国标用 `_guobiao: true`，补花另设 `_guobiao_huapai: true`，当前构造示例用 `0m` 代表花牌。雀魂古役用 `guyi_mode: true`，一番街古役用 `_yifanjieguyi: true`。见 [国标补花](../tests/fixtures/display_flower.js)、[雀魂古役](../examples/ancient_yaku/majsoul.js) 和 [一番街古役](../examples/ancient_yaku/ichifan.js)。 |
+| 国标、古役 | 国标用 `_guobiao: true`，补花另设 `_guobiao_huapai: true`，当前构造示例用 `0m` 代表花牌。雀魂古役用 `guyi_mode: true`，一番街古役用 `_yifanjieguyi: true`。见 [国标补花](../tests/fixtures/display_flower.js)、[雀魂古役](../products/古役专题/雀魂古役.js) 和 [一番街古役](../products/古役专题/一番街特色古役.js)。 |
 
 ## 导入可见牌面与天凤编辑器数据
 

@@ -23,5 +23,5 @@ setConfig({
     }
 });
 
-// 具体内容在 third_party/replay_editor/core/sample.ts 的 reportYaku 函数中
+// 具体内容见 ../../src/core/sample.ts 的 reportYaku 函数
 reportYaku();
