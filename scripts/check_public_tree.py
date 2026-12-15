@@ -15,6 +15,13 @@ MAX_PUBLIC_FILE_BYTES = 2 * 1024 * 1024
 FIXED_PATH_NAMES = {Path("AGENTS.md"), Path("tools/package-lock.json")}
 CONVENTIONAL_FILE_NAMES = {"README.md", "LICENSE", "NOTICE", "CONTRIBUTING.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"}
 PUBLIC_PATH_COMPONENT = re.compile(r"[a-z0-9_.]+")
+HISTORICAL_PRODUCT_READMES = {
+    "products/4P/其他牌谱/汪汪录名场面复刻/README.md",
+    "products/4P/其他牌谱/第五届火龙果杯决赛/README.md",
+    "products/4P/十八倍铳满_一个真实存在的测试对局/README.md",
+    "products/4P/影视作品名场面还原/MLeague/README.md",
+    "products/根据可见手牌和牌河生成雀魂牌谱/第五届火龙果杯部分对局/README.md",
+}
 FORBIDDEN_SUFFIXES = {
     ".majset", ".recorddata", ".head", ".gz", ".wasm", ".data",
     ".bundle", ".dll", ".dylib", ".so", ".exe", ".png", ".jpg",
@@ -73,8 +80,13 @@ def main() -> None:
         and name.isprintable()
         and "\\" not in name
     }
-    product_readmes = {Path(name).with_name("README.md").as_posix() for name in product_sources}
-    upstream_paths = product_sources | product_readmes
+    product_readmes = {
+        (parent / "README.md").as_posix()
+        for name in product_sources
+        for parent in Path(name).parents
+        if parent.parts[:1] == ("products",)
+    }
+    upstream_paths = product_sources | product_readmes | HISTORICAL_PRODUCT_READMES
     for path in files:
         relative = path.relative_to(ROOT)
         preserves_upstream_name = unicodedata.normalize("NFC", relative.as_posix()) in upstream_paths

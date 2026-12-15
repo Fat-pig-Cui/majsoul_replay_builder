@@ -1,0 +1,58 @@
+# 其他活动场特殊规则
+
+目前雀魂其他活动场特殊规则包括(按实装顺序排列):
+
+1. [宝牌狂热](宝牌狂热/README.md)
+2. [配牌明牌](配牌明牌/README.md)
+3. [龙之目玉](龙之目玉/README.md)
+4. [明镜之战](明镜之战/README.md)
+5. [暗夜之战](暗夜之战/README.md)
+6. [幻境传说](幻境传说/README.md)
+7. [占星之战](占星之战/README.md)
+8. [天命之战](天命之战/README.md)
+9. [咏唱之战](咏唱之战/README.md)
+10. [魂之一击](魂之一击/README.md)
+11. [万象修罗](万象修罗/README.md)
+12. [背水之战](背水之战/README.md)
+13. [下克上](下克上/README.md)
+
+[修罗之战](../4P/修罗之战相关) 和 [赤羽之战](../4P/赤羽之战相关) 因为在雀魂中是长时间常驻的, 所以放到 [4P](../4P) 文件夹下面了
+
+## 目录
+
+模式的详细说明请阅读对应文件夹下的 README.md
+
+- [宝牌狂热](宝牌狂热/README.md)
+    - [demo01](宝牌狂热/demo01.js)
+- [配牌明牌](配牌明牌/README.md)
+    - [demo01](配牌明牌/demo01.js)
+- [龙之目玉](龙之目玉/README.md)
+    - [demo01](龙之目玉/demo01.js)
+- [明镜之战](明镜之战/README.md)
+    - [demo01](明镜之战/demo01.js)
+- [暗夜之战](暗夜之战/README.md)
+    - [demo01](暗夜之战/demo01.js)
+    - [四家流满](暗夜之战/四家流满.js)
+- [幻境传说](幻境传说/README.md)
+    - [demo01](幻境传说/demo01.js)
+- [占星之战](占星之战/README.md)
+    - [demo01](占星之战/demo01.js)
+- [天命之战](天命之战/README.md)
+    - [demo01](天命之战/demo01.js)
+- [咏唱之战](咏唱之战/README.md)
+    - [demo01](咏唱之战/demo01.js)
+- [魂之一击](魂之一击/README.md)
+    - [demo01](魂之一击/demo01.js)
+    - [魂之一击效果因暗杠延长三巡](魂之一击/魂之一击效果因暗杠延长三巡.js)
+- [万象修罗](万象修罗/README.md)
+    - [demo01](万象修罗/demo01.js)
+    - [伪七倍役满](万象修罗/伪七倍役满.js)
+    - [国士无双十三面枪暗杠](万象修罗/国士无双十三面枪暗杠.js)
+- [背水之战](背水之战/README.md)
+    - [demo01](背水之战/demo01.js)
+- [下克上](下克上/README.md)
+    - [demo01](下克上/demo01.js)
+
+* [混合模式_零本场四位最低分](混合模式_零本场四位最低分.js)
+
+源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E5%85%B6%E4%BB%96%E6%B4%BB%E5%8A%A8%E5%9C%BA%E7%89%B9%E6%AE%8A%E8%A7%84%E5%88%99/README.md)
