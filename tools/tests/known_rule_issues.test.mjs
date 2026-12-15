@@ -8,7 +8,6 @@ import assert from 'node:assert/strict';
 
 import {clearProject, randomPaishan, mopai, qiepai, zimingpai, huangpai} from '../.generated/replay_editor/core/core.js';
 import {setConfig} from '../.generated/replay_editor/core/short_function.js';
-import {dingque} from '../.generated/replay_editor/core/activity_function.js';
 import * as data from '../.generated/replay_editor/core/data.js';
 import {separate} from '../.generated/replay_editor/core/exported_utils.js';
 import {calcFan, calcFanGuobiao, calcFanChuanma} from '../.generated/replay_editor/core/calc_fan.js';
@@ -184,27 +183,6 @@ characterize('JS-03 对照：三麻有自摸损时包牌责任金额正确', () 
 // ---------------------------------------------------------------------------
 // JS-04：赤羽暗杠/摸入牌补杠的付款记录被覆盖
 // ---------------------------------------------------------------------------
-characterize('JS-04 赤羽暗杠逐笔结算全部付款人（已修复）', () => {
-    clearProject();
-    data.all_data.cur_actions.length = 0;
-    setConfig({category: 1, meta: {mode_id: 0}, mode: {mode: 1, detail_rule: {chuanma: true}}});
-    data.begin_tiles[0] = '1111p234p567789s5p'; // 庄家起手 14 张含四张 1p
-    randomPaishan();
-    setDoras('2m');
-    dingque('mmmm');
-    zimingpai('1p', 'angang');
-    mopai(); // 川麻在摸牌入口调用 calcGangPoint 结算杠分
-    const gang = currentAction('RecordGangResult');
-    assert.ok(gang, '暗杠后应有 RecordGangResult');
-    // 已修复（2026-11-04）：三家各付 2000，即 [6000,-2000,-2000,-2000]；杠台账保留全部三笔。
-    assert.deepEqual(gang.data.gang_infos.delta_scores, [6000, -2000, -2000, -2000]);
-    assert.deepEqual(data.chuanma_gangs.over, [
-        {from: 1, to: 0, val: 2000},
-        {from: 2, to: 0, val: 2000},
-        {from: 3, to: 0, val: 2000},
-    ]);
-});
-
 characterize('JS-04 对照：四麻暗杠不结算杠分', () => {
     clearProject();
     data.all_data.cur_actions.length = 0;
@@ -359,20 +337,6 @@ characterize('JS-10 三听一未的默认罚符缺省值（已修复）', () => 
     assert.equal(get_fafu(3, 1), 3000); // 已修复（2026-11-04）：缺省 3000，未听者付 3000、三位听牌者各收 1000。
     resetRound(1, {noting_fafu_3: 3000});
     assert.equal(get_fafu(3, 1), 3000); // 显式配置不触发回退错误（对照）
-});
-
-characterize('JS-10 三听一未荒牌流局金额为整数（已修复）', () => {
-    resetRound(1);
-    fafuHands.forEach((hand, seat) => {
-        setHand(seat, hand);
-        data.paihe[seat] = {liujumanguan: false, tiles: []};
-    });
-    huangpai();
-    const result = noTileOf(currentRound());
-    const delta = result.data.scores[0].delta_scores;
-    // 已修复（2026-11-04）：唯一未听者付 3000，三位听牌者各收 1000；金额为整数。
-    assert.deepEqual(delta, [1000, 1000, 1000, -3000]);
-    assert.equal(delta.reduce((sum, value) => sum + value, 0), 0);
 });
 
 characterize('JS-10 对照：显式 noting_fafu_3=3000 时金额为整数且守恒', () => {

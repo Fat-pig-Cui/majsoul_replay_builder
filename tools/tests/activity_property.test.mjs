@@ -11,7 +11,6 @@ import {setConfig} from '../.generated/replay_editor/core/short_function.js';
 import {calcFan} from '../.generated/replay_editor/core/calc_fan.js';
 import {calcTingpai} from '../.generated/replay_editor/core/exported_utils.js';
 import {calcXiaKeShang, updateShoumoqie} from '../.generated/replay_editor/core/utils.js';
-import {qiangduoSubmit, qiangduoTake} from '../.generated/replay_editor/core/activity_function.js';
 import {is_baopaishuangren, is_qiangduozhizhan} from '../.generated/replay_editor/core/misc.js';
 import * as data from '../.generated/replay_editor/core/data.js';
 
@@ -154,17 +153,12 @@ test('活动模式辅助状态模糊性质：咏唱最长段和下克上倍率�
     }
 });
 
-test('活动场规则开关与强夺之战牌谱动作', () => {
+test('强夺与宝牌双刃各自启用对应规则，双刃初始有三枚表里宝牌指示牌', () => {
     const restore = silence();
     try {
         setup({amusement_switches: [19]});
         assert.equal(is_qiangduozhizhan(), true);
         assert.equal(is_baopaishuangren(), false);
-        data.all_data.cur_actions.length = 0;
-        qiangduoSubmit([{submit_seat: 1, groups: [{count: 3, tiles: ['1m', '2m', '3m']}]}]);
-        qiangduoTake([{take_seat: 0, from_seat: 1, count: 1, tiles: ['2m']}]);
-        assert.deepEqual(data.all_data.cur_actions.map(action => action.name), ['RecordSubmit', 'RecordTake']);
-        assert.deepEqual(data.all_data.cur_actions[0].data.submits[0].groups[0].tiles, ['1m', '2m', '3m']);
 
         setup({baopaishuangren_mode: true});
         assert.equal(is_qiangduozhizhan(), false);

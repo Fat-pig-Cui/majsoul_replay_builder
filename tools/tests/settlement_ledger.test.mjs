@@ -4,8 +4,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import {clearProject, huangpai, randomPaishan} from '../.generated/replay_editor/core/core.js';
-import {calcGangPoint} from '../.generated/replay_editor/core/activity_function.js';
+import {clearProject, huangpai, mopai, randomPaishan, zimingpai} from '../.generated/replay_editor/core/core.js';
+import {dingque} from '../.generated/replay_editor/core/activity_function.js';
 import {setConfig} from '../.generated/replay_editor/core/short_function.js';
 import {
     awardTotal, clearSettlementLedger, settlementLedger, transferNet,
@@ -51,21 +51,28 @@ test('结算台账记录三麻自摸转账，玩家间净额为 0', () => {
     assert.equal(settlementLedger.filter(entry => entry.reason === 'tsumo').length, 2);
 });
 
-test('结算台账保留川麻暗杠的全部逐笔付款（JS-04）', () => {
-    reset({chuanma: true});
-    data.base_info.ju = 0;
-    data.chuanma_gangs.not_over = [
+test('川麻暗杠补摸记录牌谱点差与三笔付款（JS-04）', () => {
+    clearProject();
+    setConfig(config({chuanma: true}));
+    data.begin_tiles[0] = '1111p234p567789s5p';
+    randomPaishan();
+    data.dora_indicator[0] = data.dora_indicator[1] = tiles('2m');
+    dingque('mmmm');
+    zimingpai('1p', 'angang');
+    mopai();
+
+    const action = data.all_data.cur_actions.find(({name}) => name === 'RecordGangResult');
+    assert.ok(action, '暗杠后应有 RecordGangResult');
+    assert.deepEqual(action.data.gang_infos.delta_scores, [6000, -2000, -2000, -2000]);
+    assert.deepEqual(data.chuanma_gangs.over, [
         {from: 1, to: 0, val: 2000},
         {from: 2, to: 0, val: 2000},
         {from: 3, to: 0, val: 2000},
-    ];
-    data.delta_scores.fill(0);
-    calcGangPoint();
+    ]);
 
     assert.equal(settlementLedger.filter(entry => entry.reason === 'gang').length, 3);
     assert.ok(allAmountsIntegral());
     assert.equal(transferNet(), 0);
-    assert.equal(data.chuanma_gangs.over.length, 3);
 });
 
 test('荒牌罚符逐笔可加总且默认配置为整数（JS-10）', () => {
@@ -79,7 +86,9 @@ test('荒牌罚符逐笔可加总且默认配置为整数（JS-10）', () => {
     data.base_info.ju = 0;
     huangpai();
 
-    const deltas = data.all_data.all_actions.at(-1).at(-1).data.scores[0].delta_scores;
+    const action = data.all_data.all_actions.at(-1).at(-1);
+    assert.equal(action.name, 'RecordNoTile');
+    const deltas = action.data.scores[0].delta_scores;
     assert.deepEqual(deltas, [1000, 1000, 1000, -3000]);
     assert.ok(allAmountsIntegral(), JSON.stringify(settlementLedger));
     assert.equal(transferNet(), 0);

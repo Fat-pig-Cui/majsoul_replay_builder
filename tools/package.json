@@ -10,9 +10,21 @@
     "build": "node build_replay_runtime.mjs",
     "benchmark": "node benchmarks/replay_editor.mjs",
     "export-paipu": "node convert_paipu.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "precheck": "npm run build && npm run test:core && npm run test:examples",
+    "test:core": "c8 --all --src .generated/replay_editor --include '.generated/replay_editor/**/*.js' --temp-directory .generated/coverage --reporter=text --check-coverage --lines 90 --branches 80 --functions 90 node --test tests/core/*.test.mjs",
+    "test:examples": "node --test tests/upstream_examples.test.mjs",
+    "test": "npm run build && npm run test:core && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "c8": "11.0.0"
+  },
+  "overrides": {
+    "test-exclude": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.13"
+    }
   }
 }
