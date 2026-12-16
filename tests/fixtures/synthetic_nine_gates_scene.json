@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "seed": 45,
+    "strategy": "shape",
+    "target": {
+        "shape": "pure_nine_gates",
+        "suit": "m",
+        "seat": 1,
+        "riichi_turn": 6,
+        "win_turn": 7,
+        "winning_tile": "5m"
+    },
+    "assertions": {
+        "winner": 1,
+        "zimo": true,
+        "riichi_turn": 6,
+        "win_turn": 7,
+        "ippatsu": true
+    }
+}

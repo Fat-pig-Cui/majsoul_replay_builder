@@ -13,6 +13,7 @@ node tools/convert_paipu.mjs products/examples/1.js --seed 1831565813
 
 结果写入 `tools/.local/replays/1.paipu.json`。使用 `-o` 指定输出，覆盖已有文件需传入 `--force`。只运行可信脚本，子进程的超时机制不限制文件和网络访问。
 
+- [声明式场景编译](docs/scene_authoring.md) 介绍 JSON 动作、状态检查、牌山约束和逆向和牌目标。
 - [编写指南](docs/replay_authoring.md) 介绍基本动作、导入和活动场。宝牌双刃使用 `baopaishuangren_mode: true`。
 - [示例目录](products/README.md) 提供三麻、四麻、役满、活动场和国标等脚本。
 - [核心说明](src/README.md) 记录规则边界和实现。运行 `node tools/export_fans.mjs` 导出自定义番种 JSON。
