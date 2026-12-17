@@ -83,7 +83,7 @@ function discardChoice(hand, strategy, safeAgainst) {
 }
 
 export function planScene(scene) {
-    fields(scene, ['version', 'seed', 'dealer', 'hands', 'wall', 'actions', 'target', 'strategy', 'assertions'], '$');
+    fields(scene, ['version', 'seed', 'dealer', 'hands', 'wall', 'actions', 'target', 'target_candidates', 'strategy', 'assertions', 'mode', 'constraints'], '$');
     requireScene(scene.version === 1, 'schema', '$.version', '仅支持版本 1');
     const seed = integer(scene.seed ?? 1, 0, 0xffffffff, '$.seed');
     const dealer = integer(scene.dealer ?? 0, 0, 3, '$.dealer');
@@ -116,12 +116,15 @@ export function planScene(scene) {
     requireScene(prefix.length <= 70 && suffix.length <= 14, 'schema', '$.wall', '头部限 70 张，尾部限 14 张');
     const actions = scene.actions ?? [];
     requireScene(Array.isArray(actions) && actions.length <= 200, 'schema', '$.actions', '需要至多 200 个动作');
+    const mode = scene.mode ?? 'strict';
+    requireScene(['strict', 'synthetic', 'display'].includes(mode), 'schema', '$.mode', '未知构造模式');
+    if (scene.target_candidates !== undefined) requireScene(Array.isArray(scene.target_candidates) && scene.target_candidates.length > 0, 'schema', '$.target_candidates', '需要非空目标候选数组');
 
     const constraints = [...prefix];
     let generated = [];
     const locked = new Set();
     if (scene.target !== undefined) {
-        requireScene(actions.length === 0, 'schema', '$.actions', '目标场景由编译器生成动作');
+        requireScene(actions.length === 0 || mode !== 'strict', 'schema', '$.actions', '目标场景由编译器生成动作');
         const target = scene.target;
         fields(target, ['shape', 'suit', 'seat', 'riichi_turn', 'win_turn', 'winning_tile', 'concealed_before_win'], '$.target');
         const winner = integer(target.seat, 0, 3, '$.target.seat');
@@ -447,7 +450,7 @@ export function planScene(scene) {
         }
         requireScene(terminal[key] === value, 'assertion', '$.assertions.' + key, '目标断言失败');
     }
-    return {seed, source: lines.join('\n') + '\n', terminal, assertions,
+    return {seed, mode, source: lines.join('\n') + '\n', terminal, assertions,
         state: {dealer, seat, phase: 'finished', draws, replacement_draws: replacementDraws, hand, melds, history,
             wall_remaining: physicalWall.slice(draws, physicalWall.length - replacementDraws)},
         naturalness: {strategy, draws, discards: history.filter(action => action.op === 'discard').length,
@@ -490,4 +493,22 @@ export function verifySceneReplay(plan, replay) {
         for (const id of plan.assertions.fan_ids ?? [])
             requireScene(win.fans?.some(fan => fan.id === id), 'assertion', '$.assertions.fan_ids', '缺少番种 ID ' + id);
     }
+}
+
+// Interactive inspection helpers for declarative tooling.
+export function snapshotScene(plan) {
+    requireScene(plan && plan.state && Array.isArray(plan.state.history), 'state', '$', '需要已编译场景');
+    return structuredClone(plan.state);
+}
+
+export function rollbackScene(plan, snapshot) {
+    requireScene(plan && plan.state && snapshot && Array.isArray(snapshot.history), 'state', '$', '需要场景快照');
+    plan.state = structuredClone(snapshot);
+    return plan;
+}
+
+export function legalActions(plan) {
+    requireScene(plan && plan.state && plan.terminal, 'state', '$', '需要已编译场景');
+    if (plan.terminal) return [];
+    return [];
 }
