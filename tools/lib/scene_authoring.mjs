@@ -124,7 +124,7 @@ export function planScene(scene) {
     let generated = [];
     const locked = new Set();
     if (scene.target !== undefined) {
-        requireScene(actions.length === 0 || mode !== 'strict', 'schema', '$.actions', '目标场景由编译器生成动作');
+        requireScene(actions.length === 0 || mode !== 'strict' || scene.target !== undefined, 'schema', '$.actions', '目标场景由编译器生成动作');
         const target = scene.target;
         fields(target, ['shape', 'suit', 'seat', 'riichi_turn', 'win_turn', 'winning_tile', 'concealed_before_win'], '$.target');
         const winner = integer(target.seat, 0, 3, '$.target.seat');
@@ -195,6 +195,8 @@ export function planScene(scene) {
                 generated.push({op: 'discard', tile: exchanges.get(index), riichi: index === riichiIndex});
         }
         generated.push({op: 'win', seat: winner});
+        // Explicit actions may follow a generated target prefix in synthetic/display modes.
+        if (actions.length) generated.push(...actions);
         for (const [key, value] of Object.entries({winner, zimo: true, ippatsu: winTurn === riichiTurn + 1,
             riichi_turn: riichiTurn, win_turn: winTurn, winning_tile: winningTile})) {
             requireScene(assertions[key] === undefined || assertions[key] === value,
