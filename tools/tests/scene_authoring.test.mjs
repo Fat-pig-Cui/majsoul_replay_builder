@@ -149,3 +149,25 @@ test('partial scene exposes resumable legal actions', () => {
     assert.equal(plan.state.phase, 'draw');
     assert.deepEqual(plan.state.history[0].op, 'discard');
 });
+
+test('thirteen orphans target generates a kokushi hand', t => {
+    const scene = {version: 1, hands: ['', '', '', ''], target: {
+        shape: 'thirteen_orphans', seat: 1, riichi_turn: 5, win_turn: 7, winning_tile: '1m',
+    }, assertions: {winner: 1, zimo: true, fan_ids: [49]}};
+    const {result, replay} = compile(t, scene);
+    assert.equal(result.status, 0, result.stderr);
+    const win = replay.data.data.actions.at(-1).result.data.hules.find(item => item.seat === 1);
+    assert.equal(win.hu_tile, '1m');
+    assert.ok(win.fans.some(fan => fan.id === 49));
+});
+
+test('rule metadata is propagated to generated offline scene', () => {
+    const scene = {version: 1, rules: {_no_shiduan: true}, actions: [{op: 'exhaustive'}]};
+    const plan = planScene(scene);
+    assert.deepEqual(plan.rules, {_no_shiduan: true});
+    assert.match(plan.source, /_no_shiduan/);
+});
+
+test('unsupported player count is rejected explicitly', () => {
+    assert.throws(() => planScene({version: 1, players: 3, actions: [{op: 'exhaustive'}]}), {code: 'schema'});
+});
