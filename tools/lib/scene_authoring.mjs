@@ -83,7 +83,7 @@ function discardChoice(hand, strategy, safeAgainst) {
 }
 
 export function planScene(scene) {
-    fields(scene, ['version', 'seed', 'dealer', 'players', 'round', 'hands', 'wall', 'actions', 'target', 'target_candidates', 'strategy', 'assertions', 'mode', 'constraints'], '$');
+    fields(scene, ['version', 'seed', 'dealer', 'players', 'round', 'hands', 'wall', 'actions', 'target', 'target_candidates', 'strategy', 'assertions', 'mode', 'rules', 'constraints', 'allow_partial'], '$');
     requireScene(scene.version === 1, 'schema', '$.version', '仅支持版本 1');
     const seed = integer(scene.seed ?? 1, 0, 0xffffffff, '$.seed');
     const dealer = integer(scene.dealer ?? 0, 0, 3, '$.dealer');
@@ -94,6 +94,8 @@ export function planScene(scene) {
     const ju = integer(round.ju ?? dealer, 0, 3, '$.round.ju');
     const ben = integer(round.ben ?? 0, 0, 8, '$.round.ben');
     requireScene(ju === dealer, 'schema', '$.round.ju', '当前构造器要求 round.ju 与 dealer 一致');
+    const rules = scene.rules ?? {};
+    requireScene(rules && typeof rules === 'object' && !Array.isArray(rules), 'schema', '$.rules', '需要规则对象');
     const strategy = scene.strategy ?? 'tsumogiri';
     const strategies = Array.isArray(strategy) ? strategy : Array(4).fill(strategy);
     requireScene(strategies.length === 4
@@ -140,6 +142,7 @@ export function planScene(scene) {
         requireScene(winner !== dealer, 'target', '$.target.seat', '逆向模板需要闲家');
         const winningTile = tile(target.winning_tile, '$.target.winning_tile');
         const shapes = {pure_nine_gates: '1112345678999', seven_pairs: '1122445566889'};
+        const kokushiTiles = '19m19p19s1234567z';
         let wanted;
         if (target.concealed_before_win !== undefined) {
             requireScene(target.shape === undefined && target.suit === undefined,
@@ -147,15 +150,23 @@ export function planScene(scene) {
             wanted = tiles(target.concealed_before_win, '$.target.concealed_before_win');
             requireScene(wanted.length === 13, 'target', '$.target.concealed_before_win', '和牌前需要 13 张');
         } else {
-            requireScene(typeof target.suit === 'string' && suits.includes(target.suit) && target.suit.length === 1,
-                'schema', '$.target.suit', '需要 m、p 或 s');
-            requireScene(winningTile[1] === target.suit, 'target', '$.target.winning_tile', '和牌张花色与模板冲突');
-            requireScene(Object.hasOwn(shapes, target.shape), 'schema', '$.target.shape', '未知和牌形');
-            requireScene(target.shape !== 'seven_pairs' || winningTile[0] === '9',
-                'target', '$.target.winning_tile', '七对子模板以九为单骑');
-            wanted = tiles(shapes[target.shape] + target.suit, '$.target.shape');
-            const requiredFan = target.shape === 'pure_nine_gates' ? 47 : 25;
-            assertions.fan_ids = [...new Set([...(assertions.fan_ids ?? []), requiredFan])];
+            requireScene(Object.hasOwn(shapes, target.shape) || target.shape === 'thirteen_orphans',
+                'schema', '$.target.shape', '未知和牌形');
+            if (target.shape === 'thirteen_orphans') {
+                requireScene(target.suit === undefined && /^[19mps]|[1-7]z$/.test(winningTile),
+                    'schema', '$.target', '十三幺模板不使用 suit，和牌张必须是幺九或字牌');
+                wanted = tiles(kokushiTiles, '$.target.shape');
+                assertions.fan_ids = [...new Set([...(assertions.fan_ids ?? []), 49])];
+            } else {
+                requireScene(typeof target.suit === 'string' && suits.includes(target.suit) && target.suit.length === 1,
+                    'schema', '$.target.suit', '需要 m、p 或 s');
+                requireScene(winningTile[1] === target.suit, 'target', '$.target.winning_tile', '和牌张花色与模板冲突');
+                requireScene(target.shape !== 'seven_pairs' || winningTile[0] === '9',
+                    'target', '$.target.winning_tile', '七对子模板以九为单骑');
+                wanted = tiles(shapes[target.shape] + target.suit, '$.target.shape');
+                const requiredFan = target.shape === 'pure_nine_gates' ? 47 : 25;
+                assertions.fan_ids = [...new Set([...(assertions.fan_ids ?? []), requiredFan])];
+            }
         }
         const missing = [...wanted];
         const surplus = [];
@@ -308,7 +319,7 @@ export function planScene(scene) {
     let lastDiscard;
     let terminal;
     const lines = [
-        'clearProject()', 'setConfig({category:1, meta:{mode_id:0}, mode:{mode:1, detail_rule:{}}})',
+        'clearProject()', `setConfig({category:1, meta:{mode_id:0}, mode:{mode:1, detail_rule:${JSON.stringify(rules)}}})`,
         `setRound(${chang},${ju},${ben})`,
         ...initial.map((values, seat) => `begin_tiles[${seat}] = ${JSON.stringify(values.join(''))}`),
         `setPaishan(${JSON.stringify(physicalWall.join(''))})`,
@@ -453,16 +464,16 @@ export function planScene(scene) {
             emit(`hupai(${winner})`);
         }
     }
-    requireScene(terminal, 'state', '$.actions', '场景需要终局动作');
+    requireScene(terminal || scene.allow_partial === true, 'state', '$.actions', '场景需要终局动作');
     for (const [key, value] of Object.entries(assertions)) {
         if (key === 'fan_ids') {
-            requireScene(terminal.op === 'win', 'assertion', '$.assertions.fan_ids', '需要和牌结果');
+            requireScene(terminal?.op === 'win', 'assertion', '$.assertions.fan_ids', '需要和牌结果');
             continue;
         }
-        requireScene(terminal[key] === value, 'assertion', '$.assertions.' + key, '目标断言失败');
+        requireScene(terminal && terminal[key] === value, 'assertion', '$.assertions.' + key, '目标断言失败');
     }
-    return {seed, mode, players, round: {chang, ju, ben}, source: lines.join('\n') + '\n', terminal, assertions,
-        state: {dealer, round: {chang, ju, ben}, seat, phase: 'finished', draws, replacement_draws: replacementDraws, hand, melds, history,
+    return {seed, mode, players, round: {chang, ju, ben}, rules, source: lines.join('\n') + '\n', terminal, assertions,
+        state: {dealer, round: {chang, ju, ben}, seat, phase: terminal ? 'finished' : phase, draws, replacement_draws: replacementDraws, hand, melds, history,
             wall_remaining: physicalWall.slice(draws, physicalWall.length - replacementDraws)},
         naturalness: {strategy, draws, discards: history.filter(action => action.op === 'discard').length,
             hand_discards: history.filter((action, index) => action.op === 'discard'
@@ -532,8 +543,9 @@ export function rollbackScene(plan, snapshot) {
 
 export function legalActions(plan) {
     requireScene(plan && plan.state && plan.terminal, 'state', '$', '需要已编译场景');
-    if (plan.state.phase === 'finished' || plan.terminal.op) return [];
+    if (plan.state.phase === 'finished' || plan.terminal?.op) return [];
     const seat = plan.state.seat;
+    if (plan.state.phase === 'draw') return [{op: 'draw', seat}];
     const hand = plan.state.hand?.[seat] ?? [];
     return [...new Set(hand)].map(tile => ({op: 'discard', seat, tile}));
 }

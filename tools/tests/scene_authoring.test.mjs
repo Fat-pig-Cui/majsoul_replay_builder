@@ -140,3 +140,12 @@ test('per-seat defense prefers a tile publicly discarded by the riichi player', 
     assert.equal(result.status, 0, result.stderr);
     assert.equal(replay.data.data.actions[3].result.data.tile, '4p');
 });
+
+test('partial scene exposes resumable legal actions', () => {
+    const plan = planScene({version: 1, allow_partial: true,
+        hands: ['', '123m 456p 789s 11z', '', ''],
+        actions: [{op: 'discard'}]});
+    assert.equal(plan.terminal, undefined);
+    assert.equal(plan.state.phase, 'draw');
+    assert.deepEqual(plan.state.history[0].op, 'discard');
+});
