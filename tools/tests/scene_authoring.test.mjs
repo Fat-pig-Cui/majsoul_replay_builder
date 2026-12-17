@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {planScene} from '../lib/scene_authoring.mjs';
+import {legalActions, planScene, rollbackScene, snapshotScene} from '../lib/scene_authoring.mjs';
 
 const cli = fileURLToPath(new URL('../compile_scene.mjs', import.meta.url));
 const example = JSON.parse(fs.readFileSync(new URL('../../tests/fixtures/synthetic_nine_gates_scene.json', import.meta.url)));
@@ -147,6 +147,11 @@ test('partial scene exposes resumable legal actions', () => {
         actions: [{op: 'discard'}]});
     assert.equal(plan.terminal, undefined);
     assert.equal(plan.state.phase, 'draw');
+    assert.deepEqual(legalActions(plan), [{op: 'draw', seat: plan.state.seat}]);
+    const snapshot = snapshotScene(plan);
+    plan.state.phase = 'finished';
+    rollbackScene(plan, snapshot);
+    assert.deepEqual(legalActions(plan), [{op: 'draw', seat: plan.state.seat}]);
     assert.deepEqual(plan.state.history[0].op, 'discard');
 });
 

@@ -542,7 +542,7 @@ export function rollbackScene(plan, snapshot) {
 }
 
 export function legalActions(plan) {
-    requireScene(plan && plan.state && plan.terminal, 'state', '$', '需要已编译场景');
+    requireScene(plan && plan.state, 'state', '$', '需要已编译场景');
     if (plan.state.phase === 'finished' || plan.terminal?.op) return [];
     const seat = plan.state.seat;
     if (plan.state.phase === 'draw') return [{op: 'draw', seat}];
