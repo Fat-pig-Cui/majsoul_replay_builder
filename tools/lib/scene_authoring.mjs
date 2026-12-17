@@ -83,10 +83,17 @@ function discardChoice(hand, strategy, safeAgainst) {
 }
 
 export function planScene(scene) {
-    fields(scene, ['version', 'seed', 'dealer', 'hands', 'wall', 'actions', 'target', 'target_candidates', 'strategy', 'assertions', 'mode', 'constraints'], '$');
+    fields(scene, ['version', 'seed', 'dealer', 'players', 'round', 'hands', 'wall', 'actions', 'target', 'target_candidates', 'strategy', 'assertions', 'mode', 'constraints'], '$');
     requireScene(scene.version === 1, 'schema', '$.version', '仅支持版本 1');
     const seed = integer(scene.seed ?? 1, 0, 0xffffffff, '$.seed');
     const dealer = integer(scene.dealer ?? 0, 0, 3, '$.dealer');
+    const players = integer(scene.players ?? 4, 4, 4, '$.players');
+    const round = scene.round ?? {};
+    fields(round, ['chang', 'ju', 'ben'], '$.round');
+    const chang = integer(round.chang ?? 0, 0, 3, '$.round.chang');
+    const ju = integer(round.ju ?? dealer, 0, 3, '$.round.ju');
+    const ben = integer(round.ben ?? 0, 0, 8, '$.round.ben');
+    requireScene(ju === dealer, 'schema', '$.round.ju', '当前构造器要求 round.ju 与 dealer 一致');
     const strategy = scene.strategy ?? 'tsumogiri';
     const strategies = Array.isArray(strategy) ? strategy : Array(4).fill(strategy);
     requireScene(strategies.length === 4
@@ -212,7 +219,7 @@ export function planScene(scene) {
     const specs = generated.map((action, index) => {
         const path = '$.actions[' + index + ']';
         fields(action, ['op', 'seat', 'tile', 'tiles', 'riichi', 'count'], path);
-        requireScene(['draw', 'discard', 'win', 'fill', 'exhaustive', 'chi', 'pon', ...kans].includes(action.op),
+        requireScene(['draw', 'discard', 'win', 'fill', 'advance', 'exhaustive', 'chi', 'pon', ...kans].includes(action.op),
             'schema', path + '.op', '未知动作');
         if (action.seat !== undefined) integer(action.seat, 0, 3, path + '.seat');
         if (action.riichi !== undefined)
@@ -235,6 +242,10 @@ export function planScene(scene) {
             requireScene(++kanCount <= 4 && !replacementPending, 'state', path, '不能继续开杠');
             replacementPending = true;
         }
+        if (action.op === 'advance') {
+            requireScene(action.count !== undefined, 'schema', path + '.count', 'advance 需要次数');
+            integer(action.count, 1, 70, path + '.count');
+        }
         if (action.op === 'draw' && replacementPending) {
             const tailIndex = 14 - kanCount;
             const expandedTail = Array(14 - suffix.length).concat(suffix);
@@ -245,15 +256,15 @@ export function planScene(scene) {
                 suffix.splice(0, suffix.length, ...expandedTail);
             }
             replacementPending = false;
-        } else if (action.op === 'draw' || action.op === 'fill') {
-            const count = action.op === 'fill' ? integer(action.count, 1, 70, path + '.count') : 1;
+        } else if (action.op === 'draw' || action.op === 'fill' || action.op === 'advance') {
+            const count = action.op === 'draw' ? 1 : integer(action.count, 1, 70, path + '.count');
             requireScene(drawIndex + count + kanCount <= 70, 'state', path, '活牌山已用尽');
             requireScene(!constraints[drawIndex] || !action.tile || constraints[drawIndex] === action.tile,
                 'tile_conflict', path + '.tile', '指定摸牌与牌山头冲突');
             if (action.tile) constraints[drawIndex] = action.tile;
             drawIndex += count;
         }
-        if (action.op !== 'fill')
+        if (action.op !== 'fill' && action.op !== 'advance')
             requireScene(action.count === undefined, 'schema', path + '.count', '仅 fill 接受次数参数');
         return {...action, path};
     });
@@ -298,7 +309,7 @@ export function planScene(scene) {
     let terminal;
     const lines = [
         'clearProject()', 'setConfig({category:1, meta:{mode_id:0}, mode:{mode:1, detail_rule:{}}})',
-        `setRound(0,${dealer},0)`,
+        `setRound(${chang},${ju},${ben})`,
         ...initial.map((values, seat) => `begin_tiles[${seat}] = ${JSON.stringify(values.join(''))}`),
         `setPaishan(${JSON.stringify(physicalWall.join(''))})`,
     ];
@@ -408,7 +419,7 @@ export function planScene(scene) {
             lastCall = history.length;
             history.push({op, seat, tile: value});
         }
-        if (op === 'fill') {
+        if (op === 'fill' || op === 'advance') {
             requireScene(phase === 'draw' && !kanPending && action.seat === undefined,
                 'state', path, 'fill 需要等待普通摸牌的状态');
             for (let index = 0; index < action.count; index++) {
@@ -450,8 +461,8 @@ export function planScene(scene) {
         }
         requireScene(terminal[key] === value, 'assertion', '$.assertions.' + key, '目标断言失败');
     }
-    return {seed, mode, source: lines.join('\n') + '\n', terminal, assertions,
-        state: {dealer, seat, phase: 'finished', draws, replacement_draws: replacementDraws, hand, melds, history,
+    return {seed, mode, players, round: {chang, ju, ben}, source: lines.join('\n') + '\n', terminal, assertions,
+        state: {dealer, round: {chang, ju, ben}, seat, phase: 'finished', draws, replacement_draws: replacementDraws, hand, melds, history,
             wall_remaining: physicalWall.slice(draws, physicalWall.length - replacementDraws)},
         naturalness: {strategy, draws, discards: history.filter(action => action.op === 'discard').length,
             hand_discards: history.filter((action, index) => action.op === 'discard'
@@ -462,8 +473,9 @@ export function verifySceneReplay(plan, replay) {
     const actions = replay.data.data.actions.map(action => action.result ?? action);
     const terminal = actions.at(-1);
     const initialRound = actions[0]?.data;
-    requireScene(actions[0]?.name === '.lq.RecordNewRound' && initialRound.chang === 0
-        && initialRound.ju === plan.state.dealer, 'core', '$.actions', '离线核心局头与场景不一致');
+    requireScene(actions[0]?.name === '.lq.RecordNewRound' && initialRound.chang === plan.round.chang
+        && initialRound.ju === plan.round.ju
+        && initialRound.ben === plan.round.ben, 'core', '$.actions', '离线核心局头与场景不一致');
     const wall = tiles(initialRound.paishan, '$.actions[0].paishan');
     const budget = new Map(copyBudget);
     for (const value of wall) budget.set(value, budget.get(value) - 1);
@@ -498,18 +510,29 @@ export function verifySceneReplay(plan, replay) {
 // Interactive inspection helpers for declarative tooling.
 export function snapshotScene(plan) {
     requireScene(plan && plan.state && Array.isArray(plan.state.history), 'state', '$', '需要已编译场景');
-    return structuredClone(plan.state);
+    // Include all mutable planning fields so restoring a snapshot cannot leave
+    // terminal metadata or derived counters from a later state behind.
+    return structuredClone({state: plan.state, terminal: plan.terminal,
+        assertions: plan.assertions, naturalness: plan.naturalness});
 }
 
 export function rollbackScene(plan, snapshot) {
-    requireScene(plan && plan.state && snapshot && Array.isArray(snapshot.history), 'state', '$', '需要场景快照');
-    plan.state = structuredClone(snapshot);
+    requireScene(plan && plan.state && snapshot, 'state', '$', '需要场景快照');
+    // Accept the pre-M1 state-only snapshot shape for callers that persisted it.
+    const state = snapshot.state ?? snapshot;
+    requireScene(Array.isArray(state.history), 'state', '$.state', '快照缺少动作历史');
+    plan.state = structuredClone(state);
+    if (snapshot.state) {
+        plan.terminal = structuredClone(snapshot.terminal);
+        plan.assertions = structuredClone(snapshot.assertions);
+        plan.naturalness = structuredClone(snapshot.naturalness);
+    }
     return plan;
 }
 
 export function legalActions(plan) {
     requireScene(plan && plan.state && plan.terminal, 'state', '$', '需要已编译场景');
-    if (plan.terminal.phase === 'finished') return [];
+    if (plan.state.phase === 'finished' || plan.terminal.op) return [];
     const seat = plan.state.seat;
     const hand = plan.state.hand?.[seat] ?? [];
     return [...new Set(hand)].map(tile => ({op: 'discard', seat, tile}));

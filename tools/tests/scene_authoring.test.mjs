@@ -64,6 +64,15 @@ test('calls, replacement draw and exhaustive fill conserve the wall', t => {
     assert.equal(actions.at(-1).name, '.lq.RecordNoTile');
 });
 
+test('advance is an explicit process constraint equivalent to repeated fill', t => {
+    const scene = {version: 1, hands: ['', '123m 456p 789s 11z', '', ''],
+        actions: [{op: 'discard'}, {op: 'advance', count: 2}, {op: 'exhaustive'}]};
+    const {result, replay} = compile(t, scene);
+    assert.equal(result.status, 0, result.stderr);
+    const actions = replay.data.data.actions.map(action => action.result);
+    assert.equal(actions.filter(action => action.name === '.lq.RecordDealTile').length > 2, true);
+});
+
 test('custom concealed target merges partial hand and can win after ippatsu', t => {
     const scene = {version: 1, hands: ['', '12m', '', ''], target: {
         seat: 1, concealed_before_win: '1122445566889m', riichi_turn: 5, win_turn: 7, winning_tile: '9m',
