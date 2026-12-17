@@ -353,6 +353,8 @@ export const DIYFans = (): Record<number, FanRow> => {
     _[9518] = {id: 9518, name_chs: '契约语音', show_index: 0, sound: 'lobby_qiyue'};
     _[9519] = {id: 9519, name_chs: '新年语音', show_index: 0, sound: 'lobby_newyear'};
     _[9520] = {id: 9520, name_chs: '情人节语音', show_index: 0, sound: 'lobby_valentine'};
+    _[9521] = {id: 9521, name_chs: '限定日期大厅语音', show_index: 0, sound: 'lobby_limited'};
+    _[9522] = {id: 9522, name_chs: '最高好感度语音', show_index: 0, sound: 'lobby_levelmax'};
 
     // 对局契约特殊语音
     // 9600: 连续打出多张相同牌, '续出多张'无法显示
@@ -367,6 +369,7 @@ export const DIYFans = (): Record<number, FanRow> => {
     _[9604] = {id: 9604, name_chs: '倍满/三倍满听牌', show_index: 0, sound: 'ingame_beiman'};
     _[9605] = {id: 9605, name_chs: '进入友人房', show_index: 0, sound: 'lobby_room_in'};
     _[9606] = {id: 9606, name_chs: '友人房内准备', show_index: 0, sound: 'lobby_room_ready'};
+    _[9607] = {id: 9607, name_chs: '特殊场景语音', show_index: 0, sound: 'voice_spot'};
 
     // 一番街的特色古役
     // 9700: 推不倒, '推倒'无法显示, 原名称为'对称牌'
@@ -402,8 +405,8 @@ export const DIYFans = (): Record<number, FanRow> => {
         9200, 9201, 9202, 9203, 9204, 9205, 9206, 9207, 9208, 9209, 9210, 9211,
         9300, 9301, 9302, 9303, 9304, 9305, 9306, 9307, 9308, 9309, 9310, 9311, 9312,
         9400, 9401, 9402, 9403,
-        9500, 9501, 9502, 9503, 9504, 9505, 9506, 9507, 9508, 9509, 9510, 9511, 9512, 9513, 9514, 9515, 9516, 9517, 9518, 9519, 9520,
-        9600, 9601, 9602, 9603, 9604, 9605, 9606,
+        9500, 9501, 9502, 9503, 9504, 9505, 9506, 9507, 9508, 9509, 9510, 9511, 9512, 9513, 9514, 9515, 9516, 9517, 9518, 9519, 9520, 9521, 9522,
+        9600, 9601, 9602, 9603, 9604, 9605, 9606, 9607,
         9700, 9701, 9702, 9703, 9704, 9705, 9706, 9707, 9708, 9709, 9710, 9711, 9712
     ].forEach(id => {
         _[id].name_chs_t = _[id].name_jp = _[id].name_en = '';

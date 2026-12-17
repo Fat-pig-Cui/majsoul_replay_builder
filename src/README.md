@@ -36,3 +36,5 @@
 ## 来源与许可
 
 本目录的离线构造、计分和结算源码源自 GrandDawn 和 Fat-pig-Cui 的 [majsoul-replay-editor](https://github.com/Fat-pig-Cui/majsoul-replay-editor)。构造器加入了严格类型检查和显式宿主接口。授权范围见[来源声明](NOTICE)，许可条款见 [MIT 许可证](LICENSE)。
+
+牌谱中可使用 `{id: 9521, val: 0}`（限定日期大厅语音）、`{id: 9522, val: 0}`（最高好感度语音）和 `{id: 9607, val: 0}`（特殊场景语音）。前两项按雀士、日期和解锁条件查询。9607 使用约定标识 `voice_spot`，由客户端补丁从 `voice.spot` 选取当前雀士路径非空且编号最小的记录。缺少匹配记录时仅显示番名并播放提示音。
