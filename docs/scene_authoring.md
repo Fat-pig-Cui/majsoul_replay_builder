@@ -19,13 +19,29 @@ node tools/compile_scene.mjs tests/fixtures/synthetic_nine_gates_scene.json --in
 | `dealer` | 庄家座位 0–3，默认 0。 |
 | `hands` | 四个起手牌串，如 `"112344m 0p 12z"`。允许空串及不满起手牌数，缺牌由剩余牌补齐。 |
 | `wall.head`、`wall.tail` | 分别固定活牌山前缀及王牌后缀。尾部最后一张是第一次岭上牌。 |
-| `actions` | 原子动作数组。与逆向目标互斥。 |
+| `actions` | 原子动作数组。与 `target` 同时出现时作为关键动作前缀，见“混合构造”。 |
 | `target` | 单个逆向和牌目标。 |
 | `target_candidates` | 1–16 个目标，按顺序尝试，使用第一个通过全部断言及回读的候选。 |
 | `strategy` | `tsumogiri` 默认摸切，`shape` 优先舍掉孤张并保留赤牌和相邻牌，`defense` 优先舍现物。可为四家分别指定策略，如 `["shape","tsumogiri","defense","shape"]`。 |
 | `assertions` | 可组合检查 `winner`、`zimo`、`riichi_turn`、`win_turn`、`ippatsu`、`winning_tile` 和 `fan_ids`。 |
 
-每种花色使用一张赤五和三张普通五。编译器先扣除全部显式起手牌、摸牌约束和固定牌山牌，再填充未指定的位置。回读时独立检查完整 136 张牌和每个摸切动作。输入错误输出含 `code`、`path` 和 `message` 的 JSON，失败不会创建牌谱文件。
+每种花色使用一张赤五和三张普通五。编译器先扣除全部显式起手牌、摸牌约束和固定牌山牌，再填充未指定的位置。回读时独立检查完整 136 张牌和每个摸切动作。失败不会创建牌谱文件。
+
+## 格式校验与诊断
+
+[`tools/scene_schema.json`](../tools/scene_schema.json) 是场景格式的 JSON Schema（2020-12）。生成场景前可把它交给大模型或编辑器做补全和校验。编译器在规划前用同一文件校验结构，未知字段、牌码格式、取值范围和 `target`/`target_candidates` 并存都在这一步报错。牌张守恒、轮转和规则仍由编译器检查。
+
+错误输出到 stderr，是一个 JSON 对象：
+
+| 字段 | 含义 |
+| :---: | :---: |
+| `code` | `schema`、`tile_budget`、`tile_conflict`、`state`、`target`、`assertion`、`core`、`invalid_win` 等。 |
+| `path` | 出错输入的 JSONPath。 |
+| `message` | 中文说明。 |
+| `source` | 可选。冲突的另一方，如某摸牌位置已被 `$.wall.head[24]` 固定；牌张超量时为已占用该牌的路径数组。 |
+| `hints` | 修复建议数组，可能为空。 |
+
+修复时先看 `source` 判断保留哪一方，再按 `hints` 修改。
 
 ## 动作
 
@@ -40,6 +56,35 @@ node tools/compile_scene.mjs tests/fixtures/synthetic_nine_gates_scene.json --in
 | `exhaustive` | 继续摸切直到活牌用尽，再记录荒牌流局。 |
 
 普通摸切可附上 `seat` 来检查轮转顺序。立直要求门清、听牌和足够的剩余牌。已立直座位的自动切牌为摸切。当前场景入口覆盖单局，立直后暗杠、多人荣和、途中流局及活动场可使用 JavaScript 构造接口。
+
+## 混合构造
+
+`actions` 与 `target` 同时出现时，编译器先执行 `actions` 作为关键剧情前缀，再从前缀结束处按逆向目标安排目标座位的换牌、立直和和牌，其余座位摸切或按策略切牌。示例见 [`tests/fixtures/synthetic_mixed_target_scene.json`](../tests/fixtures/synthetic_mixed_target_scene.json)：东家先切 7z，西家摸 1z 并切出，之后南家完成九莲宝灯。
+
+当前限制如下，违反时返回 `target` 诊断和修复建议：
+
+- 前缀只能使用 `draw`、`discard`、`fill`、`advance`。副露、杠、和牌和流局仍需纯 `actions` 场景，终局由目标生成。
+- 目标座位在前缀中只能摸切，不能指定 `tile` 或 `riichi`。
+- 目标的立直摸牌必须在前缀之后。前缀消耗的摸牌次数和建议的最小 `riichi_turn` 会写在 `hints` 中。
+- 前缀中带 `tile` 的摸牌与目标需要的位置冲突时，诊断的 `source` 指出占用者。
+
+## 查询工具
+
+`tools/query_scene.mjs` 输出 JSON，错误格式与编译器相同。和牌形判定使用离线核心的 `calcHupai`，计分来自核心生成的牌谱。
+
+~~~sh
+node tools/query_scene.mjs legal_actions scene.json
+node tools/query_scene.mjs waits --hand "1112345678999m"
+node tools/query_scene.mjs shanten --hand "123m 456p 789s 12z 33z"
+node tools/query_scene.mjs score tests/fixtures/synthetic_mixed_target_scene.json
+node tools/query_scene.mjs inspect tests/fixtures/synthetic_nine_gates_scene.json
+~~~
+
+- `legal_actions` 按 `allow_partial` 规划场景，返回当前座位、阶段和可执行的摸牌或切牌。手牌已成和牌形时附加 `win` 候选，役种需要用 `score` 核定。暂不列出吃、碰、杠、立直和荣和。
+- `waits` 对 13 张（或 3n+1 张）手牌返回听牌，对 14 张手牌返回每种能听牌的切法。与核心 `calcTingpai` 一样排除第五张虚听。
+- `shanten` 返回 -1（和了）、0（听牌）或 1（一向听，附有效进张）。两向听及以上返回 `null`，不做估算。
+- `score` 编译场景并返回各和牌者的番种、符、点数，以及场况分数变化。
+- `inspect` 与 `compile_scene.mjs --inspect` 相同。
 
 ## 逆向目标与策略检查
 

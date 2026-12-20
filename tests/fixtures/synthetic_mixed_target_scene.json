@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "seed": 45,
+    "strategy": "shape",
+    "hands": ["7z", "", "", ""],
+    "actions": [
+        {"op": "discard", "seat": 0, "tile": "7z"},
+        {"op": "draw", "seat": 1},
+        {"op": "discard", "seat": 1},
+        {"op": "draw", "seat": 2, "tile": "1z"},
+        {"op": "discard", "seat": 2, "tile": "1z"}
+    ],
+    "target": {
+        "shape": "pure_nine_gates",
+        "suit": "m",
+        "seat": 1,
+        "riichi_turn": 6,
+        "win_turn": 7,
+        "winning_tile": "5m"
+    },
+    "assertions": {"winner": 1, "zimo": true, "ippatsu": true, "fan_ids": [47]}
+}

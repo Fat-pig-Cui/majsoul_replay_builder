@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
+import {validateSchema} from './scene_schema.mjs';
 
 const tilePattern = /^(?:[0-9][mps]|[1-7]z)$/;
 const suits = 'mps';
+// 四麻活牌山：136 张减去 53 张配牌和 14 张王牌。
+const liveWallSize = 69;
 const copyBudget = new Map([
     ...Array.from(suits).flatMap(suit => Array.from({length: 10}, (_, n) => [n + suit, n === 0 ? 1 : n === 5 ? 3 : 4])),
     ...Array.from({length: 7}, (_, n) => [(n + 1) + 'z', 4]),
@@ -11,18 +14,21 @@ const handOrder = (left, right) => 'mpsz'.indexOf(left[1]) - 'mpsz'.indexOf(righ
     || Number(kind(left)[0]) - Number(kind(right)[0]);
 
 export class SceneError extends Error {
-    constructor(code, path, message) {
+    constructor(code, path, message, {source, hints} = {}) {
         super(message);
-        Object.assign(this, {code, path});
+        Object.assign(this, {code, path, source, hints: hints ?? []});
     }
 
     toJSON() {
-        return {code: this.code, path: this.path, message: this.message};
+        const result = {code: this.code, path: this.path, message: this.message};
+        if (this.source !== undefined) result.source = this.source;
+        result.hints = this.hints;
+        return result;
     }
 }
 
-function requireScene(condition, code, path, message) {
-    if (!condition) throw new SceneError(code, path, message);
+function requireScene(condition, code, path, message, extra) {
+    if (!condition) throw new SceneError(code, path, message, extra);
 }
 
 function fields(value, allowed, path) {
@@ -83,6 +89,8 @@ function discardChoice(hand, strategy, safeAgainst) {
 }
 
 export function planScene(scene) {
+    const schemaError = validateSchema(scene);
+    if (schemaError) throw new SceneError('schema', schemaError.path, schemaError.message, {hints: schemaError.hints});
     fields(scene, ['version', 'seed', 'dealer', 'players', 'round', 'hands', 'wall', 'actions', 'target', 'target_candidates', 'strategy', 'assertions', 'mode', 'rules', 'constraints', 'allow_partial'], '$');
     requireScene(scene.version === 1, 'schema', '$.version', '仅支持版本 1');
     const seed = integer(scene.seed ?? 1, 0, 0xffffffff, '$.seed');
@@ -122,7 +130,7 @@ export function planScene(scene) {
     fields(wall, ['head', 'tail'], '$.wall');
     const prefix = tiles(wall.head ?? '', '$.wall.head');
     const suffix = tiles(wall.tail ?? '', '$.wall.tail');
-    requireScene(prefix.length <= 70 && suffix.length <= 14, 'schema', '$.wall', '头部限 70 张，尾部限 14 张');
+    requireScene(prefix.length <= liveWallSize && suffix.length <= 14, 'schema', '$.wall', '头部限 69 张，尾部限 14 张');
     const actions = scene.actions ?? [];
     requireScene(Array.isArray(actions) && actions.length <= 200, 'schema', '$.actions', '需要至多 200 个动作');
     const mode = scene.mode ?? 'strict';
@@ -130,13 +138,16 @@ export function planScene(scene) {
     if (scene.target_candidates !== undefined) requireScene(Array.isArray(scene.target_candidates) && scene.target_candidates.length > 0, 'schema', '$.target_candidates', '需要非空目标候选数组');
 
     const constraints = [...prefix];
+    // 记录每个固定摸牌位置来自哪条输入，冲突诊断据此报告占用者。
+    const sources = prefix.map((_, index) => '$.wall.head[' + index + ']');
     let generated = [];
     const locked = new Set();
     if (scene.target !== undefined) {
-        requireScene(actions.length === 0, 'schema', '$.actions', '当前目标场景不支持与显式动作混合，请使用 actions 场景');
         const target = scene.target;
         fields(target, ['shape', 'suit', 'seat', 'riichi_turn', 'win_turn', 'winning_tile', 'concealed_before_win'], '$.target');
         const winner = integer(target.seat, 0, 3, '$.target.seat');
+        // 混合构造：显式动作作为关键剧情前缀，逆向目标从前缀结束处继续填充。
+        const prefix = walkPrefix(actions, dealer, winner);
         const riichiTurn = integer(target.riichi_turn, 2, 17, '$.target.riichi_turn');
         const winTurn = integer(target.win_turn, riichiTurn + 1, 17, '$.target.win_turn');
         requireScene(winner !== dealer, 'target', '$.target.seat', '逆向模板需要闲家');
@@ -178,11 +189,16 @@ export function planScene(scene) {
         const offset = (winner - dealer + 4) % 4 - 1;
         const riichiIndex = offset + (riichiTurn - 1) * 4;
         const winIndex = offset + (winTurn - 1) * 4;
+        const firstFreeTurn = Math.floor((prefix.draws - offset + 3) / 4) + 1;
+        requireScene(riichiIndex >= prefix.draws, 'target', '$.target.riichi_turn',
+            '立直巡目落在显式动作覆盖的范围内', {source: '$.actions',
+                hints: [`显式动作已消耗 ${prefix.draws} 次摸牌，把 riichi_turn 改为至少 ${Math.max(2, firstFreeTurn)}，或缩短 actions`]});
 
         // Prefer already constrained draw positions so the same physical tile can satisfy both inputs.
         const fixedSlots = [];
         const freeSlots = [];
         for (let index = offset; index <= riichiIndex; index += 4) {
+            if (index < prefix.draws) continue;
             if (constraints[index] === undefined) freeSlots.push(index);
             else fixedSlots.push(index);
         }
@@ -195,19 +211,26 @@ export function planScene(scene) {
             exchanges.set(index, surplus.shift());
         }
         requireScene(surplus.length <= freeSlots.length, 'target', '$.target.riichi_turn',
-            '立直前的可用摸牌位置无法完成起手牌交换');
+            '立直前的可用摸牌位置无法完成起手牌交换', {source: '$.hands[' + winner + ']',
+                hints: [`需要换掉 ${surplus.length} 张非目标牌，但只有 ${freeSlots.length} 个可用摸牌位置`,
+                    `把 riichi_turn 至少推迟 ${surplus.length - freeSlots.length} 巡，或从 hands[${winner}] 删除 ${surplus.join('')} 中的部分牌`]});
         for (const [position, discard] of surplus.entries()) {
             const index = freeSlots[position];
             constraints[index] = missing.shift();
+            sources[index] = '$.target';
             exchanges.set(index, discard);
         }
         initial[winner].push(...missing);
         locked.add(winner);
-        generated.push({op: 'discard'});
+        generated = [...actions];
+        if (prefix.phase === 'discard') generated.push({op: 'discard'});
         requireScene(!constraints[winIndex] || constraints[winIndex] === winningTile,
-            'target', '$.wall.head', '和牌摸牌位置已有冲突牌张');
+            'target', '$.target.winning_tile', '和牌摸牌位置已有冲突牌张', {source: sources[winIndex],
+                hints: [`第 ${winIndex} 个摸牌位置已被固定为 ${constraints[winIndex]}`,
+                    '修改 win_turn、winning_tile，或删除占用该位置的约束']});
         constraints[winIndex] = winningTile;
-        for (let index = 0; index <= winIndex; index++) {
+        sources[winIndex] = '$.target.winning_tile';
+        for (let index = prefix.draws; index <= winIndex; index++) {
             generated.push({op: 'draw'});
             if (index !== winIndex)
                 generated.push({op: 'discard', tile: exchanges.get(index), riichi: index === riichiIndex});
@@ -255,24 +278,30 @@ export function planScene(scene) {
         }
         if (action.op === 'advance') {
             requireScene(action.count !== undefined, 'schema', path + '.count', 'advance 需要次数');
-            integer(action.count, 1, 70, path + '.count');
+            integer(action.count, 1, liveWallSize, path + '.count');
         }
         if (action.op === 'draw' && replacementPending) {
             const tailIndex = 14 - kanCount;
             const expandedTail = Array(14 - suffix.length).concat(suffix);
             requireScene(!expandedTail[tailIndex] || !action.tile || expandedTail[tailIndex] === action.tile,
-                'tile_conflict', path + '.tile', '指定岭上牌与牌山尾冲突');
+                'tile_conflict', path + '.tile', '指定岭上牌与牌山尾冲突', {source: '$.wall.tail',
+                    hints: [`岭上位置已固定为 ${expandedTail[tailIndex]}，删除 tile 或修改 wall.tail`]});
             if (action.tile) {
                 expandedTail[tailIndex] = action.tile;
                 suffix.splice(0, suffix.length, ...expandedTail);
             }
             replacementPending = false;
         } else if (action.op === 'draw' || action.op === 'fill' || action.op === 'advance') {
-            const count = action.op === 'draw' ? 1 : integer(action.count, 1, 70, path + '.count');
-            requireScene(drawIndex + count + kanCount <= 70, 'state', path, '活牌山已用尽');
+            const count = action.op === 'draw' ? 1 : integer(action.count, 1, liveWallSize, path + '.count');
+            requireScene(drawIndex + count + kanCount <= liveWallSize, 'state', path, '活牌山已用尽');
             requireScene(!constraints[drawIndex] || !action.tile || constraints[drawIndex] === action.tile,
-                'tile_conflict', path + '.tile', '指定摸牌与牌山头冲突');
-            if (action.tile) constraints[drawIndex] = action.tile;
+                'tile_conflict', path + '.tile', '指定摸牌与已有约束冲突', {source: sources[drawIndex],
+                    hints: [`第 ${drawIndex} 个摸牌位置已被 ${sources[drawIndex]} 固定为 ${constraints[drawIndex]}`,
+                        '删除其中一个约束，或改为相同牌张']});
+            if (action.tile) {
+                constraints[drawIndex] = action.tile;
+                sources[drawIndex] = path + '.tile';
+            }
             drawIndex += count;
         }
         if (action.op !== 'fill' && action.op !== 'advance')
@@ -281,19 +310,24 @@ export function planScene(scene) {
     });
 
     const budget = new Map(copyBudget);
-    function reserve(values, path) {
-        for (const value of values) {
+    const holders = new Map();
+    function reserve(values, path, pathOf = () => path) {
+        for (const [index, value] of values.entries()) {
             if (value === undefined) continue;
             const left = budget.get(value);
-            requireScene(left > 0, 'tile_budget', path, '物理牌张超量 ' + value);
+            requireScene(left > 0, 'tile_budget', pathOf(index), '物理牌张超量 ' + value, {
+                source: holders.get(value),
+                hints: [`${value} 共 ${copyBudget.get(value)} 张，已被 ${(holders.get(value) ?? []).join('、')} 占用`,
+                    value[0] === '5' || value[0] === '0' ? '每种花色只有一张赤五（0）和三张普通五（5）' : '删除多余的同种牌约束']});
             budget.set(value, left - 1);
+            holders.set(value, [...(holders.get(value) ?? []), pathOf(index)]);
         }
     }
     initial.forEach((hand, seat) => {
         requireScene(hand.length <= (seat === dealer ? 14 : 13), 'tile_budget', '$.hands[' + seat + ']', '起手牌过多');
         reserve(hand, '$.hands[' + seat + ']');
     });
-    reserve(constraints, '$.wall.head');
+    reserve(constraints, '$.wall.head', index => sources[index] ?? '$.wall.head');
     reserve(suffix, '$.wall.tail');
     const pool = shuffle(Array.from(budget).flatMap(([value, count]) => Array(count).fill(value)), seed);
     initial.forEach((hand, seat) => {
@@ -326,7 +360,7 @@ export function planScene(scene) {
     ];
     const emit = line => lines.push(line);
     function draw(path) {
-        requireScene(phase === 'draw' && draws + replacementDraws < 70, 'state', path, '当前无法摸牌');
+        requireScene(phase === 'draw' && draws + replacementDraws < liveWallSize, 'state', path, '当前无法摸牌');
         const value = kanPending ? physicalWall.at(-1 - replacementDraws++) : physicalWall[draws++];
         kanPending = false;
         kanTile = undefined;
@@ -354,7 +388,7 @@ export function planScene(scene) {
             `qiepai(${seat},${JSON.stringify(choice)},${Boolean(riichi)})`);
         const discardTurn = turn[seat] + Number(seat === dealer);
         if (riichi) {
-            requireScene(melds[seat].every(meld => meld.op === 'closed_kan') && draws + replacementDraws <= 66,
+            requireScene(melds[seat].every(meld => meld.op === 'closed_kan') && draws + replacementDraws <= liveWallSize - 4,
                 'state', path, '立直需要门清和足够的剩余牌');
             emit(`if (!calcTingpai(${seat}).length) throw new Error('立直后手牌未听牌')`);
             declarations[seat] = {turn: discardTurn, index: history.length};
@@ -382,7 +416,7 @@ export function planScene(scene) {
         if (calls.includes(op)) {
             const caller = action.seat;
             requireScene(phase === 'draw' && !kanPending && lastDiscard && caller !== lastDiscard.seat
-                && declarations[caller] === null && draws + replacementDraws < 70,
+                && declarations[caller] === null && draws + replacementDraws < liveWallSize,
             'state', path, '当前无法副露');
             const taken = tiles(action.tiles, path + '.tiles');
             const group = [...taken, lastDiscard.tile];
@@ -407,7 +441,7 @@ export function planScene(scene) {
             lastDiscard = undefined;
         }
         if (op === 'closed_kan' || op === 'added_kan') {
-            requireScene(phase === 'discard' && declarations[seat] === null && draws + replacementDraws < 70,
+            requireScene(phase === 'discard' && declarations[seat] === null && draws + replacementDraws < liveWallSize,
                 'state', path, '当前无法开杠');
             const {tile: value} = action;
             if (op === 'closed_kan') {
@@ -440,7 +474,7 @@ export function planScene(scene) {
         }
         if (op === 'exhaustive') {
             requireScene(action.seat === undefined, 'schema', path + '.seat', '该动作没有座位参数');
-            while (draws + replacementDraws < 70 || phase === 'discard') {
+            while (draws + replacementDraws < liveWallSize || phase === 'discard') {
                 if (phase === 'draw') draw(path);
                 discard(undefined, false, path);
             }
@@ -478,6 +512,37 @@ export function planScene(scene) {
         naturalness: {strategy, draws, discards: history.filter(action => action.op === 'discard').length,
             hand_discards: history.filter((action, index) => action.op === 'discard'
                 && history[index - 1]?.op === 'draw' && history[index - 1].tile !== action.tile).length}};
+}
+
+// 静态走查目标前的显式动作，只允许不改变摸牌顺序的动作，使逆向分配能按摸牌序号定位。
+function walkPrefix(actions, dealer, winner) {
+    let phase = 'discard';
+    let seat = dealer;
+    let draws = 0;
+    for (const [index, action] of actions.entries()) {
+        const path = '$.actions[' + index + ']';
+        requireScene(['draw', 'discard', 'fill', 'advance'].includes(action?.op), 'target', path + '.op',
+            '与 target 混合时只支持 draw、discard、fill、advance', {source: '$.target',
+                hints: ['把副露、杠、和牌和流局留给纯 actions 场景，或删除 target', '终局由 target 自动生成']});
+        if (action.op === 'draw') {
+            requireScene(phase === 'draw', 'state', path, '当前无法摸牌', {hints: ['在 draw 前补一个 discard']});
+            draws++;
+            phase = 'discard';
+        } else if (action.op === 'discard') {
+            requireScene(phase === 'discard', 'state', path, '当前无法切牌', {hints: ['在 discard 前补一个 draw']});
+            if (seat === winner)
+                requireScene(action.tile === undefined && !action.riichi, 'target', path,
+                    '目标座位在显式动作中只能摸切', {source: '$.target.seat',
+                        hints: ['删除该动作的 tile 和 riichi，由 target 安排换牌与立直']});
+            seat = (seat + 1) % 4;
+            phase = 'draw';
+        } else {
+            requireScene(phase === 'draw', 'state', path, action.op + ' 需要等待普通摸牌的状态');
+            draws += action.count ?? 0;
+            seat = (seat + (action.count ?? 0)) % 4;
+        }
+    }
+    return {draws, phase};
 }
 
 export function verifySceneReplay(plan, replay) {

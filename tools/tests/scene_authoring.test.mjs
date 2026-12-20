@@ -176,3 +176,71 @@ test('rule metadata is propagated to generated offline scene', () => {
 test('unsupported player count is rejected explicitly', () => {
     assert.throws(() => planScene({version: 1, players: 3, actions: [{op: 'exhaustive'}]}), {code: 'schema'});
 });
+
+const mixed = JSON.parse(fs.readFileSync(new URL('../../tests/fixtures/synthetic_mixed_target_scene.json', import.meta.url)));
+
+test('schema rejects structural errors with path and hints before planning', () => {
+    assert.throws(() => planScene({version: 1, hands: ['', '', '']}),
+        error => error.code === 'schema' && error.path === '$.hands' && Array.isArray(error.hints));
+    assert.throws(() => planScene({version: 1, actions: [{op: 'draw', tile: '8z'}]}),
+        error => error.path === '$.actions[0].tile');
+    assert.throws(() => planScene({version: 1, color: 'red'}),
+        error => error.path === '$.color' && error.hints[0].includes('version'));
+    assert.throws(() => planScene({version: 1, target: example.target, target_candidates: [example.target]}),
+        error => error.code === 'schema' && error.hints[0].includes('target_candidates'));
+    const schema = JSON.parse(fs.readFileSync(new URL('../scene_schema.json', import.meta.url)));
+    assert.equal(schema.properties.version.const, 1);
+});
+
+test('tile conflicts report the occupying source and repair hints', t => {
+    assert.throws(() => planScene({version: 1, wall: {head: '3p'}, actions: [{op: 'discard'}, {op: 'draw', tile: '4p'}]}),
+        error => error.code === 'tile_conflict' && error.source === '$.wall.head[0]' && error.hints.length > 0);
+    assert.throws(() => planScene({version: 1, hands: ['0m', '0m', '', '']}),
+        error => error.code === 'tile_budget' && error.path === '$.hands[1]'
+            && error.source.includes('$.hands[0]') && error.hints.some(hint => hint.includes('赤五')));
+    const {result} = compile(t, {version: 1, hands: ['1111m', '1m', '', ''], actions: [{op: 'exhaustive'}]});
+    const error = JSON.parse(result.stderr);
+    assert.equal(error.code, 'tile_budget');
+    assert.deepEqual(error.source, ['$.hands[0]', '$.hands[0]', '$.hands[0]', '$.hands[0]']);
+});
+
+test('mixed explicit prefix and reverse target compiles and keeps key actions', t => {
+    const plan = planScene(mixed);
+    assert.deepEqual(plan.state.history.slice(0, 5).map(step => [step.op, step.seat]),
+        [['discard', 0], ['draw', 1], ['discard', 1], ['draw', 2], ['discard', 2]]);
+    assert.equal(plan.state.history[0].tile, '7z');
+    assert.equal(plan.state.history[3].tile, '1z');
+    assert.equal(plan.terminal.winner, 1);
+    const {result, replay} = compile(t, mixed);
+    assert.equal(result.status, 0, result.stderr);
+    const [win] = replay.data.data.actions.at(-1).result.data.hules;
+    assert.ok(win.fans.some(fan => fan.id === 47));
+    assert.equal(win.hu_tile, '5m');
+});
+
+test('mixed construction conflicts are repairable diagnostics', () => {
+    assert.throws(() => planScene({...mixed, actions: [...mixed.actions, {op: 'fill', count: 30}]}),
+        error => error.code === 'target' && error.path === '$.target.riichi_turn' && error.source === '$.actions'
+            && /riichi_turn/.test(error.hints[0]));
+    assert.throws(() => planScene({...mixed, actions: [{op: 'discard'}, {op: 'draw'}, {op: 'discard', tile: '1m'}]}),
+        error => error.code === 'target' && error.path === '$.actions[2]' && error.source === '$.target.seat');
+    assert.throws(() => planScene({...mixed, actions: [{op: 'discard'}, {op: 'pon', seat: 2, tiles: '11z'}]}),
+        error => error.code === 'target' && error.path === '$.actions[1].op');
+    assert.throws(() => planScene({...mixed, actions: [{op: 'discard'}, {op: 'fill', count: 23}, {op: 'draw', tile: '9p'}]}),
+        error => error.code === 'target' && error.source === '$.actions');
+    // 和牌摸牌位置（南家第 7 巡 = 第 24 张）已被牌山前缀固定时报告占用来源。
+    const head = '2s 3s 4s 6s 7s 8s 2p 3p 4p 6p 7p 8p 2s 3s 4s 6s 7s 8s 2p 3p 4p 6p 7p 8p 1z';
+    assert.throws(() => planScene({...mixed, wall: {head}}),
+        error => error.code === 'target' && error.path === '$.target.winning_tile'
+            && error.source === '$.wall.head[24]' && error.hints[0].includes('1z'));
+});
+
+test('exhaustive 摸完 69 张活牌山，开杠的岭上摸牌计入总数', () => {
+    const plain = planScene({version: 1, hands: ['', '', '', ''], actions: [{op: 'exhaustive'}]});
+    assert.equal(plain.state.draws + plain.state.replacement_draws, 69);
+    const kans = planScene({version: 1, hands: ['2222444466668888s', '', '', ''].map((v, i) => i ? v : '22224444666688s'),
+        actions: [{op: 'closed_kan', tile: '2s'}, {op: 'draw'}, {op: 'closed_kan', tile: '4s'}, {op: 'draw'},
+            {op: 'exhaustive'}]});
+    assert.equal(kans.state.draws + kans.state.replacement_draws, 69);
+    assert.equal(kans.state.replacement_draws, 2);
+});
