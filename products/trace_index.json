@@ -1,0 +1,9409 @@
+{
+ "format": 1,
+ "seed": 1831565813,
+ "generator": "tools/product_trace.mjs",
+ "failures": {},
+ "products": {
+  "3P/三国鼎立.js": {
+   "intent": null,
+   "tags": [
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [],
+   "fans": [],
+   "max_han": null,
+   "steps": 109,
+   "trace_sha256": "0e603e893fa2c06efbf733eb3f40afe91a4c77bfa44e2ff0e16f958511c72b7a"
+  },
+  "3P/三家流满.js": {
+   "intent": null,
+   "tags": [
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [],
+   "endings": [
+    "nagashi_mangan"
+   ],
+   "features": [
+    "closed_kan"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 109,
+   "trace_sha256": "d4ff9683048fca83c0c71a569bea2dae2a38f0e124a6939895bf53e2a4ea2480"
+  },
+  "3P/对局操作语音合集/template.js": {
+   "intent": null,
+   "tags": [
+    "3P",
+    "对局操作语音合集"
+   ],
+   "players": 3,
+   "rounds": 2,
+   "mode": 10,
+   "rules": [],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "chi",
+    "closed_kan",
+    "double_riichi",
+    "nukidora",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 4,
+     "name": "岭上开花"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 34,
+     "name": "北宝牌"
+    }
+   ],
+   "max_han": 3,
+   "steps": 13,
+   "trace_sha256": "7ee6f8fc8bea29db71951d0fdc4a9e2a9d2e6cf3510d672eb1a672e0bbe1a2f1"
+  },
+  "3P/最长菜名与最高番数/template.js": {
+   "intent": null,
+   "tags": [
+    "3P",
+    "最长菜名与最高番数"
+   ],
+   "players": 3,
+   "rounds": 3,
+   "mode": 11,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi",
+    "nukidora",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 15,
+     "name": "混全带幺九"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 23,
+     "name": "小三元"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 34,
+     "name": "北宝牌"
+    }
+   ],
+   "max_han": 64,
+   "steps": 329,
+   "trace_sha256": "15322da26211927bac2c71da0eaa939aacced92f2a77b2ebb9998c439349f882"
+  },
+  "3P/最高最低巡目_牌河最多最少.js": {
+   "intent": null,
+   "tags": [
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 4,
+   "mode": 11,
+   "rules": [],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [
+    "closed_kan",
+    "nukidora",
+    "open_kan",
+    "pon"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 484,
+   "trace_sha256": "d1d2b66f5939e30510d69d7b1b8a196c0c55276dd0d4fcfb36943211cbefb684"
+  },
+  "3P/零本场一二三位最高分最低分.js": {
+   "intent": null,
+   "tags": [
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 3,
+   "mode": 11,
+   "rules": [
+    "_scores_"
+   ],
+   "endings": [
+    "multi_ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 24,
+   "trace_sha256": "9be64a7c38e306055a3071916945611e82b829f87d902f2dc8e5dc9721d27863"
+  },
+  "4P/一些无宝累满或三倍满的牌型.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 5,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 19,
+     "name": "三色同刻"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 23,
+     "name": "小三元"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 26,
+     "name": "纯全带幺九"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 28,
+     "name": "二杯口"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 13,
+   "steps": 293,
+   "trace_sha256": "f00008f1eb768e20f891d99f912e7358185ad06bcb79efd33bc2fab7adc2ba1f"
+  },
+  "4P/一些至少一百符的牌型.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 14,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "chi",
+    "closed_kan",
+    "open_kan",
+    "pon",
+    "riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 15,
+     "name": "混全带幺九"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    }
+   ],
+   "max_han": 8,
+   "steps": 146,
+   "trace_sha256": "038f13824d8ef0b52641372d9be75009a64d7648fc023420402d08c30ed8d576"
+  },
+  "4P/三家和了流局.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "have_sanjiahele"
+   ],
+   "endings": [
+    "abortive_5"
+   ],
+   "features": [
+    "double_riichi"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 1,
+   "trace_sha256": "03889a9b4f938ff7c413014e48f1c50587deec02d14b5d30ecd21b508b7c5ff2"
+  },
+  "4P/三家流满.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "nagashi_mangan"
+   ],
+   "features": [
+    "closed_kan",
+    "riichi"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 139,
+   "trace_sha256": "59bf4c9f111da37af8a7a7a1cc0d6a8be597c8b7b46d5253f280cdf37f4f09f0"
+  },
+  "4P/三种途中流局似乎同时出现.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "abortive_3"
+   ],
+   "features": [
+    "closed_kan",
+    "riichi"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 15,
+   "trace_sha256": "fc9562a19960a0ccbfda31a9334f9415cb579f4a523a8f987371c22cbadad5c0"
+  },
+  "4P/修罗之战相关/天和破地和.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "修罗之战相关"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "xuezhandaodi"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "exchange",
+    "multiple_wins_in_round",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 35,
+     "name": "天和"
+    }
+   ],
+   "max_han": 1,
+   "steps": 5,
+   "trace_sha256": "e92886c6281dc11b9d083f6ed6ce6a57a7e051006ab390e412730a2c8036d984"
+  },
+  "4P/修罗之战相关/放铳不破流满.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "修罗之战相关"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "xuezhandaodi"
+   ],
+   "endings": [
+    "nagashi_mangan"
+   ],
+   "features": [
+    "multiple_wins_in_round"
+   ],
+   "fans": [
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    }
+   ],
+   "max_han": 8,
+   "steps": 140,
+   "trace_sha256": "b753785a61f2dbbc1ee94abd1c3f54c69bda665366ae2e1023f237dbd8628d8c"
+  },
+  "4P/修罗之战相关/最高巡目_牌河最多.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "修罗之战相关"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "xuezhandaodi"
+   ],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [
+    "exchange",
+    "multiple_wins_in_round",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    }
+   ],
+   "max_han": 1,
+   "steps": 150,
+   "trace_sha256": "a845e45b814142d64d3c366780963d78c9840e946c9658a616c983245aaeecc6"
+  },
+  "4P/切任何一张牌都是非振听役满听牌.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 10,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 30,
+   "trace_sha256": "ab6403eb99ee465057401506a5477e313156b96263cc8449d040657cfd996a30"
+  },
+  "4P/包牌与包杠的本场划分/template.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "包牌与包杠的本场划分"
+   ],
+   "players": 4,
+   "rounds": 8,
+   "mode": 1,
+   "rules": [
+    "_baogang",
+    "_chang_ju_ben_num_",
+    "_sigangbaopai",
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "open_kan",
+    "pon",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    }
+   ],
+   "max_han": 1,
+   "steps": 174,
+   "trace_sha256": "f2679a871b76fbbc29442cd112957f78cc997323e6702588fdc88cb5bff16992"
+  },
+  "4P/十一倍铳满_零本场一位最高分四位最低分.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_scores_"
+   ],
+   "endings": [
+    "multi_ron"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 11,
+   "trace_sha256": "789198431c1718069276c9b7d064d6d3b9e5737b1c66b5544155929af36abd00"
+  },
+  "4P/十倍铳满.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "multi_ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 49,
+     "name": "国士无双十三面"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "62eb88b48124bbd8a82927f92d69739a888b1a83d5b9ae6a12834f4cdbdb413b"
+  },
+  "4P/和牌却被飞.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 2,
+   "mode": 1,
+   "rules": [
+    "_scores_"
+   ],
+   "endings": [
+    "multi_ron"
+   ],
+   "features": [
+    "pon",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": 1,
+   "steps": 38,
+   "trace_sha256": "94b332f3034ba642a9c4f6a71c4c4de1bfef1f78e0fa5ccd78ad88304da1aa7e"
+  },
+  "4P/四国鼎立.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [],
+   "fans": [],
+   "max_han": null,
+   "steps": 139,
+   "trace_sha256": "2a126d7aea36323c5fb72333b6fe4e4aa1203590788254707908f41b81b6ba8b"
+  },
+  "4P/大三元大四喜包牌同时出现.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "multi_ron"
+   ],
+   "features": [
+    "double_riichi",
+    "pon",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 27,
+   "trace_sha256": "5158798599218964cba8591257eab38342501b36a825db8e495e14c2bc7c6aa7"
+  },
+  "4P/大三元大四喜四杠子包牌同时出现.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 2,
+   "mode": 1,
+   "rules": [
+    "_sigangbaopai",
+    "init_point"
+   ],
+   "endings": [
+    "multi_ron"
+   ],
+   "features": [
+    "double_riichi",
+    "open_kan",
+    "pon",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 60,
+   "trace_sha256": "60a29b74daff33f509c9f9f098dcb6b01fafec38f506f0dd347120b6db96bcde"
+  },
+  "4P/影视作品名场面还原/天和街浪子/天贵史VS原田克美_最终二人麻将决战.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "影视作品名场面还原",
+    "天和街浪子"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_chang_ju_ben_num_",
+    "_mjp_id",
+    "_no_liujumanguan",
+    "_scores_",
+    "_tablecloth_id",
+    "reveal_discard"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "chi",
+    "closed_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 9,
+     "name": "中"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    }
+   ],
+   "max_han": 3,
+   "steps": 117,
+   "trace_sha256": "ba0af4bea088024347662b5468c6bf07984ac762d1ba395a0e7987cf60fe3e5a"
+  },
+  "4P/影视作品名场面还原/天才麻将少女/两番七十符_宫永咲初出茅庐正负零.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "影视作品名场面还原",
+    "天才麻将少女"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_chang_ju_ben_num_",
+    "_mainrole_",
+    "_scores_",
+    "dora_count"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 4,
+     "name": "岭上开花"
+    }
+   ],
+   "max_han": 2,
+   "steps": 96,
+   "trace_sha256": "0e4d6781bdc84499ca05ca809956d24559bae9fff253108b0b697edd3e05596e"
+  },
+  "4P/影视作品名场面还原/天才麻将少女/宫永咲vs天江衣_预选团体赛决赛大将后半战四局.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "影视作品名场面还原",
+    "天才麻将少女"
+   ],
+   "players": 4,
+   "rounds": 5,
+   "mode": 2,
+   "rules": [
+    "_baogang",
+    "_chang_ju_ben_num_",
+    "_mainrole_",
+    "_scores_",
+    "dora_count",
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "open_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 4,
+     "name": "岭上开花"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    }
+   ],
+   "max_han": 13,
+   "steps": 221,
+   "trace_sha256": "1cd3511f76f7246cf27bec10046d0012eef9926015d35dea36d96e5c80e38981"
+  },
+  "4P/影视作品名场面还原/天才麻将少女/照姐铳倍满_阿知贺篇全国半决赛先锋后半战最后一局.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "影视作品名场面还原",
+    "天才麻将少女"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 2,
+   "rules": [
+    "_chang_ju_ben_num_",
+    "_scores_",
+    "dora_count",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "open_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 12,
+   "steps": 66,
+   "trace_sha256": "7a063ea0da9c23870f5514e4fa331a053a8596171d65cfa82c8d27707d924bd0"
+  },
+  "4P/影视作品名场面还原/天才麻将少女/电光毒龙钻_阿知贺篇全国半决赛先锋前半战照姐自摸亲跳满.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "影视作品名场面还原",
+    "天才麻将少女"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 2,
+   "rules": [
+    "_chang_ju_ben_num_",
+    "_scores_",
+    "dora_count",
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 26,
+     "name": "纯全带幺九"
+    }
+   ],
+   "max_han": 6,
+   "steps": 24,
+   "trace_sha256": "324c2ea7ceab6c563865feb8ef88cec5b586900bac95dc6b3822610755334a53"
+  },
+  "4P/所有役满合集/01_单倍役满.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 11,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 41,
+     "name": "清老头"
+    },
+    {
+     "id": 42,
+     "name": "国士无双"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 45,
+     "name": "九莲宝灯"
+    }
+   ],
+   "max_han": null,
+   "steps": 58,
+   "trace_sha256": "e81e0bc8fcfa03f180f1081c9a27158be5198dda18a1f36a531996363950eb69"
+  },
+  "4P/所有役满合集/02_双倍役满_非复合.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 4,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 47,
+     "name": "纯正九莲宝灯"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 49,
+     "name": "国士无双十三面"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 12,
+   "trace_sha256": "36cc7bedb764b30fc42d75111c1252dd480726fa3148071c2eea682de9dd9c32"
+  },
+  "4P/所有役满合集/03_双倍役满_复合.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 23,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 41,
+     "name": "清老头"
+    },
+    {
+     "id": 42,
+     "name": "国士无双"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 45,
+     "name": "九莲宝灯"
+    }
+   ],
+   "max_han": null,
+   "steps": 103,
+   "trace_sha256": "4326fff3eca5111a451ccf2bfea0422f5ee58b268745720d81ba9d1d39df68ff"
+  },
+  "4P/所有役满合集/04_三倍役满_21.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 15,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 41,
+     "name": "清老头"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 47,
+     "name": "纯正九莲宝灯"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 49,
+     "name": "国士无双十三面"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 53,
+   "trace_sha256": "59fae595907ddf8323d62b20e608c1ffc62da425a0a12413f871982a2520d0cc"
+  },
+  "4P/所有役满合集/05_三倍役满_111.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 9,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 41,
+     "name": "清老头"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    }
+   ],
+   "max_han": null,
+   "steps": 42,
+   "trace_sha256": "8e61239d29c836f19fa25052babe2edc1a35f4d844c148e052d787a628d27a11"
+  },
+  "4P/所有役满合集/06_四倍役满_1111_22.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 3,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 7,
+   "trace_sha256": "6d7e27e69841064075f5d99c769522b76cc0df62758ec09419e93ca6704e91ac"
+  },
+  "4P/所有役满合集/07_四倍役满_211.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 20,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 41,
+     "name": "清老头"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 78,
+   "trace_sha256": "42e5e6544dab92340a09389cdaf909bad2ae7bf14a7a1561c3a71d5afd5deab7"
+  },
+  "4P/所有役满合集/08_五倍役满_221.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 4,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 13,
+   "trace_sha256": "9de3ca4e9e070646d8445d9c97c79a0c22ee0cc6fd4843df87e17a14081aafba"
+  },
+  "4P/所有役满合集/09_五倍役满_2111.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 7,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 22,
+   "trace_sha256": "966d7ff1d52a62935fac414c5d18d9fb536287956c209418b3a8306fe276bfb6"
+  },
+  "4P/所有役满合集/10_六倍役满_2211.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有役满合集"
+   ],
+   "players": 4,
+   "rounds": 3,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 10,
+   "trace_sha256": "78530fa7525b8d7acc80aadf02f7d6c66e8c029aadc11c65a1c415d182d48d39"
+  },
+  "4P/所有报菜名合集/template.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "所有报菜名合集"
+   ],
+   "players": 4,
+   "rounds": 20,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "abortive_1",
+    "abortive_2",
+    "abortive_3",
+    "abortive_4",
+    "multi_ron",
+    "nagashi_mangan",
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "double_riichi",
+    "open_kan",
+    "pon",
+    "riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 4,
+     "name": "岭上开花"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 9,
+     "name": "中"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 15,
+     "name": "混全带幺九"
+    },
+    {
+     "id": 16,
+     "name": "一气通贯"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 19,
+     "name": "三色同刻"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 23,
+     "name": "小三元"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 25,
+     "name": "七对子"
+    },
+    {
+     "id": 26,
+     "name": "纯全带幺九"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 28,
+     "name": "二杯口"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 41,
+     "name": "清老头"
+    },
+    {
+     "id": 42,
+     "name": "国士无双"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 45,
+     "name": "九莲宝灯"
+    },
+    {
+     "id": 47,
+     "name": "纯正九莲宝灯"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 49,
+     "name": "国士无双十三面"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": 60,
+   "steps": 529,
+   "trace_sha256": "fd4115698c228aa90f1a08a82c9c8fa618cb8d95f7be3b8e328c1b610ad54340"
+  },
+  "4P/所有牌全红并荒牌流局.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [],
+   "fans": [],
+   "max_han": null,
+   "steps": 139,
+   "trace_sha256": "e115a6fee4d49cdf3975861c9826083d4af9a61394dd11d19befdb9ba8a8c5cd"
+  },
+  "4P/打点计算.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 13,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "chi",
+    "open_kan"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 15,
+     "name": "混全带幺九"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 26,
+     "name": "纯全带幺九"
+    }
+   ],
+   "max_han": 5,
+   "steps": 73,
+   "trace_sha256": "c248e14fc01ebebce9e000d36a7d7de3a6e85147437f2ab647a3dea453140d22"
+  },
+  "4P/报菜名的三种字体大小.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 5,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 17,
+   "steps": 444,
+   "trace_sha256": "8d610dc9fa1f061c144cd428a967d4bae4d667d156a6398237b68d8733b22992"
+  },
+  "4P/最长菜名与最高番数/template.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "最长菜名与最高番数"
+   ],
+   "players": 4,
+   "rounds": 2,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 15,
+     "name": "混全带幺九"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 23,
+     "name": "小三元"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 60,
+   "steps": 279,
+   "trace_sha256": "773f40068898f1a687cebc1812e4f2532ab795031a1b20e23a8aafb8879c788e"
+  },
+  "4P/最高最低巡目_牌河最多最少.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 4,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [
+    "chi",
+    "closed_kan",
+    "open_kan",
+    "pon"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 636,
+   "trace_sha256": "3608d7a3671a2982c6ed31d7f71a02bd03ed23141123ccb1928a1e4d0d51ed9c"
+  },
+  "4P/真_字一色.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi",
+    "pon",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 12,
+   "trace_sha256": "12b53992ce35684ea2301cee1bf5d3c3055be49ff7411ad489dd9fb713f98d90"
+  },
+  "4P/立直后开杠打点反而可能变小.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 2,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "chi",
+    "closed_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 26,
+     "name": "纯全带幺九"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 5,
+   "steps": 20,
+   "trace_sha256": "fec196c6fc1934d9e8a9cb8a658c95f1260fa4c8551440a64e03bea38fe580cf"
+  },
+  "4P/荣和只有一番自摸却有满贯的牌型.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 2,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 4,
+   "steps": 15,
+   "trace_sha256": "cd903070922fc1af65b9679a8f73814d0eca86654fe1b064846bfa0f3cada427"
+  },
+  "4P/装扮预览.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 2,
+   "mode": 1,
+   "rules": [
+    "_mainrole_",
+    "_mjp_id",
+    "_mjpsurface_id",
+    "_tablecloth_id"
+   ],
+   "endings": [
+    "exhaustive_draw",
+    "tsumo"
+   ],
+   "features": [
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 16,
+     "name": "一气通贯"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    }
+   ],
+   "max_han": 7,
+   "steps": 211,
+   "trace_sha256": "1eb0cb710ef7e5578fb2759c414a2935c29baed323873ae93b51ef330bf7e699"
+  },
+  "4P/赤羽之战相关/template.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "赤羽之战相关"
+   ],
+   "players": 4,
+   "rounds": 7,
+   "mode": 1,
+   "rules": [
+    "chuanma",
+    "init_point"
+   ],
+   "endings": [
+    "exhaustive_draw",
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "multiple_wins_in_round",
+    "open_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 1000,
+     "name": "根"
+    },
+    {
+     "id": 1001,
+     "name": "杠上花"
+    },
+    {
+     "id": 1002,
+     "name": "杠上炮"
+    },
+    {
+     "id": 1003,
+     "name": "平和"
+    },
+    {
+     "id": 1004,
+     "name": "抢杠"
+    },
+    {
+     "id": 1005,
+     "name": "对对和"
+    },
+    {
+     "id": 1006,
+     "name": "清一色"
+    },
+    {
+     "id": 1007,
+     "name": "七对子"
+    },
+    {
+     "id": 1008,
+     "name": "带幺九"
+    },
+    {
+     "id": 1009,
+     "name": "金钩钓"
+    },
+    {
+     "id": 1010,
+     "name": "清对"
+    },
+    {
+     "id": 1011,
+     "name": "将对"
+    },
+    {
+     "id": 1012,
+     "name": "龙七对"
+    },
+    {
+     "id": 1013,
+     "name": "清七对"
+    },
+    {
+     "id": 1014,
+     "name": "清金钩钓"
+    },
+    {
+     "id": 1015,
+     "name": "清龙七对"
+    },
+    {
+     "id": 1016,
+     "name": "十八罗汉"
+    },
+    {
+     "id": 1017,
+     "name": "清十八罗汉"
+    },
+    {
+     "id": 1018,
+     "name": "天和"
+    },
+    {
+     "id": 1019,
+     "name": "地和"
+    },
+    {
+     "id": 1020,
+     "name": "清幺九"
+    },
+    {
+     "id": 1021,
+     "name": "海底捞月"
+    },
+    {
+     "id": 9000,
+     "name": "诈和"
+    }
+   ],
+   "max_han": 9,
+   "steps": 222,
+   "trace_sha256": "4322a6368e67036480977501fcdda542e1aac68430ad2e8a49617aad1d2743ca"
+  },
+  "4P/赤羽之战相关/天和不破地和.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "赤羽之战相关"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "chuanma",
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "exchange",
+    "multiple_wins_in_round"
+   ],
+   "fans": [
+    {
+     "id": 1018,
+     "name": "天和"
+    },
+    {
+     "id": 1019,
+     "name": "地和"
+    }
+   ],
+   "max_han": 6,
+   "steps": 6,
+   "trace_sha256": "486bfde446d3b4c204197aebdc0c7fc1a2ae94103e67902351c3f19b2314e296"
+  },
+  "4P/赤羽之战相关/开杠击飞.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "赤羽之战相关"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "chuanma",
+    "init_point"
+   ],
+   "endings": [
+    "kan_bust"
+   ],
+   "features": [
+    "closed_kan"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 2,
+   "trace_sha256": "32334790d9c0f06b99149cd55e45bf3f89356e3a4e35999db8d9ab93e897b8cf"
+  },
+  "4P/赤羽之战相关/最高最低巡目_牌河最多最少.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "赤羽之战相关"
+   ],
+   "players": 4,
+   "rounds": 6,
+   "mode": 1,
+   "rules": [
+    "chuanma",
+    "init_point"
+   ],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [
+    "closed_kan",
+    "multiple_wins_in_round",
+    "open_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 1000,
+     "name": "根"
+    },
+    {
+     "id": 1015,
+     "name": "清龙七对"
+    },
+    {
+     "id": 9000,
+     "name": "诈和"
+    }
+   ],
+   "max_han": 8,
+   "steps": 792,
+   "trace_sha256": "b3c291dbe4c6abe2ab2e296b01f00243f5712284dbcb8c28e769b94e6efae134"
+  },
+  "4P/赤羽之战相关/理论最大牌型.js": {
+   "intent": null,
+   "tags": [
+    "4P",
+    "赤羽之战相关"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "chuanma"
+   ],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [
+    "closed_kan",
+    "exchange",
+    "multiple_wins_in_round",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 1001,
+     "name": "杠上花"
+    },
+    {
+     "id": 1017,
+     "name": "清十八罗汉"
+    },
+    {
+     "id": 1021,
+     "name": "海底捞月"
+    }
+   ],
+   "max_han": 8,
+   "steps": 119,
+   "trace_sha256": "bfcc3f7a93ecb1b03da11b961e4b308a398e1cf556c884294b56bd3322319a67"
+  },
+  "4P/起手也随机化的对局.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [],
+   "fans": [],
+   "max_han": null,
+   "steps": 139,
+   "trace_sha256": "c38eef02e6a7bc52c055884d8a94341545fef342ea5eb473577ddd5fab15427b"
+  },
+  "4P/随机皮肤随机装扮展示.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_random_skin",
+    "_random_views"
+   ],
+   "endings": [
+    "abortive_4"
+   ],
+   "features": [
+    "double_riichi"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 7,
+   "trace_sha256": "bbf6e9b57a403708caef2d65cb3a01751af889dd8435edbafd289653a6531bb2"
+  },
+  "4P/雀士的本愿.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 8,
+   "steps": 12,
+   "trace_sha256": "4e0349fcd1d06494cce0806340549ac39641fba67807831a8e5530356d9c027f"
+  },
+  "4P/零本场二三位最高分最低分.js": {
+   "intent": null,
+   "tags": [
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 3,
+   "mode": 1,
+   "rules": [
+    "_scores_"
+   ],
+   "endings": [
+    "multi_ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 26,
+   "trace_sha256": "7a5f9f0c25f9c88f4cf0cb9d290636fafcd5630be3190cd66145114a28fe710b"
+  },
+  "examples/1.js": {
+   "intent": null,
+   "tags": [
+    "examples"
+   ],
+   "players": 4,
+   "rounds": 9,
+   "mode": 1,
+   "rules": [
+    "dora_count",
+    "fanfu",
+    "init_point"
+   ],
+   "endings": [
+    "abortive_2",
+    "abortive_3",
+    "multi_ron",
+    "nagashi_mangan",
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "double_riichi",
+    "open_kan",
+    "pon",
+    "riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 25,
+     "name": "七对子"
+    },
+    {
+     "id": 26,
+     "name": "纯全带幺九"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    },
+    {
+     "id": 9000,
+     "name": "诈和"
+    }
+   ],
+   "max_han": 8,
+   "steps": 217,
+   "trace_sha256": "496174a30119c2ad52898c63499bea12c09bc6d1ff3e29f988d95a10c599e98f"
+  },
+  "examples/2.js": {
+   "intent": null,
+   "tags": [
+    "examples"
+   ],
+   "players": 3,
+   "rounds": 3,
+   "mode": 11,
+   "rules": [
+    "dora_count",
+    "fanfu",
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi",
+    "nukidora",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 4,
+     "name": "岭上开花"
+    },
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 9,
+     "name": "中"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 16,
+     "name": "一气通贯"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 23,
+     "name": "小三元"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 34,
+     "name": "北宝牌"
+    }
+   ],
+   "max_han": 64,
+   "steps": 120,
+   "trace_sha256": "075ca6c68e0a2aa912ea504f50cce8b8f001d07e047f60a2b875e82881a64783"
+  },
+  "examples/3.js": {
+   "intent": null,
+   "tags": [
+    "examples"
+   ],
+   "players": 4,
+   "rounds": 3,
+   "mode": 1,
+   "rules": [
+    "dora_count",
+    "fanfu",
+    "init_point",
+    "xuezhandaodi"
+   ],
+   "endings": [
+    "nagashi_mangan",
+    "tsumo"
+   ],
+   "features": [
+    "exchange",
+    "multiple_wins_in_round",
+    "riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 42,
+     "name": "国士无双"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    }
+   ],
+   "max_han": 16,
+   "steps": 156,
+   "trace_sha256": "e95d688873b39ca35a19908c108f9607d5a52cdfde496983724d8d7cbbce44fe"
+  },
+  "examples/4.js": {
+   "intent": null,
+   "tags": [
+    "examples"
+   ],
+   "players": 4,
+   "rounds": 22,
+   "mode": 1,
+   "rules": [
+    "chuanma",
+    "dora_count",
+    "fanfu",
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "open_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 1000,
+     "name": "根"
+    },
+    {
+     "id": 1001,
+     "name": "杠上花"
+    },
+    {
+     "id": 1002,
+     "name": "杠上炮"
+    },
+    {
+     "id": 1003,
+     "name": "平和"
+    },
+    {
+     "id": 1004,
+     "name": "抢杠"
+    },
+    {
+     "id": 1005,
+     "name": "对对和"
+    },
+    {
+     "id": 1006,
+     "name": "清一色"
+    },
+    {
+     "id": 1007,
+     "name": "七对子"
+    },
+    {
+     "id": 1008,
+     "name": "带幺九"
+    },
+    {
+     "id": 1009,
+     "name": "金钩钓"
+    },
+    {
+     "id": 1010,
+     "name": "清对"
+    },
+    {
+     "id": 1011,
+     "name": "将对"
+    },
+    {
+     "id": 1012,
+     "name": "龙七对"
+    },
+    {
+     "id": 1013,
+     "name": "清七对"
+    },
+    {
+     "id": 1014,
+     "name": "清金钩钓"
+    },
+    {
+     "id": 1015,
+     "name": "清龙七对"
+    },
+    {
+     "id": 1016,
+     "name": "十八罗汉"
+    },
+    {
+     "id": 1017,
+     "name": "清十八罗汉"
+    },
+    {
+     "id": 1018,
+     "name": "天和"
+    },
+    {
+     "id": 1019,
+     "name": "地和"
+    },
+    {
+     "id": 1020,
+     "name": "清幺九"
+    },
+    {
+     "id": 1021,
+     "name": "海底捞月"
+    }
+   ],
+   "max_han": 6,
+   "steps": 283,
+   "trace_sha256": "21b85a0c39a28fd25d180c05c963849afc3c7f9abc76510365c936676dcd4c20"
+  },
+  "examples/demo.js": {
+   "intent": null,
+   "tags": [
+    "examples"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 0,
+   "trace_sha256": "4cdb8b04a6f3c2a5d99ae52589476c362577cc80ee35bb00ba2625f6cc054eb6"
+  },
+  "作弊牌型/万物生长.js": {
+   "intent": null,
+   "tags": [
+    "作弊牌型"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_wanwushengzhang"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi",
+    "pon",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 9002,
+     "name": "万物生长"
+    }
+   ],
+   "max_han": null,
+   "steps": 12,
+   "trace_sha256": "8a298b8b7b13d9565a86aa40f6e05d687d91084258ea37e71a07b45566640774"
+  },
+  "作弊牌型/大小四喜同时出现的判别.js": {
+   "intent": null,
+   "tags": [
+    "作弊牌型"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 0,
+   "trace_sha256": "fc0f1d29e8dafaac64cbe330385e0895ab17dcc84c373850368d82b8dd8eddce"
+  },
+  "作弊牌型/天地创造.js": {
+   "intent": null,
+   "tags": [
+    "作弊牌型"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_tiandichuangzao"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 9001,
+     "name": "天地创造"
+    }
+   ],
+   "max_han": null,
+   "steps": 13,
+   "trace_sha256": "c8938fc579b7e0d0ff05acb0d92c1375d395311ba4a921e6571bc39aba9b0031"
+  },
+  "作弊牌型/早期一些测试样例.js": {
+   "intent": null,
+   "tags": [
+    "作弊牌型"
+   ],
+   "players": 4,
+   "rounds": 4,
+   "mode": 1,
+   "rules": [
+    "_no_zhenting",
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi",
+    "pon",
+    "riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 16,
+     "name": "一气通贯"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    }
+   ],
+   "max_han": 97,
+   "steps": 160,
+   "trace_sha256": "d6ed7290790c43c88c1c30e77d5fde6cbd212b073217413106382f10145c2694"
+  },
+  "作弊牌型/纯享版报菜名/template.js": {
+   "intent": null,
+   "tags": [
+    "作弊牌型",
+    "纯享版报菜名"
+   ],
+   "players": 4,
+   "rounds": 2,
+   "mode": 1,
+   "rules": [
+    "_chang_ju_ben_num_",
+    "_report_yakus",
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 4,
+     "name": "岭上开花"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 9,
+     "name": "中"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 15,
+     "name": "混全带幺九"
+    },
+    {
+     "id": 16,
+     "name": "一气通贯"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 19,
+     "name": "三色同刻"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 23,
+     "name": "小三元"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 25,
+     "name": "七对子"
+    },
+    {
+     "id": 26,
+     "name": "纯全带幺九"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 28,
+     "name": "二杯口"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 34,
+     "name": "北宝牌"
+    },
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 41,
+     "name": "清老头"
+    },
+    {
+     "id": 42,
+     "name": "国士无双"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 45,
+     "name": "九莲宝灯"
+    },
+    {
+     "id": 47,
+     "name": "纯正九莲宝灯"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 49,
+     "name": "国士无双十三面"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    },
+    {
+     "id": 1000,
+     "name": "根"
+    },
+    {
+     "id": 1002,
+     "name": "杠上炮"
+    },
+    {
+     "id": 1008,
+     "name": "带幺九"
+    },
+    {
+     "id": 1009,
+     "name": "金钩钓"
+    },
+    {
+     "id": 1010,
+     "name": "清对"
+    },
+    {
+     "id": 1011,
+     "name": "将对"
+    },
+    {
+     "id": 1012,
+     "name": "龙七对"
+    },
+    {
+     "id": 1013,
+     "name": "清七对"
+    },
+    {
+     "id": 1014,
+     "name": "清金钩钓"
+    },
+    {
+     "id": 1015,
+     "name": "清龙七对"
+    },
+    {
+     "id": 1016,
+     "name": "十八罗汉"
+    },
+    {
+     "id": 1017,
+     "name": "清十八罗汉"
+    },
+    {
+     "id": 1020,
+     "name": "清幺九"
+    },
+    {
+     "id": 9100,
+     "name": "流局满贯"
+    },
+    {
+     "id": 9101,
+     "name": "役牌 东"
+    },
+    {
+     "id": 9102,
+     "name": "役牌 连东"
+    },
+    {
+     "id": 9103,
+     "name": "役牌 南"
+    },
+    {
+     "id": 9104,
+     "name": "役牌 连南"
+    },
+    {
+     "id": 9107,
+     "name": "役牌 北"
+    },
+    {
+     "id": 9108,
+     "name": "役牌 连北"
+    }
+   ],
+   "max_han": 207,
+   "steps": 8,
+   "trace_sha256": "2c5e27e611fd28c840d8efc2aa5ece0edb67f8448c21344012a759309496a98b"
+  },
+  "作弊牌型/纯享版报菜名/template_branch.js": {
+   "intent": null,
+   "tags": [
+    "作弊牌型",
+    "纯享版报菜名"
+   ],
+   "players": 4,
+   "rounds": 10,
+   "mode": 1,
+   "rules": [
+    "_chang_ju_ben_num_",
+    "_report_yakus",
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 4,
+     "name": "岭上开花"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 9,
+     "name": "中"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 15,
+     "name": "混全带幺九"
+    },
+    {
+     "id": 16,
+     "name": "一气通贯"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 19,
+     "name": "三色同刻"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 23,
+     "name": "小三元"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 25,
+     "name": "七对子"
+    },
+    {
+     "id": 26,
+     "name": "纯全带幺九"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 28,
+     "name": "二杯口"
+    },
+    {
+     "id": 29,
+     "name": "清一色"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 34,
+     "name": "北宝牌"
+    },
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 36,
+     "name": "地和"
+    },
+    {
+     "id": 37,
+     "name": "大三元"
+    },
+    {
+     "id": 38,
+     "name": "四暗刻"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 41,
+     "name": "清老头"
+    },
+    {
+     "id": 42,
+     "name": "国士无双"
+    },
+    {
+     "id": 43,
+     "name": "小四喜"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 45,
+     "name": "九莲宝灯"
+    },
+    {
+     "id": 47,
+     "name": "纯正九莲宝灯"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 49,
+     "name": "国士无双十三面"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    },
+    {
+     "id": 1000,
+     "name": "根"
+    },
+    {
+     "id": 1002,
+     "name": "杠上炮"
+    },
+    {
+     "id": 1008,
+     "name": "带幺九"
+    },
+    {
+     "id": 1009,
+     "name": "金钩钓"
+    },
+    {
+     "id": 1010,
+     "name": "清对"
+    },
+    {
+     "id": 1011,
+     "name": "将对"
+    },
+    {
+     "id": 1012,
+     "name": "龙七对"
+    },
+    {
+     "id": 1013,
+     "name": "清七对"
+    },
+    {
+     "id": 1014,
+     "name": "清金钩钓"
+    },
+    {
+     "id": 1015,
+     "name": "清龙七对"
+    },
+    {
+     "id": 1016,
+     "name": "十八罗汉"
+    },
+    {
+     "id": 1017,
+     "name": "清十八罗汉"
+    },
+    {
+     "id": 1020,
+     "name": "清幺九"
+    },
+    {
+     "id": 9100,
+     "name": "流局满贯"
+    },
+    {
+     "id": 9101,
+     "name": "役牌 东"
+    },
+    {
+     "id": 9102,
+     "name": "役牌 连东"
+    },
+    {
+     "id": 9103,
+     "name": "役牌 南"
+    },
+    {
+     "id": 9104,
+     "name": "役牌 连南"
+    },
+    {
+     "id": 9107,
+     "name": "役牌 北"
+    },
+    {
+     "id": 9108,
+     "name": "役牌 连北"
+    },
+    {
+     "id": 9200,
+     "name": "立直"
+    },
+    {
+     "id": 9201,
+     "name": "双立直"
+    },
+    {
+     "id": 9202,
+     "name": "吃"
+    },
+    {
+     "id": 9203,
+     "name": "碰"
+    },
+    {
+     "id": 9204,
+     "name": "杠"
+    },
+    {
+     "id": 9205,
+     "name": "拔北"
+    },
+    {
+     "id": 9206,
+     "name": "荣和"
+    },
+    {
+     "id": 9207,
+     "name": "自摸"
+    },
+    {
+     "id": 9209,
+     "name": "天地无双"
+    },
+    {
+     "id": 9300,
+     "name": "满贯"
+    },
+    {
+     "id": 9301,
+     "name": "跳满"
+    },
+    {
+     "id": 9302,
+     "name": "倍满"
+    },
+    {
+     "id": 9303,
+     "name": "三倍满"
+    },
+    {
+     "id": 9304,
+     "name": "役满"
+    },
+    {
+     "id": 9305,
+     "name": "两倍役满"
+    },
+    {
+     "id": 9306,
+     "name": "三倍役满"
+    },
+    {
+     "id": 9307,
+     "name": "四倍役满"
+    },
+    {
+     "id": 9308,
+     "name": "五倍役满"
+    },
+    {
+     "id": 9309,
+     "name": "六倍役满"
+    },
+    {
+     "id": 9311,
+     "name": "听牌"
+    },
+    {
+     "id": 9312,
+     "name": "未听牌"
+    },
+    {
+     "id": 9400,
+     "name": "四风连打"
+    },
+    {
+     "id": 9401,
+     "name": "四杠散了"
+    },
+    {
+     "id": 9402,
+     "name": "四家立直"
+    },
+    {
+     "id": 9403,
+     "name": "九种九牌"
+    },
+    {
+     "id": 9500,
+     "name": "获得语音"
+    },
+    {
+     "id": 9501,
+     "name": "登录语音普通"
+    },
+    {
+     "id": 9502,
+     "name": "登录语音满羁绊"
+    },
+    {
+     "id": 9503,
+     "name": "大厅交互语音1"
+    },
+    {
+     "id": 9504,
+     "name": "大厅交互语音2"
+    },
+    {
+     "id": 9505,
+     "name": "大厅交互语音3"
+    },
+    {
+     "id": 9506,
+     "name": "大厅交互语音4"
+    },
+    {
+     "id": 9507,
+     "name": "大厅交互语音5"
+    },
+    {
+     "id": 9508,
+     "name": "大厅交互语音6"
+    },
+    {
+     "id": 9509,
+     "name": "大厅交互语音7"
+    },
+    {
+     "id": 9510,
+     "name": "大厅交互语音8"
+    },
+    {
+     "id": 9511,
+     "name": "送礼物语音普通"
+    },
+    {
+     "id": 9512,
+     "name": "送礼物语音喜好"
+    },
+    {
+     "id": 9513,
+     "name": "好感度升级语音1"
+    },
+    {
+     "id": 9514,
+     "name": "好感度升级语音2"
+    },
+    {
+     "id": 9515,
+     "name": "好感度升级语音3"
+    },
+    {
+     "id": 9516,
+     "name": "好感度升级语音4"
+    },
+    {
+     "id": 9517,
+     "name": "好感度升级语音5"
+    },
+    {
+     "id": 9518,
+     "name": "契约语音"
+    },
+    {
+     "id": 9519,
+     "name": "新年语音"
+    },
+    {
+     "id": 9520,
+     "name": "情人节语音"
+    },
+    {
+     "id": 9600,
+     "name": "连续打出多张相同牌"
+    },
+    {
+     "id": 9601,
+     "name": "打出宝牌"
+    },
+    {
+     "id": 9602,
+     "name": "余牌少于10"
+    },
+    {
+     "id": 9603,
+     "name": "役满听牌"
+    },
+    {
+     "id": 9604,
+     "name": "倍满/三倍满听牌"
+    }
+   ],
+   "max_han": 64,
+   "steps": 40,
+   "trace_sha256": "bfde404e2b5ec97035bef2ea4b2a1815f98e270832e28ccc4c25bf4dfb3a0e1f"
+  },
+  "其他活动场特殊规则/万象修罗/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "万象修罗"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "wanxiangxiuluo_mode"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "exchange",
+    "multiple_wins_in_round",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 35,
+     "name": "天和"
+    }
+   ],
+   "max_han": 2,
+   "steps": 5,
+   "trace_sha256": "31fd8b057b9f26b041f713341cee9cf9525f92b333d13cc65fc3f95928ae1f63"
+  },
+  "其他活动场特殊规则/万象修罗/伪七倍役满.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "万象修罗"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "wanxiangxiuluo_mode"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "exchange",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 1,
+   "trace_sha256": "f627c135bcd3d77dc05fba7d6e05dcaae9a240e35955b08479746fd883452232"
+  },
+  "其他活动场特殊规则/万象修罗/国士无双十三面枪暗杠.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "万象修罗"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "wanxiangxiuluo_mode"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "closed_kan",
+    "exchange",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 49,
+     "name": "国士无双十三面"
+    }
+   ],
+   "max_han": null,
+   "steps": 4,
+   "trace_sha256": "f54d8090dccd5969439510e2389c11bcd6a47ee0c30d8200c6800dde81f1feb7"
+  },
+  "其他活动场特殊规则/下克上/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "下克上"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_chang_ju_ben_num_",
+    "_scores_",
+    "amusement_switches"
+   ],
+   "endings": [
+    "multi_ron"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 11,
+   "trace_sha256": "299c88a129369fd9183ac896f52338531e71b8fbb0705ecdad0326f50ca5515e"
+  },
+  "其他活动场特殊规则/占星之战/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "占星之战"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "zhanxing"
+   ],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [],
+   "fans": [],
+   "max_han": null,
+   "steps": 208,
+   "trace_sha256": "b2f23187db1bcc46c84102362c2aca1c58d5b91bc0217ad90386e15ffbb9880d"
+  },
+  "其他活动场特殊规则/咏唱之战/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "咏唱之战"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "yongchang_mode"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 19,
+     "name": "三色同刻"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 801,
+     "name": "绯"
+    }
+   ],
+   "max_han": 23,
+   "steps": 140,
+   "trace_sha256": "0ac7849dc0ba6ecaa5350c7adcc04462fcbf6730972ed0b8974dbcb8ab7d76c7"
+  },
+  "其他活动场特殊规则/天命之战/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "天命之战"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "tianming_mode"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "open_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 27,
+   "steps": 16,
+   "trace_sha256": "5062ed7a45be6debfb1a232a9b4d95607e7130af23160917ac23559359c04534"
+  },
+  "其他活动场特殊规则/宝牌狂热/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "宝牌狂热"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "dora3_mode"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "open_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 27,
+   "steps": 16,
+   "trace_sha256": "b46db8d4232c3ddec8877819348677003ac8b0415490a48caa8ca27e41b6b71f"
+  },
+  "其他活动场特殊规则/幻境传说/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "幻境传说"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "field_spell_mode"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi"
+   ],
+   "fans": [
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 18,
+     "name": "两立直"
+    },
+    {
+     "id": 19,
+     "name": "三色同刻"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 14,
+   "steps": 139,
+   "trace_sha256": "00732f9d6bdbfbb981d71e16f1b45630969d82f3fa3e6b8edff00dd125f93a12"
+  },
+  "其他活动场特殊规则/明镜之战/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "明镜之战"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "jiuchao_mode"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "open_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 24,
+   "steps": 16,
+   "trace_sha256": "cb65753c7285a4d54405edaa397643517d22af04b04e95957054651bd65af477"
+  },
+  "其他活动场特殊规则/暗夜之战/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "暗夜之战"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "reveal_discard"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 26,
+   "steps": 21,
+   "trace_sha256": "11bbcce99703a2c2ecf38c055db8cb5ff0d5a93acf3ac964d97586d5d8bfddcc"
+  },
+  "其他活动场特殊规则/暗夜之战/四家流满.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "暗夜之战"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "reveal_discard"
+   ],
+   "endings": [
+    "nagashi_mangan"
+   ],
+   "features": [
+    "closed_kan",
+    "riichi"
+   ],
+   "fans": [],
+   "max_han": null,
+   "steps": 160,
+   "trace_sha256": "61ef42b635c48e626c016d7a4de021f4be57aa2a550ff0290e8d4fb75a4d2518"
+  },
+  "其他活动场特殊规则/混合模式_零本场四位最低分.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_chang_ju_ben_num_",
+    "_scores_",
+    "amusement_switches",
+    "field_spell_mode",
+    "muyu_mode",
+    "tianming_mode"
+   ],
+   "endings": [
+    "multi_ron"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    },
+    {
+     "id": 40,
+     "name": "绿一色"
+    },
+    {
+     "id": 44,
+     "name": "四杠子"
+    },
+    {
+     "id": 48,
+     "name": "四暗刻单骑"
+    },
+    {
+     "id": 50,
+     "name": "大四喜"
+    }
+   ],
+   "max_han": null,
+   "steps": 15,
+   "trace_sha256": "ed6ac32b17e5e8f33fbbb95822aa0a25bbd224c03fe5435cc11589c69fd09d23"
+  },
+  "其他活动场特殊规则/背水之战/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "背水之战"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "beishuizhizhan_mode"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi"
+   ],
+   "fans": [
+    {
+     "id": 6,
+     "name": "河底捞鱼"
+    },
+    {
+     "id": 7,
+     "name": "白"
+    },
+    {
+     "id": 8,
+     "name": "发"
+    },
+    {
+     "id": 10,
+     "name": "门风牌"
+    },
+    {
+     "id": 11,
+     "name": "场风"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 21,
+     "name": "对对和"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 23,
+     "name": "小三元"
+    },
+    {
+     "id": 24,
+     "name": "混老头"
+    },
+    {
+     "id": 27,
+     "name": "混一色"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 809,
+     "name": "极-两立直"
+    }
+   ],
+   "max_han": 64,
+   "steps": 139,
+   "trace_sha256": "2ef5471d9adccf91b4016a9b7add39e5c2292624edb5a23ac9682153de42e9cc"
+  },
+  "其他活动场特殊规则/配牌明牌/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "配牌明牌"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "begin_open_mode"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "open_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 3,
+     "name": "枪杠"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 27,
+   "steps": 16,
+   "trace_sha256": "5159f30f3514d14ba926f47d3edeeaffb11335c24a98029396adb16378c6fd16"
+  },
+  "其他活动场特殊规则/魂之一击/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "魂之一击"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "hunzhiyiji_mode"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 804,
+     "name": "立直"
+    }
+   ],
+   "max_han": 28,
+   "steps": 15,
+   "trace_sha256": "d3baf813a5c4e2b18422d72ce7fd1b046d48b8ade6842dca59d146eb5027aa99"
+  },
+  "其他活动场特殊规则/魂之一击/魂之一击效果因暗杠延长三巡.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "魂之一击"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "hunzhiyiji_mode"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "double_riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 4,
+     "name": "岭上开花"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 19,
+     "name": "三色同刻"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 805,
+     "name": "双立直"
+    }
+   ],
+   "max_han": 13,
+   "steps": 18,
+   "trace_sha256": "8a606f5a70ec5ae04a6ce2a2afa1903125f5e28afedf15604af62c865049630a"
+  },
+  "其他活动场特殊规则/龙之目玉/demo01.js": {
+   "intent": null,
+   "tags": [
+    "其他活动场特殊规则",
+    "龙之目玉"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "muyu_mode"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 2,
+     "name": "立直"
+    },
+    {
+     "id": 5,
+     "name": "海底摸月"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 19,
+     "name": "三色同刻"
+    },
+    {
+     "id": 20,
+     "name": "三杠子"
+    },
+    {
+     "id": 22,
+     "name": "三暗刻"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    }
+   ],
+   "max_han": 13,
+   "steps": 140,
+   "trace_sha256": "12adc84069444fdd70d510a582645d644f81d6052f33c14a1e21ad21e091983e"
+  },
+  "古役专题/一番街特色古役.js": {
+   "intent": null,
+   "tags": [
+    "古役专题"
+   ],
+   "players": 4,
+   "rounds": 15,
+   "mode": 1,
+   "rules": [
+    "_yifanjieguyi",
+    "init_point"
+   ],
+   "endings": [
+    "exhaustive_draw",
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 46,
+     "name": "八连庄"
+    },
+    {
+     "id": 9700,
+     "name": "推不倒"
+    },
+    {
+     "id": 9701,
+     "name": "赤三色"
+    },
+    {
+     "id": 9702,
+     "name": "三色通贯"
+    },
+    {
+     "id": 9703,
+     "name": "四连刻"
+    },
+    {
+     "id": 9704,
+     "name": "一色四同顺"
+    },
+    {
+     "id": 9705,
+     "name": "红孔雀"
+    },
+    {
+     "id": 9706,
+     "name": "红一点"
+    },
+    {
+     "id": 9707,
+     "name": "黑一色"
+    },
+    {
+     "id": 9708,
+     "name": "十三不搭"
+    },
+    {
+     "id": 9709,
+     "name": "百万石"
+    },
+    {
+     "id": 9710,
+     "name": "金门桥"
+    },
+    {
+     "id": 9711,
+     "name": "东北新干线"
+    },
+    {
+     "id": 9712,
+     "name": "无发绿一色"
+    }
+   ],
+   "max_han": 5,
+   "steps": 182,
+   "trace_sha256": "12d54c162d2906f06ace2028172a2f0679ad080757de5cfa74a7210c33f9e17f"
+  },
+  "古役专题/雀魂古役.js": {
+   "intent": null,
+   "tags": [
+    "古役专题"
+   ],
+   "players": 4,
+   "rounds": 14,
+   "mode": 1,
+   "rules": [
+    "guyi_mode",
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "chi",
+    "closed_kan",
+    "double_riichi",
+    "pon",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 51,
+     "name": "燕返"
+    },
+    {
+     "id": 52,
+     "name": "杠振"
+    },
+    {
+     "id": 53,
+     "name": "十二落抬"
+    },
+    {
+     "id": 54,
+     "name": "五门齐"
+    },
+    {
+     "id": 55,
+     "name": "三连刻"
+    },
+    {
+     "id": 56,
+     "name": "一色三同顺"
+    },
+    {
+     "id": 57,
+     "name": "一筒摸月"
+    },
+    {
+     "id": 58,
+     "name": "九筒捞鱼"
+    },
+    {
+     "id": 59,
+     "name": "人和"
+    },
+    {
+     "id": 60,
+     "name": "大车轮"
+    },
+    {
+     "id": 61,
+     "name": "大竹林"
+    },
+    {
+     "id": 62,
+     "name": "大数邻"
+    },
+    {
+     "id": 63,
+     "name": "石上三年"
+    },
+    {
+     "id": 64,
+     "name": "大七星"
+    }
+   ],
+   "max_han": 5,
+   "steps": 477,
+   "trace_sha256": "fd68c89bbfb9143120a8070f2e59864a6e752c49fa0d8c9046c3868b1ebe5801"
+  },
+  "国标麻将/国标所有番种nomi/1_88到32番.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将",
+    "国标所有番种nomi"
+   ],
+   "players": 4,
+   "rounds": 18,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_lianzhuang",
+    "_guobiao_no_8fanfu",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "chi",
+    "closed_kan",
+    "open_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 8000,
+     "name": "大四喜"
+    },
+    {
+     "id": 8001,
+     "name": "大三元"
+    },
+    {
+     "id": 8002,
+     "name": "绿一色"
+    },
+    {
+     "id": 8003,
+     "name": "九莲宝灯"
+    },
+    {
+     "id": 8004,
+     "name": "四杠"
+    },
+    {
+     "id": 8005,
+     "name": "连七对"
+    },
+    {
+     "id": 8006,
+     "name": "十三幺"
+    },
+    {
+     "id": 8007,
+     "name": "清幺九"
+    },
+    {
+     "id": 8008,
+     "name": "小四喜"
+    },
+    {
+     "id": 8009,
+     "name": "小三元"
+    },
+    {
+     "id": 8010,
+     "name": "字一色"
+    },
+    {
+     "id": 8011,
+     "name": "四暗刻"
+    },
+    {
+     "id": 8012,
+     "name": "一色双龙会"
+    },
+    {
+     "id": 8013,
+     "name": "一色四同顺"
+    },
+    {
+     "id": 8014,
+     "name": "一色四节高"
+    },
+    {
+     "id": 8015,
+     "name": "一色四步高"
+    },
+    {
+     "id": 8016,
+     "name": "三杠"
+    },
+    {
+     "id": 8017,
+     "name": "混幺九"
+    },
+    {
+     "id": 8048,
+     "name": "混一色"
+    },
+    {
+     "id": 8053,
+     "name": "双箭刻"
+    },
+    {
+     "id": 8064,
+     "name": "平和"
+    },
+    {
+     "id": 8070,
+     "name": "一般高"
+    },
+    {
+     "id": 8072,
+     "name": "连六"
+    },
+    {
+     "id": 8076,
+     "name": "缺一门"
+    },
+    {
+     "id": 8077,
+     "name": "无字"
+    },
+    {
+     "id": 8080,
+     "name": "单钓将"
+    }
+   ],
+   "max_han": 94,
+   "steps": 151,
+   "trace_sha256": "a31ac8a10b59111928a46ed68b944446ae062eea110b3e764de4dac47c64c16d"
+  },
+  "国标麻将/国标所有番种nomi/2_24到12番.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将",
+    "国标所有番种nomi"
+   ],
+   "players": 4,
+   "rounds": 20,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_lianzhuang",
+    "_guobiao_no_8fanfu",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "chi",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 8018,
+     "name": "七对"
+    },
+    {
+     "id": 8019,
+     "name": "七星不靠"
+    },
+    {
+     "id": 8020,
+     "name": "全双刻"
+    },
+    {
+     "id": 8021,
+     "name": "清一色"
+    },
+    {
+     "id": 8022,
+     "name": "一色三同顺"
+    },
+    {
+     "id": 8023,
+     "name": "一色三节高"
+    },
+    {
+     "id": 8024,
+     "name": "全大"
+    },
+    {
+     "id": 8025,
+     "name": "全中"
+    },
+    {
+     "id": 8026,
+     "name": "全小"
+    },
+    {
+     "id": 8027,
+     "name": "清龙"
+    },
+    {
+     "id": 8028,
+     "name": "三色双龙会"
+    },
+    {
+     "id": 8029,
+     "name": "一色三步高"
+    },
+    {
+     "id": 8030,
+     "name": "全带五"
+    },
+    {
+     "id": 8031,
+     "name": "三同刻"
+    },
+    {
+     "id": 8032,
+     "name": "三暗刻"
+    },
+    {
+     "id": 8033,
+     "name": "全不靠"
+    },
+    {
+     "id": 8034,
+     "name": "组合龙"
+    },
+    {
+     "id": 8035,
+     "name": "大于五"
+    },
+    {
+     "id": 8036,
+     "name": "小于五"
+    },
+    {
+     "id": 8037,
+     "name": "三风刻"
+    },
+    {
+     "id": 8070,
+     "name": "一般高"
+    },
+    {
+     "id": 8071,
+     "name": "喜相逢"
+    },
+    {
+     "id": 8076,
+     "name": "缺一门"
+    },
+    {
+     "id": 8077,
+     "name": "无字"
+    }
+   ],
+   "max_han": 25,
+   "steps": 132,
+   "trace_sha256": "08c377efb05724dd87323ec0332a54221c6a0f486a7381f9b3179085ee1ef643"
+  },
+  "国标麻将/国标所有番种nomi/3_8到4番.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将",
+    "国标所有番种nomi"
+   ],
+   "players": 4,
+   "rounds": 20,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_lianzhuang",
+    "_guobiao_no_8fanfu",
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "added_kan",
+    "chi",
+    "closed_kan",
+    "open_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 8038,
+     "name": "花龙"
+    },
+    {
+     "id": 8039,
+     "name": "推不倒"
+    },
+    {
+     "id": 8040,
+     "name": "三色三同顺"
+    },
+    {
+     "id": 8041,
+     "name": "三色三节高"
+    },
+    {
+     "id": 8042,
+     "name": "无番和"
+    },
+    {
+     "id": 8043,
+     "name": "妙手回春"
+    },
+    {
+     "id": 8044,
+     "name": "海底捞月"
+    },
+    {
+     "id": 8045,
+     "name": "杠上开花"
+    },
+    {
+     "id": 8046,
+     "name": "抢杠和"
+    },
+    {
+     "id": 8047,
+     "name": "碰碰和"
+    },
+    {
+     "id": 8048,
+     "name": "混一色"
+    },
+    {
+     "id": 8049,
+     "name": "三色三步高"
+    },
+    {
+     "id": 8050,
+     "name": "五门齐"
+    },
+    {
+     "id": 8051,
+     "name": "全求人"
+    },
+    {
+     "id": 8052,
+     "name": "双暗杠"
+    },
+    {
+     "id": 8053,
+     "name": "双箭刻"
+    },
+    {
+     "id": 8054,
+     "name": "全带幺"
+    },
+    {
+     "id": 8055,
+     "name": "不求人"
+    },
+    {
+     "id": 8056,
+     "name": "双明杠"
+    },
+    {
+     "id": 8057,
+     "name": "和绝张"
+    },
+    {
+     "id": 8071,
+     "name": "喜相逢"
+    },
+    {
+     "id": 8074,
+     "name": "幺九刻"
+    },
+    {
+     "id": 8075,
+     "name": "明杠"
+    }
+   ],
+   "max_han": 9,
+   "steps": 492,
+   "trace_sha256": "d606af357bb2d636aa8fafef205bd4f6f0ef378d53ad0134850e5a4066eb95d1"
+  },
+  "国标麻将/国标所有番种nomi/4_2到1番.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将",
+    "国标所有番种nomi"
+   ],
+   "players": 4,
+   "rounds": 24,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_lianzhuang",
+    "_guobiao_no_8fanfu",
+    "init_point"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "chi",
+    "closed_kan",
+    "open_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 8058,
+     "name": "箭刻 白"
+    },
+    {
+     "id": 8059,
+     "name": "箭刻 发"
+    },
+    {
+     "id": 8060,
+     "name": "箭刻 中"
+    },
+    {
+     "id": 8061,
+     "name": "圈风刻"
+    },
+    {
+     "id": 8062,
+     "name": "门风刻"
+    },
+    {
+     "id": 8063,
+     "name": "门前清"
+    },
+    {
+     "id": 8064,
+     "name": "平和"
+    },
+    {
+     "id": 8065,
+     "name": "四归一"
+    },
+    {
+     "id": 8066,
+     "name": "双同刻"
+    },
+    {
+     "id": 8067,
+     "name": "双暗刻"
+    },
+    {
+     "id": 8068,
+     "name": "暗杠"
+    },
+    {
+     "id": 8069,
+     "name": "断幺"
+    },
+    {
+     "id": 8070,
+     "name": "一般高"
+    },
+    {
+     "id": 8071,
+     "name": "喜相逢"
+    },
+    {
+     "id": 8072,
+     "name": "连六"
+    },
+    {
+     "id": 8073,
+     "name": "老少副"
+    },
+    {
+     "id": 8074,
+     "name": "幺九刻"
+    },
+    {
+     "id": 8075,
+     "name": "明杠"
+    },
+    {
+     "id": 8076,
+     "name": "缺一门"
+    },
+    {
+     "id": 8077,
+     "name": "无字"
+    },
+    {
+     "id": 8078,
+     "name": "边张"
+    },
+    {
+     "id": 8079,
+     "name": "坎张"
+    },
+    {
+     "id": 8080,
+     "name": "单钓将"
+    },
+    {
+     "id": 8081,
+     "name": "自摸"
+    }
+   ],
+   "max_han": 2,
+   "steps": 164,
+   "trace_sha256": "b981a21b6404354aa198aa38668501fe593c11566528aeebb3bc3139199d1102"
+  },
+  "国标麻将/国标所有番种nomi/5_明暗杠_天地人和.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将",
+    "国标所有番种nomi"
+   ],
+   "players": 4,
+   "rounds": 5,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_lianzhuang",
+    "_guobiao_no_8fanfu"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan"
+   ],
+   "fans": [
+    {
+     "id": 8082,
+     "name": "明暗杠"
+    },
+    {
+     "id": 8083,
+     "name": "天和"
+    },
+    {
+     "id": 8084,
+     "name": "地和"
+    },
+    {
+     "id": 8085,
+     "name": "人和"
+    }
+   ],
+   "max_han": 8,
+   "steps": 16,
+   "trace_sha256": "5ddd1e0ee2a2e4d58e52f31a11388f6e571bce4f0cdc97bc1e217c82370a4114"
+  },
+  "国标麻将/无花牌理论最大牌型.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_guobiao"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 8001,
+     "name": "大三元"
+    },
+    {
+     "id": 8004,
+     "name": "四杠"
+    },
+    {
+     "id": 8010,
+     "name": "字一色"
+    },
+    {
+     "id": 8011,
+     "name": "四暗刻"
+    },
+    {
+     "id": 8043,
+     "name": "妙手回春"
+    },
+    {
+     "id": 8045,
+     "name": "杠上开花"
+    },
+    {
+     "id": 8061,
+     "name": "圈风刻"
+    },
+    {
+     "id": 8062,
+     "name": "门风刻"
+    }
+   ],
+   "max_han": 324,
+   "steps": 168,
+   "trace_sha256": "b9f82aeb59036c00fd5a712fbb485e356b0529252562e9f4de789183014dfac0"
+  },
+  "国标麻将/有花牌理论最大牌型.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_huapai"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "nukidora",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 8001,
+     "name": "大三元"
+    },
+    {
+     "id": 8004,
+     "name": "四杠"
+    },
+    {
+     "id": 8010,
+     "name": "字一色"
+    },
+    {
+     "id": 8011,
+     "name": "四暗刻"
+    },
+    {
+     "id": 8043,
+     "name": "妙手回春"
+    },
+    {
+     "id": 8045,
+     "name": "杠上开花"
+    },
+    {
+     "id": 8061,
+     "name": "圈风刻"
+    },
+    {
+     "id": 8062,
+     "name": "门风刻"
+    },
+    {
+     "id": 8098,
+     "name": "花牌"
+    }
+   ],
+   "max_han": 332,
+   "steps": 184,
+   "trace_sha256": "12b54c36adbb5c74bb0dcd5d96e6f72c9557ee7c6e68e015ff3f090f404a8145"
+  },
+  "国标麻将/番种测试/套算一次原则测试.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将",
+    "番种测试"
+   ],
+   "players": 4,
+   "rounds": 7,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_lianzhuang",
+    "_guobiao_no_8fanfu"
+   ],
+   "endings": [
+    "ron",
+    "tsumo"
+   ],
+   "features": [
+    "chi"
+   ],
+   "fans": [
+    {
+     "id": 8021,
+     "name": "清一色"
+    },
+    {
+     "id": 8038,
+     "name": "花龙"
+    },
+    {
+     "id": 8054,
+     "name": "全带幺"
+    },
+    {
+     "id": 8063,
+     "name": "门前清"
+    },
+    {
+     "id": 8064,
+     "name": "平和"
+    },
+    {
+     "id": 8069,
+     "name": "断幺"
+    },
+    {
+     "id": 8070,
+     "name": "一般高"
+    },
+    {
+     "id": 8071,
+     "name": "喜相逢"
+    },
+    {
+     "id": 8072,
+     "name": "连六"
+    },
+    {
+     "id": 8073,
+     "name": "老少副"
+    },
+    {
+     "id": 8076,
+     "name": "缺一门"
+    },
+    {
+     "id": 8080,
+     "name": "单钓将"
+    },
+    {
+     "id": 8081,
+     "name": "自摸"
+    }
+   ],
+   "max_han": 29,
+   "steps": 58,
+   "trace_sha256": "39653a0ded1aa8fe9cb0b159ec0f7bd94342758d9c374f19967f671082b3df65"
+  },
+  "国标麻将/番种测试/组合龙_平和.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将",
+    "番种测试"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_lianzhuang",
+    "_guobiao_no_8fanfu"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [],
+   "fans": [
+    {
+     "id": 8034,
+     "name": "组合龙"
+    },
+    {
+     "id": 8063,
+     "name": "门前清"
+    },
+    {
+     "id": 8064,
+     "name": "平和"
+    },
+    {
+     "id": 8065,
+     "name": "四归一"
+    },
+    {
+     "id": 8079,
+     "name": "坎张"
+    }
+   ],
+   "max_han": 19,
+   "steps": 3,
+   "trace_sha256": "dca46516cf4e120f9673865ecd9095a128a7e9815f367393f4c5bd1f89fed21d"
+  },
+  "国标麻将/金八番/金八番牌例汇总.js": {
+   "intent": null,
+   "tags": [
+    "国标麻将",
+    "金八番"
+   ],
+   "players": 4,
+   "rounds": 26,
+   "mode": 1,
+   "rules": [
+    "_guobiao",
+    "_guobiao_lianzhuang",
+    "init_point"
+   ],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "open_kan",
+    "pon"
+   ],
+   "fans": [
+    {
+     "id": 8070,
+     "name": "一般高"
+    },
+    {
+     "id": 8071,
+     "name": "喜相逢"
+    },
+    {
+     "id": 8072,
+     "name": "连六"
+    },
+    {
+     "id": 8073,
+     "name": "老少副"
+    },
+    {
+     "id": 8074,
+     "name": "幺九刻"
+    },
+    {
+     "id": 8075,
+     "name": "明杠"
+    },
+    {
+     "id": 8076,
+     "name": "缺一门"
+    },
+    {
+     "id": 8077,
+     "name": "无字"
+    },
+    {
+     "id": 8078,
+     "name": "边张"
+    },
+    {
+     "id": 8079,
+     "name": "坎张"
+    },
+    {
+     "id": 8080,
+     "name": "单钓将"
+    },
+    {
+     "id": 8081,
+     "name": "自摸"
+    }
+   ],
+   "max_han": 8,
+   "steps": 234,
+   "trace_sha256": "e0e65e9302d11415dc0377e4d2cf1035403661a66bea084a40344fb87b70c189"
+  },
+  "自制模式/二人麻将/demo01.js": {
+   "intent": null,
+   "tags": [
+    "自制模式",
+    "二人麻将"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 21,
+   "rules": [],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "closed_kan",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 47,
+     "name": "纯正九莲宝灯"
+    }
+   ],
+   "max_han": null,
+   "steps": 9,
+   "trace_sha256": "115e277b9c38df19466384985affd8ed6e403e6d97c7a360a1043dc118658663"
+  },
+  "自制模式/开立直/demo01.js": {
+   "intent": null,
+   "tags": [
+    "自制模式",
+    "开立直"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "added_kan",
+    "closed_kan",
+    "open_kan",
+    "open_riichi",
+    "pon",
+    "riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 9003,
+     "name": "役满 开立直"
+    }
+   ],
+   "max_han": null,
+   "steps": 16,
+   "trace_sha256": "4e3a20b78b0aa30cdabadafd21d3aa0413efd28f75115dbd682353f8a9638a57"
+  },
+  "自制模式/开立直/demo02.js": {
+   "intent": null,
+   "tags": [
+    "自制模式",
+    "开立直"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [],
+   "endings": [
+    "tsumo"
+   ],
+   "features": [
+    "closed_kan",
+    "open_kan",
+    "open_riichi",
+    "pon",
+    "riichi"
+   ],
+   "fans": [
+    {
+     "id": 1,
+     "name": "门前清自摸和"
+    },
+    {
+     "id": 12,
+     "name": "断幺九"
+    },
+    {
+     "id": 13,
+     "name": "一杯口"
+    },
+    {
+     "id": 14,
+     "name": "平和"
+    },
+    {
+     "id": 17,
+     "name": "三色同顺"
+    },
+    {
+     "id": 30,
+     "name": "一发"
+    },
+    {
+     "id": 31,
+     "name": "宝牌"
+    },
+    {
+     "id": 32,
+     "name": "红宝牌"
+    },
+    {
+     "id": 33,
+     "name": "里宝牌"
+    },
+    {
+     "id": 9005,
+     "name": "开立直"
+    }
+   ],
+   "max_han": 28,
+   "steps": 17,
+   "trace_sha256": "8e284cc5a21a815cc68aeb63d601942f26a2d29dd370ab686d62d832ba2a483e"
+  },
+  "自制模式/血流成河/demo01.js": {
+   "intent": null,
+   "tags": [
+    "自制模式",
+    "血流成河"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_xueliu",
+    "init_point"
+   ],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [
+    "multiple_wins_in_round",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 35,
+     "name": "天和"
+    },
+    {
+     "id": 47,
+     "name": "纯正九莲宝灯"
+    },
+    {
+     "id": 49,
+     "name": "国士无双十三面"
+    }
+   ],
+   "max_han": null,
+   "steps": 199,
+   "trace_sha256": "5850cbf1f15dff244e35e2deb66c4e02da37048355ea29b19fc274c079347614"
+  },
+  "自制模式/血流成河/demo02.js": {
+   "intent": null,
+   "tags": [
+    "自制模式",
+    "血流成河"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_xueliu",
+    "chuanma",
+    "init_point"
+   ],
+   "endings": [
+    "exhaustive_draw"
+   ],
+   "features": [
+    "exchange",
+    "multiple_wins_in_round"
+   ],
+   "fans": [
+    {
+     "id": 1000,
+     "name": "根"
+    },
+    {
+     "id": 1006,
+     "name": "清一色"
+    },
+    {
+     "id": 1011,
+     "name": "将对"
+    },
+    {
+     "id": 1018,
+     "name": "天和"
+    },
+    {
+     "id": 1021,
+     "name": "海底捞月"
+    }
+   ],
+   "max_han": 6,
+   "steps": 155,
+   "trace_sha256": "29ead24cc8cf11df72d7f494b16cb2d6ba3548cbc0ccc7e116dde5bf3ef09901"
+  },
+  "预设模版/Fate联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "Fate联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "f50049eb9c9034492b1950a24fd503ae084c22cd9eca2ed3d0067c9c60b29069"
+  },
+  "预设模版/Fate联动/命运之夜.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "Fate联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "74cc691422d599cf94cc4b331953f8e6c8f08bab753361ddcb5a8ba708597fd1"
+  },
+  "预设模版/Fate联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "Fate联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "070826be9460636a78a7c93c026eb4c77ef7e9943ba35f9d61e27597cd880bd3"
+  },
+  "预设模版/东南西北四贵人/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "东南西北四贵人"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "c7459c5e2b07becbf85964635df7484b4d1659b0c116500bac56232043058775"
+  },
+  "预设模版/东南西北四贵人/原皮_名称座次对应.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "东南西北四贵人"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "6a6ac4eaae7b5c80368a28fb782854127334b34e32fffedb75ab62fd24e3d022"
+  },
+  "预设模版/东南西北四贵人/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "东南西北四贵人"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "a2de0e8505ad77ca9b47d53d302441886d54f263edcb0969c711198c518f9d60"
+  },
+  "预设模版/东南西北四贵人/契约_名称座次对应.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "东南西北四贵人"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "0373903b039305193e2931209910bea6c8c3ac9ba6f115e5313ae31423459577"
+  },
+  "预设模版/伊莉雅联动/Prism_Live.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "伊莉雅联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "abbc84bf6d0474fc663252272a6528625039a4d95a17fc189b7c755b7ce6f484"
+  },
+  "预设模版/伊莉雅联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "伊莉雅联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "b6d331e5e69243f50a1f54b9a6cb6529b6bf6a998ecee690e68cf28256afc614"
+  },
+  "预设模版/伊莉雅联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "伊莉雅联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "79288c4a123d79f89cd3d5c9a081f8dead716a331d8d1576f893995792050bb0"
+  },
+  "预设模版/偶像大师联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "偶像大师联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "e56801b6f33ce05911b1426db3f60e2f44be5c416afe14ac01da9e6b4cb12dbb"
+  },
+  "预设模版/偶像大师联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "偶像大师联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "c8c658ecdbd6735c6bb6c7a34ea41a4bf292b0f0967ddddaa1e77ba7fa6ae4dd"
+  },
+  "预设模版/偶像大师联动/悠然格调.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "偶像大师联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "6f32e12528a7dec9efbb82ae5d87fdd639e9b22d195494e20e06289b19803c27"
+  },
+  "预设模版/刀剑神域联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "刀剑神域联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "9d445af5de19e8f35fed4d3ea8823da5f5b011830eeb44d9a93db08fb29d32d0"
+  },
+  "预设模版/刀剑神域联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "刀剑神域联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "a5e89dfc64b22b373ddbbb2c0e9819ae495dd2a17b72b3a94e9a06322f4d914f"
+  },
+  "预设模版/刀剑神域联动/绀碧之界.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "刀剑神域联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "a909183b166eb4d61bdd7b31f7c01d94058f6c4f7d28caa1b52de0c44e1b0364"
+  },
+  "预设模版/天麻一期联动/兔耳派对.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "天麻一期联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "fa281d2bd5332aa7276fca9c6a319ea2a638b5d5ecb824c53f001dfa3ad552db"
+  },
+  "预设模版/天麻一期联动/凛然花开.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "天麻一期联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "e66a088a49eb22474149f93f30046b90f38c1981c752a05d2ba53e36ee3e3073"
+  },
+  "预设模版/天麻一期联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "天麻一期联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "cfbb74d6770ac37ca4b5c7dc36bcdac6fe1974a1d0e779299b454449609b3c74"
+  },
+  "预设模版/天麻一期联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "天麻一期联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "612e988e2a99ae03cdd81582c2bd988f1769251eb9fad83eb9a6623e5c41167b"
+  },
+  "预设模版/天麻二期联动/兔耳派对.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "天麻二期联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "3171505f5ce055415406acdbfc996ea148c7895eefc84f49caa0eb0e083c0fd9"
+  },
+  "预设模版/天麻二期联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "天麻二期联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "df31ad08832ea6c5e58f3d0855184bb01fb8c46d3cc2b886310a29d2fb752470"
+  },
+  "预设模版/天麻二期联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "天麻二期联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "de0fe5a36d225fd7767623579e64b4abbea9e3c6bc2708ab89c9e8be3df8b265"
+  },
+  "预设模版/小清水亚美配音.js": {
+   "intent": null,
+   "tags": [
+    "预设模版"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "eee37bf5b319ab45b8198b24969c9851e185b283b6ce7b105f3d839bcd6e7c55"
+  },
+  "预设模版/斗牌传说联动/原皮_光暗对决.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "斗牌传说联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "13f9a6314c44b50a30ef1f2bd931facf2bed534f60ffedbaae428e9206d01abb"
+  },
+  "预设模版/斗牌传说联动/原皮_契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "斗牌传说联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "835178262c966a70858c239208897f60c3568a3385707f123477cad88bac8f18"
+  },
+  "预设模版/斗牌传说联动/契约_光暗对决.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "斗牌传说联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "2e19efb6b1ada445f275736ece68043541b5f079661103d67979eb98d40d84ea"
+  },
+  "预设模版/服饰系列/3P/云泉意暖.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "aceaedb89a507339d3a7bf6431898dae10b2ad77cd572f6b59f9dcd9671e61da"
+  },
+  "预设模版/服饰系列/3P/圣谛遗章.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "4aadf4857bba50f673b468edf40e3b2940d73a43aad1235ff697ded9a4333820"
+  },
+  "预设模版/服饰系列/3P/奇遇星光.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "89039451c680a91f213f30271c547100090660a109ef0550bb698aaa170bbf1b"
+  },
+  "预设模版/服饰系列/3P/心跳时速.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "96cedc60805cd2d1e12c56460184f4f46dbaf60519a628c986733a952c5a53e2"
+  },
+  "预设模版/服饰系列/3P/无拘乐趣.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "ef63be4cfec4633e455258fa59edf7b6fbb4abda5bbe5149962272d6c1def9aa"
+  },
+  "预设模版/服饰系列/3P/枕边私语.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "e32c36679f8ab8d8870ad80df9b86f60399e14f432821af03aff43eddba539ed"
+  },
+  "预设模版/服饰系列/3P/流连深蓝.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "5a9465b50cd9dfb431a3fbae9bc69c5878900f721fb46046279894b8d8ad79fd"
+  },
+  "预设模版/服饰系列/3P/绮春歌.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_mjp_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "3f99117d1f23e0209292f130379788e1aecdd685a659165bc517c8b2b4a9e42d"
+  },
+  "预设模版/服饰系列/3P/缘结祈岁.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "597696ade4159078387ab5e3ba5d499f90375cf8615908c8bbffe842d94b1b23"
+  },
+  "预设模版/服饰系列/3P/贺今朝.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "879180027f81ad51cc092ce073a6962a330cdd19efc64c4ce1c63e4cea8d24b8"
+  },
+  "预设模版/服饰系列/3P/足尖独白.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "326cc353a3e46754c6a6eedd288fd5ac0a3a186f6e91d891e4ba415129952368"
+  },
+  "预设模版/服饰系列/3P/迷人礼颂.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "993a70965c8126d8611feb0580e15bff23a94123b503213d0cd83638b392d76f"
+  },
+  "预设模版/服饰系列/3P/馥郁满室.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "3P"
+   ],
+   "players": 3,
+   "rounds": 1,
+   "mode": 11,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "7d4f1b1cb567adda319e602c980a8303c527e28b34537927ebe29027fa108a54"
+  },
+  "预设模版/服饰系列/4P/不寐之绊.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "f44dd7de293435905fc26e89c081d718bcb251d0eb41947c6cb973947560df82"
+  },
+  "预设模版/服饰系列/4P/云窗春几枝_雪间春信.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "764c0f575a0486014eebdeb7c77c7e541ef235a4c7b62476e54e1eaa5eb485d2"
+  },
+  "预设模版/服饰系列/4P/云踪侠影.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "03e7fbf62396d469dfe41bc5abcae55faf91b60e05ca6d07aab53ec624c62d00"
+  },
+  "预设模版/服饰系列/4P/佳期不负_夏日风物诗.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "77cbec630955e6ab7354f52363f00600bf645f99b822490ac5f527ea6313a90d"
+  },
+  "预设模版/服饰系列/4P/假日之滨.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_mjpsurface_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "fff4472464a0b54ca3887f45ca1850b66b2efe7b68746449bb63532a2d68e25d"
+  },
+  "预设模版/服饰系列/4P/冬日心愿簿.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "04d693596b44a21923eca36492f31e023ff74616b2fac3e224238b8c16f9212e"
+  },
+  "预设模版/服饰系列/4P/化妆舞会.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "26468aa9646f20479ebc26b400532e1ff72a09692c43c6655e63e31eb75fd4d2"
+  },
+  "预设模版/服饰系列/4P/命运之夏.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "53c1580893da8ea7276fc2cc529857d4914ae815296c5db172ea0a1873b9a9ba"
+  },
+  "预设模版/服饰系列/4P/四方雀者.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "11bd633bb6ca750c912a20004944022be3c00f1a605a7329645a67eda085b5f6"
+  },
+  "预设模版/服饰系列/4P/圣诞嘉年华.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "1c6c52e3b43a4464ae1587ea574dd9304ff32034b8e0c623e0b1164339959929"
+  },
+  "预设模版/服饰系列/4P/夏风吹拂.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_mjpsurface_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "4308acec578e4c02fcb85d9f098d645c2de8bf7d962083047063fa107fcfcb41"
+  },
+  "预设模版/服饰系列/4P/天黑请闭眼.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "291458da76e55dde3b52570cfc09a651afeaf55d1d377e83dae85f7f70b03aab"
+  },
+  "预设模版/服饰系列/4P/悸动之夏.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "698cbe2ba418e9c286595a333f7bb1d006114f93188326fd458eefcf66bbb5a1"
+  },
+  "预设模版/服饰系列/4P/惊鸿岁.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "d0f13548f3aa0d2e18c0928e79c8872922f708b16a596653bc46548ccb4af32e"
+  },
+  "预设模版/服饰系列/4P/摇曳心情.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "3c61c1caab348ea0d3c6bc008914549e824532ee1c05f7d44351cfe7cb85ba20"
+  },
+  "预设模版/服饰系列/4P/新年初诣_万象沐春.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "93a3edd0738be9faad52f9dde3569d359af53f40ec409fc5734a659edb3bcd13"
+  },
+  "预设模版/服饰系列/4P/春日返校季.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "35c2c7fbe2ced9173a248138740c035b295aeb0a9d617305eb5ada5710fb0135"
+  },
+  "预设模版/服饰系列/4P/春池小憩_氤氲浮光.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "c1304fc839562cd893fdd965222a42015b18efaa3f7ad729183547d62462020c"
+  },
+  "预设模版/服饰系列/4P/昭华年_择芳意.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "bcb1f9755ee3dfb0e3ee869632f49f88989e4e4283503d0b88d6ec34bb723e8f"
+  },
+  "预设模版/服饰系列/4P/暖冬邂逅_新岁景明.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "2da1a5e38ebb7da698eded16e2582b5ffe903b6ab4f8d12cdbc842fdbba98f8c"
+  },
+  "预设模版/服饰系列/4P/月夜华尔兹_拂晓的G大调.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "826901dd984e515f8f487c76fb85a848b2fe8e9b8b6f44f8501f3efe4330e6e2"
+  },
+  "预设模版/服饰系列/4P/校园微风.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "d7d9579f90360cd12768f12c7d01da0555601e234190454ac121832699f20d42"
+  },
+  "预设模版/服饰系列/4P/海滩派对.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "cfa6dfd5def554431898c36833ebe6cf10208dabb41005f1dc7821c5da857f01"
+  },
+  "预设模版/服饰系列/4P/清凉夏日.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "9b0b8afa4ffbc18c1672c0a73510ed770193ac6d2198038f01b7d8080fe9b7f9"
+  },
+  "预设模版/服饰系列/4P/玩转夏日.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "7e84285b5f6cdb8c4df71a9dd807f77671adcce34e7b090836c6826c33dedcba"
+  },
+  "预设模版/服饰系列/4P/甜蜜茶点_醇香初夏.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "9579d6a2684364854991812c50c795da3824f5321e6b0b163e5304d59b107368"
+  },
+  "预设模版/服饰系列/4P/甜蜜魔法_新岁添喜.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "78c418042bc856e893ea733c9fa81101b8211118ba7971c04a0509d86c93068b"
+  },
+  "预设模版/服饰系列/4P/白色礼赞_细雪呈瑞.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "8fb76609b48fdbca90d8be37a371393ca7f1c9c04e9ea81693f2dfd8307d2337"
+  },
+  "预设模版/服饰系列/4P/睡前故事_满分假期.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "f98b1d7764b90653a3860c3cd71c6e811bb1deee0034f0ac2cdea9bf8f60505f"
+  },
+  "预设模版/服饰系列/4P/纯白乐章.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "fe6528679a010d4cfb7ad890dd7213c4e24c1784e23868fd9820d057223edaa4"
+  },
+  "预设模版/服饰系列/4P/花火之约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "78be6a64b7745b1851dfa613bad25cee7a158bec442803ccc42a486dc1eb38aa"
+  },
+  "预设模版/服饰系列/4P/雪夜絮语_瑞雪迎新.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "1e5bf495d095d7cdb50aaf84f222a23e3f5742d756f9031716db34572f924344"
+  },
+  "预设模版/服饰系列/4P/魇魔之约_暗夜法则.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "90f8524c1b2cf80d42957c0a33d1884f6d6949327719a3a16bdf9a08dac754e3"
+  },
+  "预设模版/服饰系列/4P/鸢尾花之夜_温存韶光.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列",
+    "4P"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "f1d8689c0b346bd35b93a11fa53bbfe130e4b4930dc05b7ac83382843fea6d5d"
+  },
+  "预设模版/服饰系列/三丽鸥联动_异想烂漫.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "服饰系列"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "a5108e1be75f6678da3bcada92e660f65b7c0e83797b1bd94b8ce8cddfbb6cdf"
+  },
+  "预设模版/植田佳奈配音.js": {
+   "intent": null,
+   "tags": [
+    "预设模版"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "198a91e0f440df14888a0fc57cc39e81336c0d1192de1de3af439751c96f9fba"
+  },
+  "预设模版/狂赌之渊联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "狂赌之渊联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "467cab896ac8e5a6167b6ef257f909144172adff69d3811493fbe99505e3e621"
+  },
+  "预设模版/狂赌之渊联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "狂赌之渊联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "74dc76ebaf66c1bbd9c582ee64bd137356eb0ee2fd3129a5b083b4717f730df9"
+  },
+  "预设模版/狂赌之渊联动/百花撩乱.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "狂赌之渊联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "5a0fd9c426f78ae95d941b37a28a126806f8917dae92b282eb1c6d4dca949f7e"
+  },
+  "预设模版/蔚蓝档案联动/华芳雅韵.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "蔚蓝档案联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "ae1a5c85ed109f41c4c0170e2824481091dea64777f373b698b499061fb26e12"
+  },
+  "预设模版/蔚蓝档案联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "蔚蓝档案联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "e916b04191b56bcf916b9ff4033cc3c462181872446f3250af84204d51d7f47e"
+  },
+  "预设模版/蔚蓝档案联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "蔚蓝档案联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "e0539c848cc2c83ac6db02971c093603bbf54246d1177ba062dbe9a90ae324b2"
+  },
+  "预设模版/辉夜大小姐联动/偷心怪盗.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "辉夜大小姐联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "d070e1f4df8631922d68793a5a872d4850147706e2f3a5a8fc5e45326ff4809d"
+  },
+  "预设模版/辉夜大小姐联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "辉夜大小姐联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "8ae20fd84b9d93d154b52b7d3e07eff2f61bddb95c06d456de72a9c964620da0"
+  },
+  "预设模版/辉夜大小姐联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "辉夜大小姐联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "881d4ea3f3584e5b2a191f4575c7587ed36edc77c6519e929e2d0bfacdff0088"
+  },
+  "预设模版/银魂联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "银魂联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "e01383027e3c69ab0006a55ed6a82ae7ece6470decd20dab3291a27e33dee9ae"
+  },
+  "预设模版/银魂联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "银魂联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "4c6cf326d9b613b7b1737b38d508a28ee1473018233a5353ab3c3302c745baad"
+  },
+  "预设模版/银魂联动/麻将桌即人生.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "银魂联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "be4079fc5e0eb0342a158f7f3a56a8c21db49aa654dfaab1c5e44d003699bc41"
+  },
+  "预设模版/鲁鲁修联动/原皮.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "鲁鲁修联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "c734c7befb83a4f582a3bc9dee11af915f2bdcb5a4d1532c9e6c70c7f4e4abe9"
+  },
+  "预设模版/鲁鲁修联动/契约.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "鲁鲁修联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "f18c72a8f8e7b422e1bb5809005124fea1162668b9aed680a5c8d86a23668197"
+  },
+  "预设模版/鲁鲁修联动/棋盘晚宴.js": {
+   "intent": null,
+   "tags": [
+    "预设模版",
+    "鲁鲁修联动"
+   ],
+   "players": 4,
+   "rounds": 1,
+   "mode": 1,
+   "rules": [
+    "_mjp_id",
+    "_tablecloth_id",
+    "init_point"
+   ],
+   "endings": [
+    "ron"
+   ],
+   "features": [
+    "double_riichi",
+    "yakuman"
+   ],
+   "fans": [
+    {
+     "id": 39,
+     "name": "字一色"
+    }
+   ],
+   "max_han": null,
+   "steps": 3,
+   "trace_sha256": "78d50c854acff30d7621a4c3a473fbc5d15b2bd0767e54b1de21162f4b44dcf3"
+  }
+ }
+}
