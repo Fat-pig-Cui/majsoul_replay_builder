@@ -23,9 +23,11 @@ function main(args) {
         checkPrivateOutput(output);
         if (fs.existsSync(output)) throw new SceneError('output', '$', '输出文件已存在', {hints: ['换一个输出路径或先删除旧文件']});
     }
-    const {plan, replay} = compileScene(scene);
+    const {plan, replay, ledger, final} = compileScene(scene);
     if (inspect)
-        console.log(JSON.stringify({terminal: plan.terminal, state: plan.state, naturalness: plan.naturalness}, null, 2));
+        console.log(JSON.stringify({terminal: plan.terminal, state: plan.state, naturalness: plan.naturalness,
+            start: plan.start, constraints: plan.constraints, ledger, final,
+            rounds: plan.rounds?.map((round, index) => ({index, round: round.round, start: round.start, terminal: round.terminal}))}, null, 2));
     else
         writePrivate(output, JSON.stringify(replay, null, 2) + '\n');
 }

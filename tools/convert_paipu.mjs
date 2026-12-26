@@ -31,6 +31,7 @@ Options:
       --require-playable    Reject JSON incompatible with the selected playback options
       --legacy-replay-actions  Check compatibility with the legacy playback adapter
       --include-current     Also export an unclosed current round
+      --probe-out <path>    Write scene probe snapshots (JSON) collected at round ends
       --timeout-ms <value>  Script execution time limit (default: 30000)
   -h, --help                Show this message
 
@@ -59,6 +60,7 @@ const parseArgs = argv => {
         duration: 1,
         timeoutMs: 30000,
         timestamp: 0,
+        probeOut: undefined,
         uuid: undefined,
     };
     const positional = [];
@@ -103,6 +105,9 @@ const parseArgs = argv => {
                 break;
             case '--include-current':
                 options.includeCurrent = true;
+                break;
+            case '--probe-out':
+                options.probeOut = value();
                 break;
             case '--timeout-ms':
                 options.timeoutMs = parseInteger(value(), '--timeout-ms', {min: 1, max: 300000});
@@ -290,7 +295,7 @@ const convert = async (options, replayDiagnostics) => {
     if (/\bfetchGameRecord\b|\bfetchData\s*\(/.test(scriptSource))
         fail('this is a network record fetcher, not a self-made replay generator');
 
-    const {all_data: allData, diagnostics} = await runReplayScript(scriptPath, scriptSource, options);
+    const {all_data: allData, diagnostics, probes} = await runReplayScript(scriptPath, scriptSource, options);
     if (!allData || !Array.isArray(allData.all_actions) || !Array.isArray(allData.player_datas) || !allData.config)
         fail('the script did not produce all_data in the replay-editor format');
     if (allData.all_actions.length === 0)
@@ -337,7 +342,7 @@ const convert = async (options, replayDiagnostics) => {
     if (options.requirePlayable && compatibility.errors.length)
         fail(compatibility.errors.join('\n'));
     warnings.push(...compatibility.warnings, ...compatibility.errors);
-    return {output, warnings, rounds: rounds.length, actions: actions.length};
+    return {output, warnings, rounds: rounds.length, actions: actions.length, probes: Array.isArray(probes) ? probes : []};
 };
 
 export async function main({replayDiagnostics, outputRoot = repoDir, checkOutput = checkPrivateOutput} = {}) {
@@ -360,8 +365,13 @@ export async function main({replayDiagnostics, outputRoot = repoDir, checkOutput
         if (fs.existsSync(outputPath) && !options.force)
             fail(`output already exists: ${outputPath}; pass --force to replace it`);
 
-        const {output, warnings, rounds, actions} = await convert(options, replayDiagnostics);
+        const {output, warnings, rounds, actions, probes} = await convert(options, replayDiagnostics);
         writePrivate(outputPath, `${JSON.stringify(output, null, 2)}\n`, {force: options.force});
+        if (options.probeOut !== undefined) {
+            const probePath = path.resolve(options.probeOut);
+            checkOutput(probePath);
+            writePrivate(probePath, `${JSON.stringify(probes)}\n`, {force: true});
+        }
         console.log(`Wrote ${path.basename(outputPath)} (${rounds} rounds, ${actions} actions)`);
         for (const warning of warnings)
             console.warn(`Warning: ${warning}`);

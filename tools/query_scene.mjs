@@ -100,22 +100,20 @@ async function main(args) {
     if (command === 'legal_actions') {
         const plan = planScene({...scene, allow_partial: true});
         const {calcHupai} = await loadCore();
-        const actions = legalActions(plan);
-        const {seat, phase, hand} = plan.state;
-        // 摸牌后手牌成和牌形时，补充自摸候选；役种由 score 子命令经核心核定。
-        if (phase === 'discard' && !plan.terminal && ![0, 12].includes(calcHupai(hand[seat])))
-            actions.push({op: 'win', seat, note: '和牌形成立，役种需用 score 核定'});
-        return {command, seat, phase, terminal: plan.terminal ?? null, actions};
+        const actions = legalActions(plan, {calcHupai});
+        const {seat, phase} = plan.state;
+        return {command, seat, phase, terminal: plan.terminal ?? null, actions,
+            note: '立直、自摸和荣和按和牌形筛选；役种与振听需用 score 核定'};
     }
     if (command === 'score') {
-        const {plan, replay} = compileScene(scene);
+        const {plan, replay, ledger, final} = compileScene(scene);
         const last = replay.data.data.actions.at(-1).result ?? replay.data.data.actions.at(-1);
-        if (plan.terminal.op !== 'win') return {command, terminal: plan.terminal, result: last.name};
+        if (plan.terminal.op !== 'win') return {command, terminal: plan.terminal, result: last.name, ledger, final};
         const {hules, old_scores, delta_scores, scores} = last.data;
         return {command, terminal: plan.terminal,
             hules: hules.map(({seat, zimo, hu_tile, fans, fu, count, yiman, point_sum, title_id, hand, doras, li_doras}) =>
                 ({seat, zimo, hu_tile, fans, fu, count, yiman, point_sum, title_id, hand, doras, li_doras})),
-            old_scores, delta_scores, scores};
+            old_scores, delta_scores, scores, ledger, final};
     }
     const {plan} = compileScene(scene);
     return {command, terminal: plan.terminal, state: plan.state, naturalness: plan.naturalness};

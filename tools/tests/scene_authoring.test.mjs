@@ -174,7 +174,7 @@ test('rule metadata is propagated to generated offline scene', () => {
 });
 
 test('unsupported player count is rejected explicitly', () => {
-    assert.throws(() => planScene({version: 1, players: 3, actions: [{op: 'exhaustive'}]}), {code: 'schema'});
+    assert.throws(() => planScene({version: 1, players: 2, actions: [{op: 'exhaustive'}]}), {code: 'schema'});
 });
 
 const mixed = JSON.parse(fs.readFileSync(new URL('../../tests/fixtures/synthetic_mixed_target_scene.json', import.meta.url)));
@@ -224,8 +224,10 @@ test('mixed construction conflicts are repairable diagnostics', () => {
             && /riichi_turn/.test(error.hints[0]));
     assert.throws(() => planScene({...mixed, actions: [{op: 'discard'}, {op: 'draw'}, {op: 'discard', tile: '1m'}]}),
         error => error.code === 'target' && error.path === '$.actions[2]' && error.source === '$.target.seat');
-    assert.throws(() => planScene({...mixed, actions: [{op: 'discard'}, {op: 'pon', seat: 2, tiles: '11z'}]}),
+    assert.throws(() => planScene({...mixed, actions: [{op: 'discard'}, {op: 'exhaustive'}]}),
         error => error.code === 'target' && error.path === '$.actions[1].op');
+    assert.throws(() => planScene({...mixed, actions: [{op: 'discard'}, {op: 'pon', seat: 1, tiles: '11z'}]}),
+        error => error.code === 'target' && error.path === '$.actions[1].seat' && error.source === '$.target.seat');
     assert.throws(() => planScene({...mixed, actions: [{op: 'discard'}, {op: 'fill', count: 23}, {op: 'draw', tile: '9p'}]}),
         error => error.code === 'target' && error.source === '$.actions');
     // 和牌摸牌位置（南家第 7 巡 = 第 24 张）已被牌山前缀固定时报告占用来源。

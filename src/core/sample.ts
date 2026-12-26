@@ -575,11 +575,21 @@ export const tenhou2Majsoul = (json: TenhouJSON) => {
 
 /**
  * 用于报菜名的示例牌局
+ * 单局内先以常规报番显示全部语音和普通番种, 再清空界面以役满格式显示役满番种
  */
 export const reportYaku = (): void => {
-    if (is_report_yakus())
-        for (let i = 0; i < 2; i++)
-            reportGame();
+    if (!is_report_yakus())
+        return;
+    begin_tiles[0] = '1112340678999m7z';
+    begin_tiles[1] = '1112340678999p';
+    begin_tiles[2] = '5555555555555z';
+    begin_tiles[3] = '1112340678999s';
+    randomPaishan('75z', '7z....');
+    qiepai();
+    normalMoqie();
+    mopai();
+    all_data.cur_actions.push(generateReportYakuHuleInfo());
+    roundEnd();
 };
 
 /**
@@ -710,18 +720,18 @@ const generateHuleInfo = (index: number): Action => {
             {val: 3, id: 26}, // 纯全带幺九
             {val: 3, id: 27}, // 混一色
             {val: 6, id: 29}, // 清一色
-            {val: 4, id: 31}, // 宝牌
+            {val: 1, id: 31}, // 宝牌
             {val: 2, id: 31}, // 宝牌
             {val: 3, id: 31}, // 宝牌
-            {val: 1, id: 31}, // 宝牌
-            {val: 8, id: 32}, // 红宝牌
+            {val: 4, id: 31}, // 宝牌
+            {val: 5, id: 32}, // 红宝牌
             {val: 6, id: 32}, // 红宝牌
             {val: 7, id: 32}, // 红宝牌
-            {val: 5, id: 32}, // 红宝牌
-            {val: 12, id: 34}, // 拔北宝牌
-            {val: 10, id: 34}, // 拔北宝牌
+            {val: 8, id: 32}, // 红宝牌
             {val: 9, id: 34}, // 拔北宝牌
+            {val: 10, id: 34}, // 拔北宝牌
             {val: 11, id: 34}, // 拔北宝牌
+            {val: 12, id: 34}, // 拔北宝牌
             {val: 13, id: 33}, // 里宝牌
             {val: 5, id: 9100}, // 流局满贯
             {val: 6, id: 1015}, // 清龙七对
@@ -961,6 +971,55 @@ const generateHuleInfo_yiji = (index: number): Action => {
             "baopai": 0
         }
     };
+};
+
+const REPORT_ACTION_VOICE_FAN_IDS: readonly number[] = [
+    // 对局操作语音: 立直, 两立直, 吃, 碰, 杠, 拔北, 荣, 自摸
+    9200, 9201, 9202, 9203, 9204, 9205, 9206, 9207,
+];
+const REPORT_TITLE_VOICE_FAN_IDS: readonly number[] = [
+    // 和牌 title 语音: 满贯, 跳满, 倍满, 三倍满, 累计役满, 役满, 两倍至六倍役满
+    9300, 9301, 9302, 9303, 9310, 9304, 9305, 9306, 9307, 9308, 9309,
+];
+const REPORT_LIUJU_VOICE_FAN_IDS: readonly number[] = [
+    // 流局语音: 听牌, 未听牌, 四风连打, 四杠散了, 九种九牌, 四家立直
+    9311, 9312, 9400, 9401, 9403, 9402,
+];
+
+/**
+ * 报菜名语音条目, 均为 DIYFans 中的自定义番种, val 为 0
+ */
+export const REPORT_VOICE_FAN_IDS: readonly number[] = [
+    ...REPORT_ACTION_VOICE_FAN_IDS,
+    ...REPORT_TITLE_VOICE_FAN_IDS,
+    ...REPORT_LIUJU_VOICE_FAN_IDS,
+];
+
+/**
+ * 报菜名单局的和牌信息: 单次和牌的同一个 hule 内依次包含
+ * 对局操作语音、普通番种、流局满贯、赤羽番种、其余语音和全部役满番种;
+ * 客户端在役满番种处清空报番列表并切换为 yiman=true 格式继续播报.
+ * 和牌 title 置为 0
+ */
+const generateReportYakuHuleInfo = (): Action => {
+    const action = generateHuleInfo(0);
+    const ordinary = action.data.hules[0];
+    const yakuman = generateHuleInfo(1).data.hules[0];
+    ordinary.fans = [
+        ...REPORT_ACTION_VOICE_FAN_IDS.map(id => ({val: 0, id})),
+        ...ordinary.fans,
+        ...REPORT_TITLE_VOICE_FAN_IDS.map(id => ({val: 0, id})),
+        ...REPORT_LIUJU_VOICE_FAN_IDS.map(id => ({val: 0, id})),
+        ...yakuman.fans,
+    ];
+    ordinary.point_rong = 192000;
+    ordinary.point_sum = 192000;
+    ordinary.point_zimo_qin = 96000;
+    ordinary.point_zimo_xian = 48000;
+    ordinary.yiman = false;
+    ordinary.title_id = 0;
+    action.data.hules = [ordinary];
+    return action;
 };
 
 const reportGame = (is_yiji: boolean = false): void => {

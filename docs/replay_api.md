@@ -93,6 +93,7 @@
 | `demoGame()` | 生成内置示例小局。 | `void` |
 | `setPlayGame(rounds)` | 可见牌面对象或小局数组。 | `void` |
 | `tenhou2Majsoul(json)` | 天凤编辑器数据，当前处理 `log[0]`。 | `void` |
-| `reportYaku()`、`reportYaku_yiji()` | 开启 `_report_yakus` 后填充报菜名牌例。 | `void` |
+| `reportYaku()` | 开启 `_report_yakus` 后填充一局报菜名牌例，单个 `RecordHule` 只有一个 hule，`yiman` 为 `false`、`title_id` 为 0，包含对局操作语音（9200–9207）、普通番种、流局满贯、赤羽番种、其余非番语音条目（9300–9312、9400–9403）以及全部役满番种（35–45、47–50）。客户端报番时在役满番种处清空番种列表并以 `yiman=true` 格式继续显示役满番种，仍为同一次和牌，结算点数按 192000 配置。 | `void` |
+| `reportYaku_yiji()` | 开启 `_report_yakus` 后填充一姬专用报菜名牌例。 | `void` |
 
 [离线牌谱编写指南](replay_authoring.md)

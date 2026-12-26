@@ -31,6 +31,32 @@ const scriptLocation = error => {
 };
 
 let baseInfo;
+// 生成脚本在终局后调用 __sceneProbe()；采集核心内部终局状态（听牌、振听、点数、手牌、副露）。
+// 普通自制脚本不会调用它，probes 为空数组。
+const probes = [];
+const takeProbe = () => {
+    const coreData = probeCoreData;
+    if (!coreData || !baseInfo) return;
+    const players = baseInfo.player_cnt;
+    const seats = Array.from({length: players}, (_, seat) => seat);
+    probes.push({
+        zhenting: JSON.parse(JSON.stringify(coreData.zhenting)),
+        scores: [...coreData.scores].slice(0, players),
+        liqibang: baseInfo.liqibang,
+        chang: baseInfo.chang,
+        ju: baseInfo.ju,
+        ben: baseInfo.ben,
+        hands: seats.map(seat => (globalThis.player_tiles?.[seat] ?? []).map(String)),
+        fulu: seats.map(seat => (coreData.fulu?.[seat] ?? []).map(item => ({type: item.type, tile: [...item.tile], from: item.from}))),
+        waits: seats.map(seat => {
+            try { return probeCalcTingpai(seat).map(item => item.tile); }
+            catch { return []; }
+        }),
+    });
+};
+let probeCoreData;
+let probeCalcTingpai = () => [];
+globalThis.__sceneProbe = takeProbe;
 const roundSnapshot = () => {
     const tiles = globalThis.player_tiles;
     return {
@@ -53,9 +79,11 @@ try {
     Math.random = rng.random;
     // 与 offline.js 共享同一模块实例，只读取庄家座位用于报错。
     ({base_info: baseInfo} = await import(new URL('./core/data.js', runtimeUrl).href));
+    probeCoreData = await import(new URL('./core/data.js', runtimeUrl).href);
+    ({calcTingpai: probeCalcTingpai} = await import(new URL('./core/exported_utils.js', runtimeUrl).href));
     const result = vm.runInThisContext(fs.readFileSync(scriptPath, 'utf8'), {filename: SCRIPT_FILENAME});
     if (result && typeof result.then === 'function') await result;
-    finish({ok: true, all_data: globalThis.all_data, diagnostics}, 0);
+    finish({ok: true, all_data: globalThis.all_data, diagnostics, probes}, 0);
 } catch (error) {
     finish({
         ok: false,

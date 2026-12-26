@@ -5,106 +5,951 @@
     "description": "tools/compile_scene.mjs 接受的场景格式。编译器在规划前按本文件校验结构，牌张守恒、轮转和规则仍由编译器检查。",
     "type": "object",
     "additionalProperties": false,
-    "required": ["version"],
+    "required": [
+        "version"
+    ],
     "properties": {
-        "version": {"const": 1, "description": "格式版本，当前为 1。"},
-        "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295, "description": "补齐配牌和牌山用的种子，默认 1。"},
-        "dealer": {"$ref": "#/$defs/seat", "description": "庄家座位，默认 0。"},
-        "players": {"const": 4, "description": "当前只支持四麻。"},
+        "version": {
+            "const": 1,
+            "description": "格式版本，当前为 1。"
+        },
+        "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295,
+            "description": "补齐配牌和牌山用的种子，默认 1。"
+        },
+        "dealer": {
+            "$ref": "#/$defs/seat",
+            "description": "庄家座位，默认 0。"
+        },
+        "players": {
+            "enum": [
+                3,
+                4
+            ],
+            "description": "对局人数，默认 4。三麻使用 108 张牌并支持拔北。"
+        },
         "round": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "chang": {"type": "integer", "minimum": 0, "maximum": 3},
-                "ju": {"$ref": "#/$defs/seat", "description": "必须与 dealer 一致。"},
-                "ben": {"type": "integer", "minimum": 0, "maximum": 8}
+                "chang": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                },
+                "ju": {
+                    "$ref": "#/$defs/seat",
+                    "description": "必须与 dealer 一致。"
+                },
+                "ben": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99
+                },
+                "riichi_sticks": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 64,
+                    "description": "起始供托立直棒数。"
+                }
             }
         },
         "hands": {
             "type": "array",
-            "minItems": 4,
+            "minItems": 3,
             "maxItems": 4,
-            "items": {"$ref": "#/$defs/tiles"},
-            "description": "四家起手牌串，可为空串或不满，缺牌自动补齐。"
+            "items": {
+                "$ref": "#/$defs/tiles"
+            },
+            "description": "各家起手牌串（与 players 数量一致），可为空串或不满，缺牌自动补齐。"
         },
         "wall": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "head": {"$ref": "#/$defs/tiles", "description": "活牌山前缀，最多 69 张。"},
-                "tail": {"$ref": "#/$defs/tiles", "description": "王牌后缀，最多 14 张，最后一张是第一次岭上牌。"}
+                "head": {
+                    "$ref": "#/$defs/tiles",
+                    "description": "活牌山前缀，最多 69 张。"
+                },
+                "tail": {
+                    "$ref": "#/$defs/tiles",
+                    "description": "王牌后缀，最多 14 张，最后一张是第一次岭上牌。"
+                }
             }
         },
         "actions": {
             "type": "array",
             "maxItems": 200,
-            "items": {"$ref": "#/$defs/action"},
-            "description": "原子动作。与 target 同时出现时作为关键动作前缀，其余由逆向目标填充。"
+            "items": {
+                "$ref": "#/$defs/action"
+            },
+            "description": "原子动作。与 target 同时出现时作为关键动作前缀（支持摸切、吃碰杠、拔北和填巡），其余由逆向目标填充。"
         },
-        "target": {"$ref": "#/$defs/target"},
+        "target": {
+            "$ref": "#/$defs/target"
+        },
         "target_candidates": {
             "type": "array",
             "minItems": 1,
             "maxItems": 16,
-            "items": {"$ref": "#/$defs/target"},
+            "items": {
+                "$ref": "#/$defs/target"
+            },
             "description": "按顺序尝试的目标，不能与 target 同时出现。"
         },
         "strategy": {
             "oneOf": [
-                {"$ref": "#/$defs/strategy"},
-                {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/strategy"}}
+                {
+                    "$ref": "#/$defs/strategy"
+                },
+                {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "$ref": "#/$defs/strategy"
+                    }
+                }
             ]
+        },
+        "assertions": {
+            "$ref": "#/$defs/assertions"
+        },
+        "mode": {
+            "enum": [
+                "strict",
+                "synthetic",
+                "display"
+            ]
+        },
+        "rules": {
+            "type": "object",
+            "description": "原样传给离线核心的 detail_rule。"
+        },
+        "constraints": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+                "$ref": "#/$defs/constraint"
+            },
+            "description": "过程约束数组，全部满足才通过；在每次动作后求值，违反时返回 constraint 诊断（含 source 与 state）。"
+        },
+        "allow_partial": {
+            "type": "boolean",
+            "description": "允许没有终局动作，供查询工具使用。"
+        },
+        "after_target": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+                "$ref": "#/$defs/action"
+            },
+            "description": "与 target 同时使用时，目标在立直切牌后停止自动和牌，改为执行这些动作。此时 target 不再指定 win_turn 与 winning_tile。"
+        },
+        "scores": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+            },
+            "description": "按座位排列的起始点数，默认 25000（四麻）/35000（三麻）。"
+        },
+        "initial": {
+            "$ref": "#/$defs/start_state",
+            "description": "多局场景首局起始状态（场风、局、本场、供托、点数）。"
+        },
+        "rounds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+                "$ref": "#/$defs/round_scene"
+            },
+            "description": "多局场景。每局独立声明牌山、动作、目标与断言；跨局点数、本场、供托和亲家由离线核心自动继承。不能与顶层 hands/actions/target/assertions/round/scores 同时使用。"
+        },
+        "final": {
+            "$ref": "#/$defs/final",
+            "description": "最终顺位与点数声明，编译时与离线核心结算核对。"
+        }
+    },
+    "not": {
+        "required": [
+            "target",
+            "target_candidates"
+        ]
+    },
+    "$defs": {
+        "seat": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+        },
+        "tile": {
+            "type": "string",
+            "pattern": "^(?:[0-9][mps]|[1-7]z)$",
+            "description": "单张牌码，0 为赤五。"
+        },
+        "tiles": {
+            "type": "string",
+            "pattern": "^(?:\\s*(?:[0-9]+[mps]|[1-7]+z))*\\s*$",
+            "description": "牌串，如 \"112344m 0p 12z\"。"
+        },
+        "strategy": {
+            "enum": [
+                "tsumogiri",
+                "shape",
+                "defense"
+            ]
+        },
+        "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "seat",
+                "riichi_turn"
+            ],
+            "properties": {
+                "shape": {
+                    "enum": [
+                        "pure_nine_gates",
+                        "seven_pairs",
+                        "thirteen_orphans"
+                    ]
+                },
+                "suit": {
+                    "enum": [
+                        "m",
+                        "p",
+                        "s"
+                    ]
+                },
+                "seat": {
+                    "$ref": "#/$defs/seat",
+                    "description": "和牌闲家。"
+                },
+                "riichi_turn": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 17
+                },
+                "win_turn": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 17
+                },
+                "winning_tile": {
+                    "$ref": "#/$defs/tile"
+                },
+                "concealed_before_win": {
+                    "$ref": "#/$defs/tiles",
+                    "description": "和牌前 13 张门清手牌，与 shape 互斥。"
+                }
+            },
+            "description": "逆向和牌目标。未提供 after_target 时还需要 win_turn 和 winning_tile。"
+        },
+        "action": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "op"
+            ],
+            "properties": {
+                "op": {
+                    "enum": [
+                        "draw",
+                        "discard",
+                        "chi",
+                        "pon",
+                        "open_kan",
+                        "closed_kan",
+                        "added_kan",
+                        "kita",
+                        "fill",
+                        "advance",
+                        "win",
+                        "abort",
+                        "unveil",
+                        "huanpai",
+                        "dingque",
+                        "exhaustive"
+                    ]
+                },
+                "seat": {
+                    "$ref": "#/$defs/seat"
+                },
+                "seats": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                        "$ref": "#/$defs/seat"
+                    },
+                    "description": "多人荣和或三家和了的座位。"
+                },
+                "tile": {
+                    "$ref": "#/$defs/tile"
+                },
+                "tiles": {
+                    "oneOf": [
+                        {
+                            "$ref": "#/$defs/tiles"
+                        },
+                        {
+                            "type": "array",
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "items": {
+                                "type": "string",
+                                "pattern": "^(?:\\s*(?:[0-9]+[mps]|[1-7]+z))*\\s*$"
+                            },
+                            "description": "换三张时四家各交出的牌串。"
+                        }
+                    ]
+                },
+                "riichi": {
+                    "type": "boolean"
+                },
+                "anpai": {
+                    "type": "boolean",
+                    "description": "暗夜之战暗牌切牌，需要 rules.reveal_discard。"
+                },
+                "lock": {
+                    "type": "boolean",
+                    "description": "开牌后锁定（kaipaiLock）。"
+                },
+                "type": {
+                    "oneOf": [
+                        {
+                            "enum": [
+                                "nine_terminals",
+                                "four_winds",
+                                "four_kans",
+                                "four_riichi",
+                                "triple_ron"
+                            ]
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2
+                        }
+                    ],
+                    "description": "abort 的途中流局类型；huanpai 的换牌方向 0–2。"
+                },
+                "gaps": {
+                    "type": "string",
+                    "pattern": "^[mps]{4}$",
+                    "description": "定缺的四家花色。"
+                },
+                "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 999
+                },
+                "turns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 99,
+                    "description": "advance 推进的完整巡数（每巡所有座位各摸切一次）。与 count、until 三选一。"
+                },
+                "until": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "advance 停止条件：直到某座位摸到/打出指定牌，或到达某座位第 N 次摸牌之前。",
+                    "properties": {
+                        "seat": {
+                            "$ref": "#/$defs/seat"
+                        },
+                        "draw": {
+                            "$ref": "#/$defs/tile"
+                        },
+                        "discard": {
+                            "$ref": "#/$defs/tile"
+                        },
+                        "turn": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 71
+                        }
+                    }
+                }
+            }
         },
         "assertions": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "winner": {"$ref": "#/$defs/seat"},
-                "zimo": {"type": "boolean"},
-                "riichi_turn": {"type": "integer", "minimum": 1, "maximum": 71},
-                "win_turn": {"type": "integer", "minimum": 1, "maximum": 71},
-                "ippatsu": {"type": "boolean"},
-                "winning_tile": {"$ref": "#/$defs/tile"},
-                "fan_ids": {"type": "array", "items": {"type": "integer", "minimum": 1}}
+                "winner": {
+                    "$ref": "#/$defs/seat"
+                },
+                "zimo": {
+                    "type": "boolean"
+                },
+                "riichi_turn": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 71
+                },
+                "win_turn": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 71
+                },
+                "ippatsu": {
+                    "type": "boolean"
+                },
+                "winning_tile": {
+                    "$ref": "#/$defs/tile"
+                },
+                "fan_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                },
+                "fans": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                        "$ref": "#/$defs/fan_matcher"
+                    },
+                    "description": "必须出现的番种（主和牌者）。默认子集匹配；fans_exact 为 true 时要求完全一致。"
+                },
+                "fans_exact": {
+                    "type": "boolean"
+                },
+                "han": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "总番数（核心 hule.count）。"
+                },
+                "fu": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "符数（核心 hule.fu）。"
+                },
+                "yakuman": {
+                    "type": "boolean",
+                    "description": "是否役满（核心 hule.yiman）。"
+                },
+                "dora": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "description": "宝牌数量（番种 ID 31 的 val 合计）。"
+                },
+                "ura_dora": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "description": "里宝牌数量（番种 ID 33 的 val 合计）。"
+                },
+                "aka_dora": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "description": "赤宝牌数量（番种 ID 32 的 val 合计）。"
+                },
+                "kita_dora": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "description": "北宝牌数量（番种 ID 34 的 val 合计）。"
+                },
+                "point_sum": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "和牌素点合计（核心 hule.point_sum）。"
+                },
+                "point_rong": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "荣和点数（核心 hule.point_rong）。"
+                },
+                "point_zimo_qin": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "自摸时庄家支付点数（核心 hule.point_zimo_qin）。"
+                },
+                "point_zimo_xian": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "description": "自摸时闲家支付点数（核心 hule.point_zimo_xian）。"
+                },
+                "hand": {
+                    "$ref": "#/$defs/tiles",
+                    "description": "主和牌者和牌时的手牌（含和牌张，核心 hule.hand），按牌张多重集比较。"
+                },
+                "waits": {
+                    "$ref": "#/$defs/tiles",
+                    "description": "主和牌者和牌时的听牌（核心 calcTingpai），按牌种集合比较。"
+                },
+                "tenpai": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/seat"
+                    },
+                    "description": "局末听牌的座位集合（核心 calcTingpai 非空）。"
+                },
+                "furiten": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/seat"
+                    },
+                    "description": "局末振听的座位集合（核心 zhenting.result）。"
+                },
+                "pao_seats": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/seat"
+                    },
+                    "description": "主和牌者的包牌责任座位（核心 hule.baopai_seats）。"
+                },
+                "delta_scores": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "本局核心结算的逐座点数变化。"
+                },
+                "scores": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "本局结算后的逐座点数。"
+                },
+                "old_scores": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "本局结算前的逐座点数。"
+                },
+                "melds": {
+                    "type": "array",
+                    "maxItems": 16,
+                    "items": {
+                        "$ref": "#/$defs/meld_assertion"
+                    },
+                    "description": "必须出现的副露（默认主和牌者，可用 seat 指定座位）。"
+                }
             }
         },
-        "mode": {"enum": ["strict", "synthetic", "display"]},
-        "rules": {"type": "object", "description": "原样传给离线核心的 detail_rule。"},
-        "constraints": {"type": "object", "description": "保留字段，当前不参与编译。"},
-        "allow_partial": {"type": "boolean", "description": "允许没有终局动作，供查询工具使用。"}
-    },
-    "not": {"required": ["target", "target_candidates"]},
-    "$defs": {
-        "seat": {"type": "integer", "minimum": 0, "maximum": 3},
-        "tile": {"type": "string", "pattern": "^(?:[0-9][mps]|[1-7]z)$", "description": "单张牌码，0 为赤五。"},
-        "tiles": {"type": "string", "pattern": "^(?:\\s*(?:[0-9]+[mps]|[1-7]+z))*\\s*$", "description": "牌串，如 \"112344m 0p 12z\"。"},
-        "strategy": {"enum": ["tsumogiri", "shape", "defense"]},
-        "target": {
+        "fan_matcher": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["seat", "riichi_turn", "win_turn", "winning_tile"],
             "properties": {
-                "shape": {"enum": ["pure_nine_gates", "seven_pairs", "thirteen_orphans"]},
-                "suit": {"enum": ["m", "p", "s"]},
-                "seat": {"$ref": "#/$defs/seat", "description": "和牌闲家。"},
-                "riichi_turn": {"type": "integer", "minimum": 2, "maximum": 17},
-                "win_turn": {"type": "integer", "minimum": 3, "maximum": 17},
-                "winning_tile": {"$ref": "#/$defs/tile"},
-                "concealed_before_win": {"$ref": "#/$defs/tiles", "description": "和牌前 13 张门清手牌，与 shape 互斥。"}
+                "id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9999
+                },
+                "name": {
+                    "type": "string",
+                    "description": "标准番种中文名，如 立直、宝牌、里宝牌。"
+                },
+                "val": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 999,
+                    "description": "该番种的番数或宝牌张数。"
+                }
             }
         },
-        "action": {
+        "meld_assertion": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["op"],
+            "required": [
+                "op",
+                "tiles"
+            ],
             "properties": {
-                "op": {"enum": ["draw", "discard", "chi", "pon", "open_kan", "closed_kan", "added_kan", "fill", "advance", "win", "exhaustive"]},
-                "seat": {"$ref": "#/$defs/seat"},
-                "tile": {"$ref": "#/$defs/tile"},
-                "tiles": {"$ref": "#/$defs/tiles"},
-                "riichi": {"type": "boolean"},
-                "count": {"type": "integer", "minimum": 1, "maximum": 69}
+                "seat": {
+                    "$ref": "#/$defs/seat"
+                },
+                "op": {
+                    "enum": [
+                        "chi",
+                        "pon",
+                        "open_kan",
+                        "closed_kan",
+                        "added_kan"
+                    ]
+                },
+                "tiles": {
+                    "$ref": "#/$defs/tiles"
+                }
             }
+        },
+        "start_state": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "chang": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                },
+                "ju": {
+                    "$ref": "#/$defs/seat"
+                },
+                "ben": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99
+                },
+                "riichi_sticks": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 64
+                },
+                "scores": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                    }
+                }
+            }
+        },
+        "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "chang": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                },
+                "ju": {
+                    "$ref": "#/$defs/seat"
+                },
+                "ben": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99
+                },
+                "riichi_sticks": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 64
+                },
+                "scores": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "final": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "ranking": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "$ref": "#/$defs/seat"
+                    },
+                    "description": "从一位到末位的座位顺序（核心 gameEnd 排序）。"
+                },
+                "scores": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "按座位排列的最终点数（含一位领取的剩余供托）。"
+                },
+                "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "按座位排列的最终精算点（核心 total_point）。"
+                }
+            }
+        },
+        "round_scene": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "hands": {
+                    "$ref": "#/properties/hands"
+                },
+                "wall": {
+                    "$ref": "#/properties/wall"
+                },
+                "actions": {
+                    "$ref": "#/properties/actions"
+                },
+                "target": {
+                    "$ref": "#/$defs/target"
+                },
+                "target_candidates": {
+                    "$ref": "#/properties/target_candidates"
+                },
+                "after_target": {
+                    "$ref": "#/properties/after_target"
+                },
+                "strategy": {
+                    "$ref": "#/properties/strategy"
+                },
+                "assertions": {
+                    "$ref": "#/$defs/assertions"
+                },
+                "constraints": {
+                    "$ref": "#/properties/constraints"
+                },
+                "expect": {
+                    "$ref": "#/$defs/expect",
+                    "description": "显式断言本局起始状态（场风、局、本场、供托、点数）与核心推导值一致。"
+                }
+            }
+        },
+        "constraint": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "constraints"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "all"
+                        },
+                        "constraints": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 16,
+                            "items": {
+                                "$ref": "#/$defs/constraint"
+                            }
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "constraints"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "any"
+                        },
+                        "constraints": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 16,
+                            "items": {
+                                "$ref": "#/$defs/constraint"
+                            }
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "constraint"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "not"
+                        },
+                        "constraint": {
+                            "$ref": "#/$defs/constraint"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "seat",
+                        "turn"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "riichi_before"
+                        },
+                        "seat": {
+                            "$ref": "#/$defs/seat"
+                        },
+                        "turn": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 71
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "turn"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "no_win_before"
+                        },
+                        "seat": {
+                            "$ref": "#/$defs/seat"
+                        },
+                        "turn": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 71
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "tiles"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "river_never"
+                        },
+                        "seat": {
+                            "$ref": "#/$defs/seat"
+                        },
+                        "tiles": {
+                            "$ref": "#/$defs/tiles"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "tiles"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "hand_never"
+                        },
+                        "seat": {
+                            "$ref": "#/$defs/seat"
+                        },
+                        "tiles": {
+                            "$ref": "#/$defs/tiles"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "tiles"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "draw_never"
+                        },
+                        "seat": {
+                            "$ref": "#/$defs/seat"
+                        },
+                        "tiles": {
+                            "$ref": "#/$defs/tiles"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "seat",
+                        "tile",
+                        "turn"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "draw_by"
+                        },
+                        "seat": {
+                            "$ref": "#/$defs/seat"
+                        },
+                        "tile": {
+                            "$ref": "#/$defs/tile"
+                        },
+                        "turn": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 71
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "type",
+                        "seat",
+                        "tile",
+                        "turn"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "discard_by"
+                        },
+                        "seat": {
+                            "$ref": "#/$defs/seat"
+                        },
+                        "tile": {
+                            "$ref": "#/$defs/tile"
+                        },
+                        "turn": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 71
+                        }
+                    }
+                }
+            ]
         }
     }
 }

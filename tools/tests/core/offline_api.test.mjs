@@ -25,6 +25,7 @@ test('离线入口安装公共构造 API 和脚本所需的状态对象', () => 
     ];
     for (const name of methods)
         assert.equal(typeof api[name], 'function', name);
+    assert.equal(api.reportYaku_voice, undefined);
     assert.equal(api.all_data.player_datas, api.player_datas);
     assert.equal(api.begin_tiles.length, 4);
     assert.equal(api.player_tiles.length, 4);
@@ -134,7 +135,7 @@ for (const [mode, players] of [[21, 2], [11, 3], [1, 4]]) {
     });
 }
 
-test('报菜名入口受配置开关控制，启用时各局结尾包含役种表', t => {
+test('报菜名入口受配置开关控制，启用时单局包含全部番种和语音条目', t => {
     t.mock.method(console, 'warn', () => {});
     api.reportYaku();
     api.reportYaku_yiji();
@@ -142,9 +143,31 @@ test('报菜名入口受配置开关控制，启用时各局结尾包含役种�
 
     api.setConfig({mode: {mode: 1, detail_rule: {_report_yakus: true}}});
     api.reportYaku();
-    assert.equal(api.all_data.all_actions.length, 2);
-    const ordinaryFanIds = api.all_data.all_actions[0].at(-1).data.hules[0].fans.map(({id}) => id);
-    assert.ok(ordinaryFanIds.includes(2), '普通役种包含立直');
+    assert.equal(api.all_data.all_actions.length, 1);
+    const win = api.all_data.all_actions[0].at(-1);
+    assert.equal(win.name, 'RecordHule');
+    assert.equal(win.data.hules.length, 1);
+    const hule = win.data.hules[0];
+    const fanIds = hule.fans.map(({id}) => id);
+    assert.equal(fanIds.length, 103);
+    assert.deepEqual(fanIds.slice(0, 8), [9200, 9201, 9202, 9203, 9204, 9205, 9206, 9207]);
+    assert.ok(fanIds.includes(2), '普通役种包含立直');
+    assert.deepEqual(fanIds.slice(71, 82), [
+        9300, 9301, 9302, 9303, 9310, 9304, 9305, 9306, 9307, 9308, 9309,
+    ]);
+    assert.deepEqual(fanIds.slice(82, 88), [9311, 9312, 9400, 9401, 9403, 9402]);
+    assert.deepEqual(fanIds.slice(88), [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50]);
+    const dora = hule.fans.filter(({id}) => [31, 32, 33, 34].includes(id));
+    assert.deepEqual(dora.map(({id}) => id), [31, 31, 31, 31, 32, 32, 32, 32, 34, 34, 34, 34, 33]);
+    assert.deepEqual(dora.map(({val}) => val), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    assert.equal(hule.yiman, false);
+    assert.equal(hule.title_id, 0);
+    assert.equal(hule.count, 207);
+    assert.equal(hule.fu, 170);
+    assert.equal(hule.point_sum, 192000);
+    assert.equal(hule.point_rong, 192000);
+    assert.equal(hule.point_zimo_qin, 96000);
+    assert.equal(hule.point_zimo_xian, 48000);
 
     api.clearProject();
     api.setConfig({mode: {mode: 1, detail_rule: {_report_yakus: true}}});
@@ -253,4 +276,42 @@ test('天凤暗杠编码消耗四张，补摸后仍由同一座切牌', () => {
     assert.equal(kan.data.type, 3);
     assert.deepEqual([draw.data.seat, draw.data.tile], [0, '3z']);
     assert.equal(discard.data.tile, '3z');
+});
+
+test('reportYaku 单局追加全部非番语音条目', t => {
+    t.mock.method(console, 'warn', () => {});
+    api.setConfig({mode: {mode: 1, detail_rule: {_report_yakus: true}}});
+    api.reportYaku();
+    assert.equal(api.all_data.all_actions.length, 1);
+
+    const expected = {
+        9200: 'act_rich', 9201: 'act_drich', 9202: 'act_chi', 9203: 'act_pon', 9204: 'act_kan',
+        9205: 'act_babei', 9206: 'act_ron', 9207: 'act_tumo',
+        9300: 'gameend_manguan', 9301: 'gameend_tiaoman', 9302: 'gameend_beiman',
+        9303: 'gameend_sanbeiman', 9310: 'gameend_leijiyiman', 9304: 'gameend_yiman1',
+        9305: 'gameend_yiman2', 9306: 'gameend_yiman3', 9307: 'gameend_yiman4',
+        9308: 'gameend_yiman5', 9309: 'gameend_yiman6',
+        9311: 'gameend_tingpai', 9312: 'gameend_noting', 9400: 'gameend_sifenglianda',
+        9401: 'gameend_sigangliuju', 9403: 'gameend_jiuzhongjiupai', 9402: 'gameend_sijializhi',
+    };
+    const win = api.all_data.all_actions[0].at(-1);
+    assert.equal(win.name, 'RecordHule');
+    assert.equal(win.data.hules.length, 1);
+    const hule = win.data.hules[0];
+    const voiceFans = [
+        ...hule.fans.slice(0, 8),
+        ...hule.fans.slice(71, 88),
+    ];
+    assert.deepEqual(voiceFans.map(({id}) => id), [
+        9200, 9201, 9202, 9203, 9204, 9205, 9206, 9207,
+        9300, 9301, 9302, 9303, 9310, 9304, 9305, 9306, 9307, 9308, 9309,
+        9311, 9312, 9400, 9401, 9403, 9402,
+    ]);
+    assert.deepEqual(new Set(voiceFans.map(({id}) => id)), new Set(Object.keys(expected).map(Number)));
+    assert.ok(voiceFans.every(({val}) => val === 0));
+    assert.equal(hule.yiman, false);
+    assert.equal(hule.title_id, 0);
+    const diy = DIYFans();
+    for (const [id, sound] of Object.entries(expected))
+        assert.equal(diy[id].sound, sound, `番种 ${id} 的语音`);
 });
