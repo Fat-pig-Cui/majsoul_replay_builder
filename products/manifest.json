@@ -209,6 +209,14 @@
       "rounds": 20,
       "source": "products/4P/所有报菜名合集/template.js"
     },
+    "4P/所有报菜名合集/报完菜名最少局数/template.js": {
+      "rounds": 14,
+      "source": "products/4P/所有报菜名合集/报完菜名最少局数/template.js"
+    },
+    "4P/所有报菜名合集/固定牌山报菜名最多能报多少/template.js": {
+      "rounds": 49,
+      "source": "products/4P/所有报菜名合集/固定牌山报菜名最多能报多少/template.js"
+    },
     "4P/所有牌全红并荒牌流局.js": {
       "rounds": 1,
       "source": "products/4P/所有牌全红并荒牌流局.js"
