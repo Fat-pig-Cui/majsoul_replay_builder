@@ -22,6 +22,10 @@ HISTORICAL_PRODUCT_READMES = {
     "products/4P/影视作品名场面还原/MLeague/README.md",
     "products/根据可见手牌和牌河生成雀魂牌谱/第五届火龙果杯部分对局/README.md",
 }
+# 真实牌谱抄录文件，路径随上游目录保留 (经维护者确认加入允许名单)。
+ALLOWED_PRODUCT_PATHS = {
+    "products/4P/十八倍铳满_一个真实存在的测试对局/paipu_200610-50aa82d2-577d-4ac3-b0d9-838f1a1d9ac3.json",
+}
 FORBIDDEN_SUFFIXES = {
     ".majset", ".recorddata", ".head", ".gz", ".wasm", ".data",
     ".bundle", ".dll", ".dylib", ".so", ".exe", ".png", ".jpg",
@@ -86,7 +90,7 @@ def main() -> None:
         for parent in Path(name).parents
         if parent.parts[:1] == ("products",)
     }
-    upstream_paths = product_sources | product_readmes | HISTORICAL_PRODUCT_READMES
+    upstream_paths = product_sources | product_readmes | HISTORICAL_PRODUCT_READMES | ALLOWED_PRODUCT_PATHS
     for path in files:
         relative = path.relative_to(ROOT)
         preserves_upstream_name = unicodedata.normalize("NFC", relative.as_posix()) in upstream_paths

@@ -1,5 +1,24 @@
 # 汪汪录名场面复刻
 
-原项目收录了六段根据节目内容重建的牌例，分别为三十番报菜名、三家立直、仓颉造字、四连岭上、振听双立直一摸和无役岭上累计役满。原文还记载了若干三麻和四麻名场面。
+一些个人觉得很经典但没拿到真实牌谱的例子
 
-历史资料。该目录收录上游说明摘要，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/4P/%E5%85%B6%E4%BB%96%E7%89%8C%E8%B0%B1/%E6%B1%AA%E6%B1%AA%E5%BD%95%E5%90%8D%E5%9C%BA%E9%9D%A2%E5%A4%8D%E5%88%BB/README.md)
+- [三十番报菜名](三十番报菜名.js): [2023雀魂三麻TOP10](https://www.bilibili.com/video/BV1a4421A7SM?t=163) 中的 NO.7
+- [三家立直](三家立直.js): [2025雀魂三麻TOP10](https://www.bilibili.com/video/BV1v3cizyEGj?t=331) 中的 NO.6
+- [仓颉造字](仓颉造字.js): [2020雀魂TOP20](https://www.bilibili.com/video/BV1BV411B7nw/?t=403) 中四麻的 NO.3
+- [四连岭上](四连岭上.js): [2025雀魂三麻TOP10](https://www.bilibili.com/video/BV1v3cizyEGj?t=583) 中的 NO.1
+- [振w立一摸](振双立一摸.js): [2018雀魂TOP15](https://www.bilibili.com/video/BV1ub411r7Qh/?t=785) 中的 NO.2
+- [无役岭上累满](无役岭上累满.js): [2018雀魂TOP15](https://www.bilibili.com/video/BV1ub411r7Qh/?t=460) 中的 NO.7
+
+下面的是拿到真实牌谱的例子(有些不在汪汪录中)
+
+- 四麻
+    - "天下归中"五倍役满: `200515-cfbe0120-c92c-44ad-bdfc-ebfef3a33a10`, 北起东2局0本场
+    - "池田华菜"纯全三色累满: `200914-04891bf0-1f51-4308-b736-dbc0e04d732e`, 东起南1局0本场
+    - 清十八罗汉: `201119-0b815cd9-bb3f-47c9-aa5a-015d7046696e`, 南起南2局0本场
+    - 四暗杠单骑: `210731-691de779-9a3b-495f-8aff-70a59ce5aa81`, 西起东3局1本场
+    - 纯全二杯口: `210122-98f11e49-b7ec-4b99-ad62-04553bd7153d`, 南起南3局0本场
+- 三麻
+    - "陆逊附体"六连岭上: `191123-2dcf36d9-ff15-4d1b-a53a-abd4e7da2199`, 西起东3局0本场
+    - "四方发财"五倍役满: `210121-19f601b2-7068-468a-98ae-5fdf0232859f`, 南起东1局2本场
+    - 四暗杠单骑: `200513-b6cd546c-0bb5-4ee3-8db1-d0a5c939a806`, 西起东1局0本场
+    - 三国鼎立: `211226-35eeed80-8b43-4d4e-a950-b63fc929952c`, 东3局0本场

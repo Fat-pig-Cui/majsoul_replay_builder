@@ -29,11 +29,10 @@
 
 - [x] 定义 trace JSONL 格式并写进文档。见 [product_trace_format.md](product_trace_format.md)。
 - [x] 编写转换脚本：用离线核心执行每个 `.js` 脚本，输出 trace。`tools/product_trace.mjs`，展开逻辑在 `tools/lib/product_trace.mjs`。
-- [x] 为全部成品生成 trace，记录执行失败的脚本。193 份全部成功，无重放偏差。trace 合计约 3.8 MiB，属生成物，写入已忽略的 `tools/.local/traces/`；提交的是 `products/trace_index.json` 中的摘要与 SHA-256。
+- [x] 为全部成品生成 trace，记录执行失败的脚本。199 份全部成功，无重放偏差。trace 合计约 3.8 MiB，属生成物，写入已忽略的 `tools/.local/traces/`；提交的是 `products/trace_index.json` 中的摘要与 SHA-256。
 - [x] 在独立索引 `products/trace_index.json` 中为每个牌谱补充局数、役种、特殊规则、结局和特征标签。未改 `manifest.json`，避免影响公开树检查和上游清单。
   - 未完成：`intent`（示范要点）需要人工撰写，当前全部为 `null`；`tags` 暂用上游目录名。
 - [ ] 为可表达的成品起草意图层 `*.scene.json`，并验证其编译结果与原 trace 一致。部分完成：
-  - `products/scenes/examples_demo.scene.json`（`examples/demo.js`，庄家天和）逐行一致。
   - `products/scenes/4p_sanjia_liuman.scene.json`（`4P/三家流满.js`）逐行一致。原先场景编译器把活牌山上限写成 70 张（应为 69），已修正。
   - 其余成品多为多局、三麻、活动场、多人和牌或依赖 `randomPaishan` 编码，当前场景格式只支持四麻单局，暂不可表达。场景格式也不接受 `intent` 字段，因此场景文件外包一层元数据。
 - [x] CI 一致性检查：`tools/tests/product_trace.test.mjs` 检查索引与清单逐项对应、抽样 6 份重新生成比对 SHA-256、意图层场景比对。全量检查用 `node tools/product_trace.mjs --check --full`（约 7 秒）。

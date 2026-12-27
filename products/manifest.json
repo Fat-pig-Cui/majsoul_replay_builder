@@ -59,6 +59,46 @@
       "rounds": 1,
       "source": "products/4P/修罗之战相关/最高巡目_牌河最多.js"
     },
+    "4P/其他牌谱/汪汪录名场面复刻/三十番报菜名.js": {
+      "rounds": 1,
+      "source": "products/4P/其他牌谱/汪汪录名场面复刻/三十番报菜名.js"
+    },
+    "4P/其他牌谱/汪汪录名场面复刻/三家立直.js": {
+      "rounds": 1,
+      "source": "products/4P/其他牌谱/汪汪录名场面复刻/三家立直.js"
+    },
+    "4P/其他牌谱/汪汪录名场面复刻/仓颉造字.js": {
+      "rounds": 1,
+      "source": "products/4P/其他牌谱/汪汪录名场面复刻/仓颉造字.js"
+    },
+    "4P/其他牌谱/汪汪录名场面复刻/四连岭上.js": {
+      "rounds": 1,
+      "source": "products/4P/其他牌谱/汪汪录名场面复刻/四连岭上.js"
+    },
+    "4P/其他牌谱/汪汪录名场面复刻/振双立一摸.js": {
+      "rounds": 1,
+      "source": "products/4P/其他牌谱/汪汪录名场面复刻/振双立一摸.js"
+    },
+    "4P/其他牌谱/汪汪录名场面复刻/无役岭上累满.js": {
+      "rounds": 1,
+      "source": "products/4P/其他牌谱/汪汪录名场面复刻/无役岭上累满.js"
+    },
+    "4P/其他牌谱/第五届火龙果杯决赛/1_第一场.js": {
+      "rounds": 10,
+      "source": "products/4P/其他牌谱/第五届火龙果杯决赛/1_第一场.js"
+    },
+    "4P/其他牌谱/第五届火龙果杯决赛/2_第二场.js": {
+      "rounds": 8,
+      "source": "products/4P/其他牌谱/第五届火龙果杯决赛/2_第二场.js"
+    },
+    "4P/其他牌谱/第五届火龙果杯决赛/3_第三场.js": {
+      "rounds": 12,
+      "source": "products/4P/其他牌谱/第五届火龙果杯决赛/3_第三场.js"
+    },
+    "4P/其他牌谱/第五届火龙果杯决赛/4_第四场.js": {
+      "rounds": 13,
+      "source": "products/4P/其他牌谱/第五届火龙果杯决赛/4_第四场.js"
+    },
     "4P/切任何一张牌都是非振听役满听牌.js": {
       "rounds": 10,
       "source": "products/4P/切任何一张牌都是非振听役满听牌.js"
@@ -74,6 +114,10 @@
     "4P/十倍铳满.js": {
       "rounds": 1,
       "source": "products/4P/十倍铳满.js"
+    },
+    "4P/十八倍铳满_一个真实存在的测试对局/paipu.js": {
+      "rounds": 1,
+      "source": "products/4P/十八倍铳满_一个真实存在的测试对局/paipu.js"
     },
     "4P/和牌却被飞.js": {
       "rounds": 2,
@@ -177,9 +221,9 @@
       "rounds": 5,
       "source": "products/4P/报菜名的三种字体大小.js"
     },
-    "4P/最长菜名与最高番数/template.js": {
+    "4P/最长菜名与最高番数.js": {
       "rounds": 2,
-      "source": "products/4P/最长菜名与最高番数/template.js"
+      "source": "products/4P/最长菜名与最高番数.js"
     },
     "4P/最高最低巡目_牌河最多最少.js": {
       "rounds": 4,
@@ -236,26 +280,6 @@
     "4P/零本场二三位最高分最低分.js": {
       "rounds": 3,
       "source": "products/4P/零本场二三位最高分最低分.js"
-    },
-    "examples/1.js": {
-      "rounds": 9,
-      "source": "examples/1.js"
-    },
-    "examples/2.js": {
-      "rounds": 3,
-      "source": "examples/2.js"
-    },
-    "examples/3.js": {
-      "rounds": 3,
-      "source": "examples/3.js"
-    },
-    "examples/4.js": {
-      "rounds": 22,
-      "source": "examples/4.js"
-    },
-    "examples/demo.js": {
-      "rounds": 1,
-      "source": "examples/demo.js"
     },
     "作弊牌型/万物生长.js": {
       "rounds": 1,
