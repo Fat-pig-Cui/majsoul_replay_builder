@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '棋盘晚宴';
-player_datas[1].nickname = '棋盘晚宴';
-player_datas[2].nickname = '棋盘晚宴';
-player_datas[3].nickname = '棋盘晚宴';
+player_datas[0].nickname = '鲁鲁修·兰佩洛基';
+player_datas[1].nickname = 'C.C.';
+player_datas[2].nickname = '枢木朱雀';
+player_datas[3].nickname = '红月卡莲';
 player_datas[0].avatar_id = 407003;
 player_datas[1].avatar_id = 407103;
 player_datas[2].avatar_id = 407203;

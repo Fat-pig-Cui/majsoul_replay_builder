@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '西园寺一羽-契约';
-player_datas[1].nickname = '北原莉莉-契约';
-player_datas[2].nickname = '东城玄音-契约';
-player_datas[3].nickname = '南枫花-契约';
+player_datas[0].nickname = '西园寺一羽';
+player_datas[1].nickname = '北原莉莉';
+player_datas[2].nickname = '东城玄音';
+player_datas[3].nickname = '南枫花';
 player_datas[0].avatar_id = 405202;
 player_datas[1].avatar_id = 406102;
 player_datas[2].avatar_id = 407602;

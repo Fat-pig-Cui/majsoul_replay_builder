@@ -30,10 +30,10 @@ clearProject();
 //     三杠子,对对和,三暗刻,混老头 8番140符 倍满
 // *. 理论最高符数是 20+10+32*4+4+2=164-->170符, 但这已经至少是三倍役满(四暗杠单骑)
 
-player_datas[0].nickname = '电脑0';
-player_datas[1].nickname = '电脑1';
-player_datas[2].nickname = '电脑2';
-player_datas[3].nickname = '电脑3';
+player_datas[0].nickname = '一姬-契约';
+player_datas[1].nickname = '新年初诣';
+player_datas[2].nickname = '一姬当千';
+player_datas[3].nickname = '绮春歌';
 player_datas[0].avatar_id = 400102;
 player_datas[1].avatar_id = 400104;
 player_datas[2].avatar_id = 400105;

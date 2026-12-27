@@ -4,10 +4,10 @@ clearProject();
 // 龙之目玉(放铳家持有目玉) + 幻境传说(含有 庄家卡: 赠品) + 天命之战(各和牌家满天命牌) + 下克上(各和牌家不到1w点)
 // 四位最低分: -1792800
 
-player_datas[0].nickname = '电脑0';
-player_datas[1].nickname = '电脑1';
-player_datas[2].nickname = '电脑2';
-player_datas[3].nickname = '电脑3';
+player_datas[0].nickname = '一姬-契约';
+player_datas[1].nickname = '新年初诣';
+player_datas[2].nickname = '一姬当千';
+player_datas[3].nickname = '绮春歌';
 player_datas[0].avatar_id = 400102;
 player_datas[1].avatar_id = 400104;
 player_datas[2].avatar_id = 400105;

@@ -10,10 +10,10 @@ clearProject();
 // 大会战的规则是四赤, 有杠包牌, 无双倍役满
 // 因为雀魂天麻联动没有 池田华菜 和 加治木由美, 所以分别用 一姬 和 小鸟游雏田 代替
 
-player_datas[0].nickname = '一姬';
+player_datas[0].nickname = '池田华菜';
 player_datas[1].nickname = '天江衣';
 player_datas[2].nickname = '宫永咲';
-player_datas[3].nickname = '小鸟游雏田';
+player_datas[3].nickname = '加治木由美';
 player_datas[0].avatar_id = 400101;
 player_datas[1].avatar_id = 403601;
 player_datas[2].avatar_id = 403401;

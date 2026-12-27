@@ -3,8 +3,8 @@ clearProject();
 
 player_datas[0].nickname = '赤木茂-契约';
 player_datas[1].nickname = '鹫巢岩-契约';
-player_datas[2].nickname = '光暗对决';
-player_datas[3].nickname = '光暗对决';
+player_datas[2].nickname = '赤木茂-光暗对决';
+player_datas[3].nickname = '鹫巢岩-光暗对决';
 player_datas[0].avatar_id = 405002;
 player_datas[1].avatar_id = 405102;
 player_datas[2].avatar_id = 405003;

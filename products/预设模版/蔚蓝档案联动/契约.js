@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '砂狼白子-契约';
-player_datas[1].nickname = '小鸟游星野-契约';
-player_datas[2].nickname = '陆八魔爱露-契约';
-player_datas[3].nickname = '浅黄睦月-契约';
+player_datas[0].nickname = '砂狼白子';
+player_datas[1].nickname = '小鸟游星野';
+player_datas[2].nickname = '陆八魔爱露';
+player_datas[3].nickname = '浅黄睦月';
 player_datas[0].avatar_id = 408602;
 player_datas[1].avatar_id = 408702;
 player_datas[2].avatar_id = 408802;

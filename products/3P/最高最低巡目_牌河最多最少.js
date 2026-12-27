@@ -5,9 +5,9 @@ clearProject();
 
 // 关于牌河, 这里认为, 拔的北不算牌河里面的, 因为牌河的特征是不要的牌, 丢弃的牌, 而拔的北不属于
 
-player_datas[0].nickname = '电脑0';
-player_datas[1].nickname = '电脑1';
-player_datas[2].nickname = '电脑2';
+player_datas[0].nickname = '一姬-契约';
+player_datas[1].nickname = '一姬当千';
+player_datas[2].nickname = '绮春歌';
 player_datas[0].avatar_id = 400102;
 player_datas[1].avatar_id = 400105;
 player_datas[2].avatar_id = 400106;

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '百花缭乱';
-player_datas[1].nickname = '百花缭乱';
-player_datas[2].nickname = '百花缭乱';
-player_datas[3].nickname = '百花缭乱';
+player_datas[0].nickname = '蛇喰梦子';
+player_datas[1].nickname = '早乙女芽亚里';
+player_datas[2].nickname = '生志摩妄';
+player_datas[3].nickname = '桃喰绮罗莉';
 player_datas[0].avatar_id = 404003;
 player_datas[1].avatar_id = 404103;
 player_datas[2].avatar_id = 404203;

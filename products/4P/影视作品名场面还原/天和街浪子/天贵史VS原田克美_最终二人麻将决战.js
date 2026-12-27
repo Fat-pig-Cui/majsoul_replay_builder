@@ -4,10 +4,10 @@ clearProject();
 // 南北两家的作用是在 Stage B 的时候分别代表另外两家摸打牌, 这两家的起手是随机的, 没什么用
 // 点数变动的特例化实现放到最后的匿名立即执行函数中了, 通过修改 all_data 实现
 
-player_datas[0].nickname = 'A-37-契约';
-player_datas[1].nickname = 'A-37';
-player_datas[2].nickname = '袁枫-契约';
-player_datas[3].nickname = '袁枫';
+player_datas[0].nickname = '天贵史';
+player_datas[1].nickname = '天贵史-替身';
+player_datas[2].nickname = '原田克美';
+player_datas[3].nickname = '原田克美-替身';
 player_datas[0].avatar_id = 404502; // A-37-契约
 player_datas[1].avatar_id = 404501; // A-37
 player_datas[2].avatar_id = 408502; // 袁枫-契约

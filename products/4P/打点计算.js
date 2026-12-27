@@ -32,10 +32,10 @@ clearProject();
 // 第12局, 123m123p1123344s 荣和2s; 和 第13局, 123m123p1122334s 荣和4s
 // 一杯口, 三色同顺 (or 平和, 一杯口 or 平和, 一杯口, 三色同顺)
 
-player_datas[0].nickname = '电脑0';
-player_datas[1].nickname = '电脑1';
-player_datas[2].nickname = '电脑2';
-player_datas[3].nickname = '电脑3';
+player_datas[0].nickname = '一姬-契约';
+player_datas[1].nickname = '新年初诣';
+player_datas[2].nickname = '一姬当千';
+player_datas[3].nickname = '绮春歌';
 player_datas[0].avatar_id = 400102;
 player_datas[1].avatar_id = 400104;
 player_datas[2].avatar_id = 400105;

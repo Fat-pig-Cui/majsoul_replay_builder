@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '电脑0';
-player_datas[1].nickname = '电脑1';
-player_datas[2].nickname = '电脑2';
+player_datas[0].nickname = '一姬-契约';
+player_datas[1].nickname = '一姬当千';
+player_datas[2].nickname = '绮春歌';
 player_datas[0].avatar_id = 400102;
 player_datas[1].avatar_id = 400105;
 player_datas[2].avatar_id = 400106;

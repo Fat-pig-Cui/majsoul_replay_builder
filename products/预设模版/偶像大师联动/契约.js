@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '浅仓透-契约';
-player_datas[1].nickname = '樋口圆香-契约';
-player_datas[2].nickname = '福丸小糸-契约';
-player_datas[3].nickname = '市川雏菜-契约';
+player_datas[0].nickname = '浅仓透';
+player_datas[1].nickname = '樋口圆香';
+player_datas[2].nickname = '福丸小糸';
+player_datas[3].nickname = '市川雏菜';
 player_datas[0].avatar_id = 40010002;
 player_datas[1].avatar_id = 40010102;
 player_datas[2].avatar_id = 40010202;

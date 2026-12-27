@@ -4,9 +4,9 @@ clearProject();
 // 照姐铳松实玄倍满, 阿知贺篇第11集19min开始
 // 因为雀魂天麻联动没有 花田煌 和 松实玄, 所以分别用 岚星 和 伊芙 代替
 
-player_datas[0].nickname = '岚星';
+player_datas[0].nickname = '花田煌';
 player_datas[1].nickname = '园城寺怜';
-player_datas[2].nickname = '伊芙·克里斯特';
+player_datas[2].nickname = '松实玄';
 player_datas[3].nickname = '宫永照';
 player_datas[0].avatar_id = 407401;
 player_datas[1].avatar_id = 406501;

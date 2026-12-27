@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '绀碧之界';
-player_datas[1].nickname = '绀碧之界';
-player_datas[2].nickname = '绀碧之界';
-player_datas[3].nickname = '绀碧之界';
+player_datas[0].nickname = '桐人';
+player_datas[1].nickname = '亚丝娜';
+player_datas[2].nickname = '莉法';
+player_datas[3].nickname = '诗乃';
 player_datas[0].avatar_id = 40012203;
 player_datas[1].avatar_id = 40012303;
 player_datas[2].avatar_id = 40012403;

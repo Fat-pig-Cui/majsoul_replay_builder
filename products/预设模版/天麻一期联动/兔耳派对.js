@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '兔耳派对';
-player_datas[1].nickname = '兔耳派对';
-player_datas[2].nickname = '兔耳派对';
-player_datas[3].nickname = '兔耳派对';
+player_datas[0].nickname = '宫永咲';
+player_datas[1].nickname = '原村和';
+player_datas[2].nickname = '天江衣';
+player_datas[3].nickname = '宫永照';
 player_datas[0].avatar_id = 403404;
 player_datas[1].avatar_id = 403504;
 player_datas[2].avatar_id = 403604;

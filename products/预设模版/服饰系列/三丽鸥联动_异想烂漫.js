@@ -7,10 +7,10 @@ clearProject();
 // 大耳狗: 八木唯, 头像框-肉桂卷定位器
 // 美乐蒂: 相原舞, 牌背-萌主驾到
 
-player_datas[0].nickname = '异想烂漫';
-player_datas[1].nickname = '异想烂漫';
-player_datas[2].nickname = '异想烂漫';
-player_datas[3].nickname = '异想烂漫';
+player_datas[0].nickname = '相原舞';
+player_datas[1].nickname = '八木唯';
+player_datas[2].nickname = '泽尼娅';
+player_datas[3].nickname = '福姬';
 player_datas[0].avatar_id = 400507;
 player_datas[1].avatar_id = 400708;
 player_datas[2].avatar_id = 400906;
