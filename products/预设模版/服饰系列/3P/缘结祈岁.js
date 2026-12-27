@@ -9,9 +9,9 @@ clearProject();
 
 // 此外还有活动奖励: 桌布-沧溟水府
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
+player_datas[0].nickname = '缘结祈岁';
+player_datas[1].nickname = '缘结祈岁';
+player_datas[2].nickname = '缘结祈岁';
 player_datas[0].avatar_id = 403807;
 player_datas[1].avatar_id = 408304;
 player_datas[2].avatar_id = 409203;

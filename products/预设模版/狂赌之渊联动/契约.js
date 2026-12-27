@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 clearProject();
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '蛇喰梦子-契约';
+player_datas[1].nickname = '早乙女芽亚里-契约';
+player_datas[2].nickname = '生志摩妄-契约';
+player_datas[3].nickname = '桃喰绮罗莉-契约';
 player_datas[0].avatar_id = 404002;
 player_datas[1].avatar_id = 404102;
 player_datas[2].avatar_id = 404202;

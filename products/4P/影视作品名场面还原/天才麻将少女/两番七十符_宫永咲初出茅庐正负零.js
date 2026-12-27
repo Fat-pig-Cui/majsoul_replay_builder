@@ -5,10 +5,10 @@ clearProject();
 // 清澄高校内部友人场, 四赤东风战
 // 因为雀魂天麻联动没有 片冈优希 和 染谷真子, 所以分别用 五十岚阳菜 和 二之宫花 代替
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '五十岚阳菜';
+player_datas[1].nickname = '二之宫花';
+player_datas[2].nickname = '宫永咲';
+player_datas[3].nickname = '原村和';
 player_datas[0].avatar_id = 402001;
 player_datas[1].avatar_id = 401701;
 player_datas[2].avatar_id = 403401;

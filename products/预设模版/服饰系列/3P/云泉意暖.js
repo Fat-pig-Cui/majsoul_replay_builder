@@ -8,9 +8,9 @@ clearProject();
 // 桌布-熊猫观月
 // 牌背-萌滚滚
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
+player_datas[0].nickname = '云泉意暖';
+player_datas[1].nickname = '云泉意暖';
+player_datas[2].nickname = '云泉意暖';
 player_datas[0].avatar_id = 401406;
 player_datas[1].avatar_id = 402407;
 player_datas[2].avatar_id = 409403;

@@ -7,9 +7,9 @@ clearProject();
 // 头像框-窗外
 // 牌背-祥云兔
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
+player_datas[0].nickname = '绮春歌';
+player_datas[1].nickname = '绮春歌';
+player_datas[2].nickname = '绮春歌';
 player_datas[0].avatar_id = 400106;
 player_datas[1].avatar_id = 400905;
 player_datas[2].avatar_id = 401305;

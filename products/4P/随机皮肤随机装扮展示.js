@@ -6,10 +6,10 @@ clearProject();
 // 由于包含桌布, 牌背和牌面, 根据回放显示的算法, 没有在 detail_rule 中设置对应项的话, 最终会显示为东起玩家的数据
 // 其中部分头像框和称号在国际中文服无法加载, 在 main.js 中作为'黑名单'去掉了
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '东邪黄药师';
+player_datas[1].nickname = '南帝段智兴';
+player_datas[2].nickname = '西毒欧阳锋';
+player_datas[3].nickname = '北丐洪七公';
 
 setConfig({
     category: 1,

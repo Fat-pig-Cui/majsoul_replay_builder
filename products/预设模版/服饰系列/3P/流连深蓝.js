@@ -7,9 +7,9 @@ clearProject();
 // 桌布-仙境茶话会
 // 牌背-三月兔
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
+player_datas[0].nickname = '流连深蓝';
+player_datas[1].nickname = '流连深蓝';
+player_datas[2].nickname = '流连深蓝';
 player_datas[0].avatar_id = 409703;
 player_datas[1].avatar_id = 409803;
 player_datas[2].avatar_id = 409903;

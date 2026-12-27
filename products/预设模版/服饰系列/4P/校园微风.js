@@ -8,10 +8,10 @@ clearProject();
 // 立直音乐-势如破竹 (没加入views)
 // 对局音乐-漂浮霓虹 (没加入views)
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '校园微风';
+player_datas[1].nickname = '校园微风';
+player_datas[2].nickname = '校园微风';
+player_datas[3].nickname = '校园微风';
 player_datas[0].avatar_id = 400107;
 player_datas[1].avatar_id = 400807;
 player_datas[2].avatar_id = 400907;

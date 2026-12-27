@@ -8,10 +8,10 @@ clearProject();
 // 立直音乐-一触即发 (没加入views)
 // 牌背-天然呆幽灵
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '化妆舞会';
+player_datas[1].nickname = '化妆舞会';
+player_datas[2].nickname = '化妆舞会';
+player_datas[3].nickname = '化妆舞会';
 player_datas[0].avatar_id = 400203;
 player_datas[1].avatar_id = 400903;
 player_datas[2].avatar_id = 401103;

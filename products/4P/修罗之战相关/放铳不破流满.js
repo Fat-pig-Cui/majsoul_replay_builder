@@ -3,10 +3,10 @@ clearProject();
 
 // 雀魂流满的要求之一是不被吃碰杠, 而非鸣牌, 故放铳家仍然可以流满
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '一姬-契约';
+player_datas[1].nickname = '新年初诣';
+player_datas[2].nickname = '一姬当千';
+player_datas[3].nickname = '绮春歌';
 player_datas[0].avatar_id = 400102;
 player_datas[1].avatar_id = 400104;
 player_datas[2].avatar_id = 400105;

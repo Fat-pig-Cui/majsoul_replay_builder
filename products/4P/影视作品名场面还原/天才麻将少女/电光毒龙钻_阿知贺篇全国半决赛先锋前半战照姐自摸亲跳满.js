@@ -4,10 +4,10 @@ clearProject();
 // 照姐自摸亲跳满, 阿知贺篇第9集11min开始
 // 因为雀魂天麻联动没有 花田煌 和 松实玄, 所以分别用 岚星 和 伊芙 代替
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '宫永照';
+player_datas[1].nickname = '岚星';
+player_datas[2].nickname = '伊芙·克里斯特';
+player_datas[3].nickname = '园城寺怜';
 player_datas[0].avatar_id = 403701;
 player_datas[1].avatar_id = 407401;
 player_datas[2].avatar_id = 408301;

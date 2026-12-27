@@ -10,10 +10,10 @@ clearProject();
 // 桌布-预热开场
 // 牌背-喵呜TV
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '鸢尾花之夜';
+player_datas[1].nickname = '温存韶光';
+player_datas[2].nickname = '温存韶光';
+player_datas[3].nickname = '温存韶光';
 player_datas[0].avatar_id = 400207;
 player_datas[1].avatar_id = 400506;
 player_datas[2].avatar_id = 402705;

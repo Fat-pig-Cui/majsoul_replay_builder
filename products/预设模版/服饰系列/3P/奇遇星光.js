@@ -7,9 +7,9 @@ clearProject();
 // 和牌-天地无用
 // 立直-毒烟玉
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
+player_datas[0].nickname = '奇遇星光';
+player_datas[1].nickname = '奇遇星光';
+player_datas[2].nickname = '奇遇星光';
 player_datas[0].avatar_id = 404604;
 player_datas[1].avatar_id = 406605;
 player_datas[2].avatar_id = 408403;

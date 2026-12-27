@@ -4,9 +4,9 @@ clearProject();
 // 第一局亲家的最长菜名(15条49番), 第二局最高番数(14条64番)
 // 最后一局闲家的最长菜名(15条55番)
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
+player_datas[0].nickname = '一姬-契约';
+player_datas[1].nickname = '一姬当千';
+player_datas[2].nickname = '绮春歌';
 player_datas[0].avatar_id = 400102;
 player_datas[1].avatar_id = 400105;
 player_datas[2].avatar_id = 400106;

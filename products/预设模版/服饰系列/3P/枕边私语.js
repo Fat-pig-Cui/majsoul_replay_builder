@@ -6,9 +6,9 @@ clearProject();
 // 和牌-天罚
 // 立直-雷电环索
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
+player_datas[0].nickname = '枕边私语';
+player_datas[1].nickname = '枕边私语';
+player_datas[2].nickname = '枕边私语';
 player_datas[0].avatar_id = 402405;
 player_datas[1].avatar_id = 404404;
 player_datas[2].avatar_id = 405903;

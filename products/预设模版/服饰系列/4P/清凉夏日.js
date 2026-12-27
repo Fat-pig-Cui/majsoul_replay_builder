@@ -10,10 +10,10 @@ clearProject();
 // 桌布-冲鸭！
 // 牌背-浪花朵朵
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '清凉夏日';
+player_datas[1].nickname = '清凉夏日';
+player_datas[2].nickname = '清凉夏日';
+player_datas[3].nickname = '清凉夏日';
 player_datas[0].avatar_id = 400404;
 player_datas[1].avatar_id = 400904;
 player_datas[2].avatar_id = 401803;

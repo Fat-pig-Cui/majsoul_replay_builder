@@ -6,9 +6,9 @@ clearProject();
 // 和牌-烟花
 // 立直-鼠生威
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
+player_datas[0].nickname = '馥郁满室';
+player_datas[1].nickname = '馥郁满室';
+player_datas[2].nickname = '馥郁满室';
 player_datas[0].avatar_id = 401708;
 player_datas[1].avatar_id = 401804;
 player_datas[2].avatar_id = 406603;

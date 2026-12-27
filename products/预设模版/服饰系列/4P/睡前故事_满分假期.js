@@ -13,10 +13,10 @@ clearProject();
 // 和牌-无间契印
 // 立直-灵魂契约
 
-player_datas[0].nickname = '合成玩家0';
-player_datas[1].nickname = '合成玩家1';
-player_datas[2].nickname = '合成玩家2';
-player_datas[3].nickname = '合成玩家3';
+player_datas[0].nickname = '睡前故事';
+player_datas[1].nickname = '满分假期';
+player_datas[2].nickname = '睡前故事';
+player_datas[3].nickname = '满分假期';
 player_datas[0].avatar_id = 402103;
 player_datas[1].avatar_id = 402804;
 player_datas[2].avatar_id = 403203;
