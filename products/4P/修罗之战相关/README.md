@@ -40,5 +40,3 @@
 而不是玩家的最后和牌), 默认为中途和牌
 
 例子: `hupai([0, 2, 3], true);` 和 `hupai(1);`
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/4P/%E4%BF%AE%E7%BD%97%E4%B9%8B%E6%88%98%E7%9B%B8%E5%85%B3/README.md)

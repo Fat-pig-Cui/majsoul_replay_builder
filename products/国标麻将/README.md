@@ -4,7 +4,7 @@
 
 `_cuohu_points` 设置错和时向每家支付的基准点数，默认 10。`_cuohupeida: true` 启用错和陪打。`_scale_points` 设置点数倍率，默认 100。启用 `_guobiao_huapai: true` 后，用 `0m` 编码花牌，补花调用 `zimingpai('0m', 'babei')`。补花与人和的交互见核心说明的规则边界。
 
-下方为上游番种资料。牌例的实际番值与结算以当前离线输出为准。
+下方为国标番种资料。牌例的实际番值与结算以当前离线输出为准。
 
 ## 示例牌谱
 
@@ -286,5 +286,3 @@
 |              |        |
 | 花龙, 喜相逢, 连六  |   连六   | 123456m456p789s  |
 | 花龙, 喜相逢, 老少副 |  老少副   | 123789m456p789s  |
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E5%9B%BD%E6%A0%87%E9%BA%BB%E5%B0%86/README.md)

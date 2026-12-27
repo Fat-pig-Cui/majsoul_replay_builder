@@ -190,5 +190,3 @@
 第16局: 先四风连打, 再四杠流局, 再九种九牌, 再后四家立直, 最后亲家四暗杠听牌荒牌流局, 并有有三家流满
 
 22223444666888s, 暗杠2468s
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/4P/%E6%89%80%E6%9C%89%E6%8A%A5%E8%8F%9C%E5%90%8D%E5%90%88%E9%9B%86/README.md)

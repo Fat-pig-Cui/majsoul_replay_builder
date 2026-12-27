@@ -14,5 +14,3 @@
 
 - [demo01](demo01.js) 荣和
 - [demo02](demo02.js) 自摸
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E8%87%AA%E5%88%B6%E6%A8%A1%E5%BC%8F/%E5%BC%80%E7%AB%8B%E7%9B%B4/README.md)

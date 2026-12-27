@@ -11,5 +11,3 @@
 - [万物生长](万物生长.js)
 - [天地创造](天地创造.js)
 - [早期一些测试样例](早期一些测试样例.js)
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E4%BD%9C%E5%BC%8A%E7%89%8C%E5%9E%8B/README.md)

@@ -87,5 +87,3 @@
 |  四暗刻单骑  |              |
 | 国士无双十三面 |              |
 |   大四喜   |              |
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E4%BD%9C%E5%BC%8A%E7%89%8C%E5%9E%8B/%E7%BA%AF%E4%BA%AB%E7%89%88%E6%8A%A5%E8%8F%9C%E5%90%8D/README.md)

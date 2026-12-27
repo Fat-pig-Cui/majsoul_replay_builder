@@ -38,5 +38,3 @@
 |    |      |      |          |          |      |                   |
 | 7  |  自摸  |  有   |    否     |    是     |  无   | 一般多家包牌自摸, 其他家均摊本场 |
 | 8  |  自摸  |  有   |    否     |    否     |  无   |  复合包牌自摸, 其他家均摊本场  |
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/4P/%E5%8C%85%E7%89%8C%E4%B8%8E%E5%8C%85%E6%9D%A0%E7%9A%84%E6%9C%AC%E5%9C%BA%E5%88%92%E5%88%86/README.md)

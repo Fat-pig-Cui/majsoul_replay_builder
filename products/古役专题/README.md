@@ -85,5 +85,3 @@
 |  百万石  |   百万    | 1000000石 |
 |  金门桥  |    桥    |   金门顺    |
 | 东北新干线 |   新干线   |  东北一气通贯  |
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E5%8F%A4%E5%BD%B9%E4%B8%93%E9%A2%98/README.md)

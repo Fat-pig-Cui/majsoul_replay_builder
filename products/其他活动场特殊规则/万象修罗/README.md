@@ -30,5 +30,3 @@
 - [demo01](demo01.js)
 - [伪七倍役满](伪七倍役满.js)
 - [国士无双十三面枪暗杠](国士无双十三面枪暗杠.js)
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E5%85%B6%E4%BB%96%E6%B4%BB%E5%8A%A8%E5%9C%BA%E7%89%B9%E6%AE%8A%E8%A7%84%E5%88%99/%E4%B8%87%E8%B1%A1%E4%BF%AE%E7%BD%97/README.md)

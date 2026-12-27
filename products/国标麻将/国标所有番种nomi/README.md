@@ -2,8 +2,6 @@
 
 这些牌例启用 `_guobiao_no_8fanfu: true` 和 `_guobiao_lianzhuang: true`。表中番种用于定位原牌例，结算结果以当前构造器生成的动作数据为准。
 
-承自 GrandDawn 与 Fat-pig-Cui 的上游项目文档，按 MIT 发布。 [原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E5%9B%BD%E6%A0%87%E9%BA%BB%E5%B0%86/%E5%9B%BD%E6%A0%87%E6%89%80%E6%9C%89%E7%95%AA%E7%A7%8Dnomi/README.md) · [许可](../../../LICENSE)
-
 ## [1_88到32番](1_88到32番.js)
 
 | 集合局序 | 牌例主题 |

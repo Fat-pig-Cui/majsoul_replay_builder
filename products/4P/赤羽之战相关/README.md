@@ -205,5 +205,3 @@
 这样的话, 算上底和, 最高番数是 天和, 清七对, 根3, 如`22223333444455p`, 13番
 
 不考虑天地和的话, 最高番数是 花天月地清十八罗汉, 如 `55p 22222p33333p77777p88888p`, 11番
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/4P/%E8%B5%A4%E7%BE%BD%E4%B9%8B%E6%88%98%E7%9B%B8%E5%85%B3/README.md)

@@ -1,8 +1,6 @@
 # 自然役满合集逐局索引
 
-10 份脚本共 99 局。目录中的倍数按各脚本的默认规则标记。组合表中的符号和缩写沿用上游。
-
-承自 GrandDawn 与 Fat-pig-Cui 的上游项目文档，按 MIT 发布。 [原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/4P/%E6%89%80%E6%9C%89%E5%BD%B9%E6%BB%A1%E5%90%88%E9%9B%86/README.md) · [许可](../../../LICENSE)
+10 份脚本共 99 局。目录中的倍数按各脚本的默认规则标记。组合表中的符号和缩写沿用原说明。
 
 |   原名称   | 缩写名称 |
 |:---:|:---:|

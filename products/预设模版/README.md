@@ -2,8 +2,6 @@
 
 按主题选取脚本，使用 `player_datas[seat]` 的角色和装扮字段调整预设。
 
-承自 GrandDawn 与 Fat-pig-Cui 的上游项目文档，按 MIT 发布。 [原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E9%A2%84%E8%AE%BE%E6%A8%A1%E7%89%88/README.md) · [许可](../../LICENSE)
-
 ## 目录
 
 ### 东南西北四贵人

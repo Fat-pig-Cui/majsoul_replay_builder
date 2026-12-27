@@ -9,5 +9,3 @@
 - [照姐铳倍满_阿知贺篇全国半决赛先锋后半战最后一局](照姐铳倍满_阿知贺篇全国半决赛先锋后半战最后一局.js)
 - [电光毒龙钻_阿知贺篇全国半决赛先锋前半战照姐自摸亲跳满](电光毒龙钻_阿知贺篇全国半决赛先锋前半战照姐自摸亲跳满.js)
 - [宫永咲vs天江衣_预选团体赛决赛大将后半战四局](宫永咲vs天江衣_预选团体赛决赛大将后半战四局.js)
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/4P/%E5%BD%B1%E8%A7%86%E4%BD%9C%E5%93%81%E5%90%8D%E5%9C%BA%E9%9D%A2%E8%BF%98%E5%8E%9F/%E5%A4%A9%E6%89%8D%E9%BA%BB%E5%B0%86%E5%B0%91%E5%A5%B3/README.md)

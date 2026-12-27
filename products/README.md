@@ -1,6 +1,6 @@
 # 成品牌谱
 
-原仓库 `products/` 中收录的成品按上游目录和文件名组织。五个来自上游独立 `examples/` 目录的入门脚本归在这里的 `examples/` 下。脚本使用合成座位名，来源逐项登记在 [manifest.json](manifest.json)。 [来源声明](NOTICE) · [MIT 许可证](LICENSE)
+这里的成品主要取自原 [majsoul-replay-editor](https://github.com/Fat-pig-Cui/majsoul-replay-editor) 仓库，原仓库 `products/` 下的内容由 Fat-pig-Cui 编写。目录按原样组织。来源逐项登记在 [manifest.json](manifest.json)。 [来源声明](NOTICE) · [MIT 许可证](LICENSE)
 
 | 目录 | 内容 |
 | :---: | :---: |
@@ -10,7 +10,6 @@
 | `国标麻将/`、`古役专题/` | 国标番种牌例与古役专题 |
 | `预设模版/` | 装扮预设 |
 | `作弊牌型/` | 极端牌型及报菜名模板，部分场景的牌张数量超出常规限制 |
-| `examples/` | 上游入门脚本与基准输入 |
 
 ## 牌例说明和索引
 
@@ -28,7 +27,6 @@
 - [天才麻将少女](4P/影视作品名场面还原/天才麻将少女/README.md)
 - [所有报菜名合集](4P/所有报菜名合集/README.md)
 - [赤羽之战相关](4P/赤羽之战相关/README.md)
-- [五份入门牌谱](examples/README.md)，包括有三局的[三麻示例](examples/2.js)
 - [作弊牌型](作弊牌型/README.md)
 - [纯享版报菜名](作弊牌型/纯享版报菜名/README.md)
 - [古役专题](古役专题/README.md)

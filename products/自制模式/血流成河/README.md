@@ -16,5 +16,3 @@
 
 - [demo01](demo01.js) 立直麻将
 - [demo02](demo02.js) 赤羽之战
-
-源自 GrandDawn 与 Fat-pig-Cui 的上游中文文档，按 MIT 发布。 [上游原文](https://github.com/Fat-pig-Cui/majsoul-replay-editor/blob/main/products/%E8%87%AA%E5%88%B6%E6%A8%A1%E5%BC%8F/%E8%A1%80%E6%B5%81%E6%88%90%E6%B2%B3/README.md)
