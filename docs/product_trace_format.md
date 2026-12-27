@@ -128,7 +128,7 @@ node tools/product_trace.mjs --scenes
 
 ## 意图层场景 `products/scenes/*.scene.json`
 
-场景文件包一层元数据，因为编译器的场景格式不接受额外字段。
+场景文件包一层元数据，用于保存 `source`、`compare` 等场景格式之外的字段。编译器的场景格式本身已支持 `intent`、`title`、`description` 和 `display`（需 `synthetic` 或 `display` 模式），但 `source`、`compare`、`known_divergence` 仍需外层包装。
 
 | 字段 | 含义 |
 | :---: | :---: |
