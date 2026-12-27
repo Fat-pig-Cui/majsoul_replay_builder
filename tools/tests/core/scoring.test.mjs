@@ -459,3 +459,15 @@ test('川麻龙七对用四张相同牌组成两对并扣除该根', () => {
     assert.equal(points[1012], 4);
     assert.equal(points[1000], undefined);
 });
+
+test('禁用役满复合不改写包牌责任，大三元仍由责任者承担役满', () => {
+    scoresAt({rules: {no_composite_yakuman: true}, hand: '789p44s', selfDraw: true});
+    state.fulu[1] = [
+        {type: 1, tile: ['5z', '5z', '5z'], from: 0},
+        {type: 1, tile: ['6z', '6z', '6z'], from: 3},
+        {type: 1, tile: ['7z', '7z', '7z'], from: 2},
+    ];
+    const win = huleOnePlayer(1);
+    assert.deepEqual(win.baopai_seats, [2]);
+    assert.deepEqual(state.delta_scores, [0, 32000, -32000, 0]);
+});

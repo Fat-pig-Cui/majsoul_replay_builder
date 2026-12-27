@@ -268,3 +268,42 @@ test('ledger records riichi, tsumo, kyotaku, noten and deposits and checks conse
     assert.equal(anye.ledger.end_sticks, 3);
     assert.equal(anye.ledger.conserved, true);
 });
+
+test('multi-round candidates fall back when later verification fails', () => {
+    const targetM = {shape: 'pure_nine_gates', suit: 'm', seat: 1, riichi_turn: 6, win_turn: 7, winning_tile: '5m'};
+    const targetP = {shape: 'pure_nine_gates', suit: 'p', seat: 1, riichi_turn: 6, win_turn: 7, winning_tile: '5p'};
+    const scene = {
+        version: 1, seed: 45, strategy: 'shape',
+        initial: {chang: 0, ju: 0, ben: 0, riichi_sticks: 0, scores: Array(4).fill(25000)},
+        rounds: [{hands: ['', '', '', ''], target_candidates: [targetM, targetP],
+            assertions: {winner: 1, zimo: true, fans: [{name: '纯正九莲宝灯'}], winning_tile: '5p'}}],
+    };
+    const compiled = compileScene(scene);
+    const win = compiled.replay.data.data.actions.at(-1).result.data.hules[0];
+    assert.equal(win.hu_tile, '5p');
+    assert.equal(compiled.plan.rounds[0].terminal.winning_tile, '5p');
+    assert.throws(() => compileScene({...scene, rounds: [{...scene.rounds[0], target_candidates: [
+        targetM, {...targetM, suit: 's', winning_tile: '5s'}]}]}),
+    error => error.code === 'unsatisfied' && error.path === '$.rounds[0].target_candidates');
+});
+
+test('strict mode metadata and display fields are gated by mode capabilities', () => {
+    const base = nineGates();
+    assert.throws(() => planScene({...base, intent: '测试'}), error => error.code === 'schema' && error.path === '$.intent');
+    assert.equal(planScene({...base, mode: 'synthetic', intent: '测试', title: '标题'}).state.phase, 'finished');
+    assert.throws(() => planScene({...base, mode: 'synthetic', display: {}}), error => error.code === 'schema' && error.path === '$.display');
+    assert.doesNotThrow(() => planScene({...base, mode: 'display', intent: '测试', display: {scale: 1}}));
+    assert.throws(() => planScene({...base, mode: 'unknown'}), error => error.code === 'schema' && error.path === '$.mode');
+});
+
+test('result assertions select the hule matching winner in multi-ron scenes', () => {
+    const hands = ['3m 123p 456p 789s 11z 55z', '24m 345p 678p 345s 66s', '45m 234p 567p 234s 88s', '24m 234p 678p 678s 55s'];
+    const scene = {
+        version: 1, seed: 3, hands,
+        actions: [{op: 'discard', tile: '3m'}, {op: 'win', seats: [1, 2]}],
+        assertions: {winner: 1, zimo: false, han: 1, fu: 40},
+    };
+    assert.doesNotThrow(() => compileScene(scene));
+    assert.throws(() => compileScene({...scene, assertions: {winner: 3, zimo: false, han: 1}}),
+        error => error.code === 'assertion' && error.path === '$.assertions.winner');
+});

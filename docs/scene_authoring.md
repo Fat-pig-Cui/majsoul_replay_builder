@@ -31,6 +31,7 @@ node tools/compile_scene.mjs tests/fixtures/synthetic_nine_gates_scene.json --in
 | `target_candidates` | 1–16 个目标，按顺序尝试，使用第一个通过全部断言及回读的候选。 |
 | `after_target` | 与 `target` 同时使用：目标在立直切牌后停止自动和牌，改为执行这些动作，由它们决定终局。此时 `target` 不得指定 `win_turn`、`winning_tile`。 |
 | `strategy` | `tsumogiri` 默认摸切，`shape` 优先舍掉孤张并保留赤牌和相邻牌，`defense` 优先舍现物。可为四家分别指定策略，如 `["shape","tsumogiri","defense","shape"]`。 |
+| `mode` | 构造模式，默认 `strict`。`synthetic` 允许附加 `intent`、`title`、`description` 元数据；`display` 还可附加 `display` 展示对象。三种模式共用 `tools/lib/scene_modes.mjs` 的能力描述。 |
 | `assertions` | 可组合检查规划层结果（`winner`、`zimo`、`riichi_turn`、`win_turn`、`ippatsu`、`winning_tile`、`fan_ids`）与核心结果断言（番符、宝牌、点数、手牌、听牌、副露、振听、包牌、结算），见“目标断言与结果核对”。 |
 
 每种花色使用一张赤五和三张普通五。编译器先扣除全部显式起手牌、摸牌约束和固定牌山牌，再填充未指定的位置。回读时独立检查完整 136 张牌和每个摸切动作。失败不会创建牌谱文件。
@@ -70,7 +71,7 @@ node tools/compile_scene.mjs tests/fixtures/synthetic_nine_gates_scene.json --in
 | `dingque` | 定缺，仅在小局开始且未切牌前使用；`gaps` 为四家花色字符串。 |
 | `exhaustive` | 继续摸切直到活牌用尽，再记录荒牌流局。 |
 
-普通摸切可附上 `seat` 来检查轮转顺序。立直要求门清、听牌和足够的剩余牌。已立直座位的自动切牌为摸切。场景入口支持单局与多局（`rounds`）。活动场只声明式接入上述暗夜、换三张和定缺动作；其余活动场规则（如占星、龙之目玉座位指定、咏唱、天命等）仍使用 JavaScript 构造接口，不在此入口伪造结果。三麻当前主要支持纯 `actions` 场景；逆向模板按 `players` 通用处理，但未做三麻模板专项验收。
+普通摸切可附上 `seat` 来检查轮转顺序。立直要求门清、听牌和足够的剩余牌。已立直座位的自动切牌为摸切。场景入口支持单局与多局（`rounds`）。活动场只声明式接入上述暗夜、换三张和定缺动作；占星之战声明式校验牌山剩余三张及以下禁止开杠；其余活动场规则（如龙之目玉座位指定、咏唱、天命等）仍使用 JavaScript 构造接口，不在此入口伪造结果。三麻当前主要支持纯 `actions` 场景；逆向模板按 `players` 通用处理，但未做三麻模板专项验收。
 
 ## 过程约束
 
@@ -107,11 +108,11 @@ node tools/compile_scene.mjs tests/fixtures/synthetic_nine_gates_scene.json --in
 
 跨局点数、本场、供托和亲家由离线核心自动继承：编译器逐局规划，每局结束后向核心追加一个探针局并读取核心推进后的下一局局头（`RecordNewRound` 的 `chang`、`ju`、`ben`、`liqibang`、`scores`），作为下一局规划与回读核验的起始状态，不自行重算结算。每局可用 `expect` 显式断言该局起始状态（`chang`、`ju`、`ben`、`riichi_sticks`、`scores`），与核心推导值不一致时报 `assertion` 并给出推导值。多局场景必须通过 `compileScene`（`compile_scene.mjs`）编译，`planScene` 会报 `schema` 错误提示。
 
-每局分别核验动作回读、结果断言与结算账本；失败诊断的 `path`/`source` 带 `$.rounds[k]` 前缀。`final` 与核心 `gameEnd` 排序核对。多局场景中的 `target_candidates` 只在规划阶段选择第一个可规划的候选，结果断言失败时不回退。核心本身不自动判定终局（如飞人/全庄结束），局数由 `rounds` 长度决定。
+每局分别核验动作回读、结果断言与结算账本；失败诊断的 `path`/`source` 带 `$.rounds[k]` 前缀。`final` 与核心 `gameEnd` 排序核对。多局场景中的 `target_candidates` 会按顺序尝试候选，规划、探针推进或最终回读/断言失败时都会继续回退到下一个候选；全部失败时报 `unsatisfied`。核心本身不自动判定终局（如飞人/全庄结束），局数由 `rounds` 长度决定。
 
 ## 目标断言与结果核对
 
-`assertions` 中以下键由规划器直接核对：`winner`、`zimo`、`riichi_turn`、`win_turn`、`ippatsu`、`winning_tile`、`fan_ids`。其余键在离线核心回读后基于核心输出核对（默认针对主和牌者 `hules[0]`；多人和牌时其余和牌者可用 `delta_scores` 等整局字段核对），失败报 `assertion`：
+`assertions` 中以下键由规划器直接核对：`winner`、`zimo`、`riichi_turn`、`win_turn`、`ippatsu`、`winning_tile`、`fan_ids`。其余键在离线核心回读后基于核心输出核对（默认针对主和牌者 `hules[0]`；指定 `winner` 时改为选中该座位的和牌结果；多人和牌时其余和牌者也可用 `delta_scores` 等整局字段核对），失败报 `assertion`：
 
 | 字段 | 核对来源 |
 | :---: | :---: |
@@ -135,7 +136,7 @@ node tools/compile_scene.mjs tests/fixtures/synthetic_nine_gates_scene.json --in
 
 - 每局条目 `{from, to, reason, amount}`：`from`/`to` 为座位，`-1` 表示牌桌。`reason` 为 `riichi`（立直棒）、`anpai`（暗牌费）、`unveil`（开牌/锁定费）、`ron`、`tsumo`、`bao`（包牌）、`honba`（本场）、`kyotaku`（供托领取）、`noten`（流局罚符）、`nagashi`（流局满贯）。
 - 校验：账本各座位净额与核心 `delta_scores` 一致；局初点数加账本余额等于核心结算后点数；点数加供托池（每根 1000）在局初与局末守恒；核心终局探针点数与供托与账本一致；流局罚符按 `get_fafu` 规则（`noting_fafu_1/2/3` 可覆盖）逐对生成。
-- 包牌：账本目前支持单家和牌荣和且包牌家不是放铳家（`bao` 为包牌家支付，`ron` 为放铳家支付余额）；其他包牌结构（包牌自摸、包牌家同时放铳、多人和牌含包牌）会明确报 `ledger` 错误，不伪造分摊。
+- 包牌：账本支持包牌自摸、包牌荣和、包牌家同时放铳、多人和牌含包牌、多包牌、包杠、龙之目玉倍率、天命与下克上倍率、三麻无自摸损（`_no_zimosun`）以及本场分摊；`bao` 为包牌责任者支付，`ron` 为放铳家支付余额，`tsumo` 按各座位实际负担逐笔记录。
 - 流局满贯：按核心 `RecordNoTile.scores` 逐满贯家展开为 `nagashi` 条目；三麻 `_no_zimosun` 时只做净额核对。
 - 未建模的活动场结算（如川麻查大叫、花猪）会在净额核对阶段报 `ledger` 不一致。
 
@@ -164,9 +165,9 @@ node tools/query_scene.mjs score tests/fixtures/synthetic_mixed_target_scene.jso
 node tools/query_scene.mjs inspect tests/fixtures/synthetic_nine_gates_scene.json
 ~~~
 
-- `legal_actions` 按 `allow_partial` 规划场景，返回当前座位、阶段和候选动作。摸牌阶段列出摸牌、其他座位对上一张舍牌的吃、碰、明杠和荣和；切牌阶段列出切牌、立直切牌、暗杠、加杠、三麻拔北、自摸和九种九牌。立直、自摸和荣和按核心 `calcHupai` 的和牌形筛选，不检查役种、振听和食替，需要再用 `score` 核定。
+- `legal_actions` 按 `allow_partial` 规划场景，返回当前座位、阶段和候选动作。摸牌阶段列出摸牌、其他座位对上一张舍牌的吃、碰、明杠和荣和；切牌阶段列出切牌、立直切牌、暗杠、加杠、三麻拔北、自摸和九种九牌。立直、自摸和荣和按核心 `calcHupai` 的和牌形筛选；查询工具会用离线核心实际编译候选来过滤无役、振听等无效和牌，并按食替规则排除吃/碰后被鸣牌及同顺子另一端牌的切牌候选。占星之战牌山剩余三张及以下时不列出开杠候选。
 - `waits` 对 13 张（或 3n+1 张）手牌返回听牌，对 14 张手牌返回每种能听牌的切法。与核心 `calcTingpai` 一样排除第五张虚听。
-- `shanten` 返回 -1（和了）、0（听牌）或 1（一向听，附有效进张）。两向听及以上返回 `null`，不做估算。
+- `shanten` 返回完整向听数：-1（和了）、0（听牌）及一向听以上各档；13 张手牌在一向听时附有效进张，14 张手牌返回切一张后的最优向听数。标准形、七对子和国士形取最小向听数。
 - `score` 编译场景并返回各和牌者的番种、符、点数，以及场况分数变化。
 - `inspect` 与 `compile_scene.mjs --inspect` 相同。
 

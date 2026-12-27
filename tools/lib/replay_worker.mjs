@@ -52,6 +52,9 @@ const takeProbe = () => {
             try { return probeCalcTingpai(seat).map(item => item.tile); }
             catch { return []; }
         }),
+        // 包牌明细与龙之目玉倍率供结算账本核对包牌/活动场结构。
+        baopai: seats.map(seat => (coreData.baopai?.[seat] ?? []).map(item => ({seat: item.seat, val: item.val}))),
+        muyu_times: seats.map(seat => coreData.muyu?.times?.[seat] ?? 1),
     });
 };
 let probeCoreData;

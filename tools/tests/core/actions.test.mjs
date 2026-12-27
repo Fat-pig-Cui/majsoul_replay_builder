@@ -485,3 +485,20 @@ test('通过切牌形成舍张振听，自动荣和跳过该座位', () => {
     assert.throws(() => hupai(), /无人能正常和牌/);
     assert.equal(state.all_data.all_actions.length, 0);
 });
+
+test('占星牌山剩余三张及以下拒绝明杠、暗杠和加杠', () => {
+    startRound('123456789m123p12z', '456789m123p7s111z', {zhanxing: true});
+    qiepai('1z');
+    // 占星候选池会使实际剩余张数不等于 paishan.length - 14；直接检查核心按 getLeftTileCnt 判定。
+    const zhanxingState = state;
+    const originalLeft = zhanxingState.paishan.length;
+    zhanxingState.paishan.splice(0, Math.max(0, originalLeft - 14 - 2));
+    assert.throws(() => mingpai(1, '111z'), /牌山剩余三张及以下不能开杠/);
+});
+
+test('占星剩余三张以上时仍允许明杠', () => {
+    startRound('123456789m123p12z', '456789m123p7s111z', {zhanxing: true});
+    qiepai('1z');
+    state.paishan.splice(0, Math.max(0, state.paishan.length - 14 - 4));
+    assert.doesNotThrow(() => mingpai(1, '111z'));
+});

@@ -12,7 +12,7 @@ import {
 import {
     get_field_spell_mode, is_beishuizhizhan, is_baopaishuangren, is_guyi, is_hunzhiyiji, is_qingtianjing, is_renhumanguan, is_sigangbaopai,
     is_sixifuhe, is_tiandichuangzao, is_wanwushengzhang, is_wanxiangxiuluo, is_xuezhandaodi, is_yifanjieguyi,
-    is_yongchang, no_composite_yakuman, no_lianfengsifu, no_normalbaopai, no_shiduan, no_wyakuman, no_yifa
+    is_yongchang, no_lianfengsifu, no_normalbaopai, no_shiduan, no_wyakuman, no_yifa
 } from "./misc";
 import {calcSudian, calcSudianChuanma, calcSudianGuobiao} from "./utils";
 import {cmp, errRoundInfo, isHuazhu, simplify} from "./base_utils";
@@ -504,7 +504,7 @@ export const calcFan = (seat: Seat, zimo: boolean, fangchong?: Seat): CalcFanRet
 
         const dasixi = kezi['1z'] >= 1 && kezi['2z'] >= 1 && kezi['3z'] >= 1 && kezi['4z'] >= 1;
         if (dasixi) {
-            if (!is_xuezhandaodi() && !is_wanxiangxiuluo() && !no_normalbaopai() && !no_composite_yakuman()) {
+            if (!is_xuezhandaodi() && !is_wanxiangxiuluo() && !no_normalbaopai()) {
                 let fulu_sixi = 0;
                 for (const f of fulu[seat]) {
                     const type = f.type;
@@ -552,7 +552,7 @@ export const calcFan = (seat: Seat, zimo: boolean, fangchong?: Seat): CalcFanRet
             ans.fans.push({val: !is_qingtianjing() ? 1 : 13, id: 38}); // 四暗刻
 
         if (kezi['5z'] >= 1 && kezi['6z'] >= 1 && kezi['7z'] >= 1) {
-            if (!is_xuezhandaodi() && !is_wanxiangxiuluo() && !no_normalbaopai() && !no_composite_yakuman()) {
+            if (!is_xuezhandaodi() && !is_wanxiangxiuluo() && !no_normalbaopai()) {
                 let fulu_sanyuan = 0;
                 for (const f of fulu[seat]) {
                     const type = f.type;
@@ -581,7 +581,7 @@ export const calcFan = (seat: Seat, zimo: boolean, fangchong?: Seat): CalcFanRet
             ans.fans.push({val: !is_qingtianjing() ? 1 : 13, id: 43}); // 小四喜
 
         if (gangzi_num === 4) {
-            if (!is_xuezhandaodi() && !is_wanxiangxiuluo() && !no_composite_yakuman() && is_sigangbaopai())
+            if (!is_xuezhandaodi() && !is_wanxiangxiuluo() && is_sigangbaopai())
                 if (sigang_bao[seat]) {
                     let fulu_gangzi = 0;
                     for (const f of fulu[seat])

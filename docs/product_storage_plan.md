@@ -34,7 +34,7 @@
   - 未完成：`intent`（示范要点）需要人工撰写，当前全部为 `null`；`tags` 暂用上游目录名。
 - [ ] 为可表达的成品起草意图层 `*.scene.json`，并验证其编译结果与原 trace 一致。部分完成：
   - `products/scenes/4p_sanjia_liuman.scene.json`（`4P/三家流满.js`）逐行一致。原先场景编译器把活牌山上限写成 70 张（应为 69），已修正。
-  - 其余成品多为多局、三麻、活动场、多人和牌或依赖 `randomPaishan` 编码，当前场景格式只支持四麻单局，暂不可表达。场景格式也不接受 `intent` 字段，因此场景文件外包一层元数据。
+  - 其余成品多为多局、三麻、活动场、多人和牌或依赖 `randomPaishan` 编码，当前仅完成其中一份；场景格式已支持三麻、多局（`rounds`）、多人和牌与主要活动场动作，其余成品可按需继续补充。场景格式也不接受 `intent` 字段，因此场景文件外包一层元数据。
 - [x] CI 一致性检查：`tools/tests/product_trace.test.mjs` 检查索引与清单逐项对应、抽样 6 份重新生成比对 SHA-256、意图层场景比对。全量检查用 `node tools/product_trace.mjs --check --full`（约 7 秒）。
 - [x] 文档化调试闭环。见 [product_trace_format.md](product_trace_format.md#调试闭环)。
 

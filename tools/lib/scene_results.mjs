@@ -66,8 +66,12 @@ export function checkResultAssertions(plan, rawRecords, probe) {
     const records = normalizeRecords(rawRecords);
     const terminal = terminalOf(records);
     const hules = terminal.name === 'RecordHule' ? terminal.data.hules ?? [] : [];
-    const primary = hules[0];
-    const needWin = () => requireAssert(primary, '$.assertions', '该断言需要和牌结果', ['当前终局: ' + terminal.name]);
+    const primary = assertions.winner === undefined ? hules[0]
+        : hules.find(hule => hule.seat === assertions.winner) ?? hules[0];
+    const primarySelected = assertions.winner === undefined || hules.some(hule => hule.seat === assertions.winner);
+    const needWin = () => requireAssert(primary && primarySelected, '$.assertions',
+        primarySelected ? '该断言需要和牌结果' : '断言指定的和牌座位不在核心和牌结果中',
+        [primarySelected ? '当前终局: ' + terminal.name : '核心和牌座位: ' + hules.map(hule => hule.seat).join(', ')]);
 
     if (assertions.fans !== undefined || assertions.fans_exact !== undefined) {
         needWin();
@@ -207,6 +211,66 @@ function notenFafu(rules, tingCount, noTingCount) {
     return 0;
 }
 
+const YIMAN_SUDIAN = 8000;
+
+// 与核心 hule_one_player.ts 的 calcPoint 保持一致，供包牌与非包牌部分拆分。
+function calcPointLike(c_sudian, {qinjia, players, noZimosun, extraTimes}) {
+    const qieshang = point => Math.ceil(point / 100) * 100;
+    let rong, sum, zimo_qin, zimo_xian;
+    if (qinjia) {
+        rong = 6 * c_sudian;
+        sum = 6 * c_sudian;
+        zimo_qin = 2 * c_sudian;
+        zimo_xian = 2 * c_sudian;
+        if (noZimosun && players === 3) {
+            const base = qieshang(2 * c_sudian);
+            const extra = base / (players - 1);
+            zimo_qin = base;
+            zimo_xian = base + extra;
+            sum = (players - 1) * zimo_xian;
+        } else if (noZimosun)
+            zimo_xian = 6 / (players - 1) * c_sudian;
+        else
+            sum = 2 * (players - 1) * c_sudian;
+    } else {
+        rong = 4 * c_sudian;
+        sum = 4 * c_sudian;
+        zimo_qin = 2 * c_sudian;
+        zimo_xian = c_sudian;
+        if (noZimosun && players === 3) {
+            const qin_base = qieshang(2 * c_sudian);
+            const xian_base = qieshang(c_sudian);
+            const extra = xian_base / (players - 1);
+            zimo_qin = qin_base + extra;
+            zimo_xian = xian_base + extra;
+            sum = zimo_qin + (players - 2) * zimo_xian;
+        } else if (noZimosun) {
+            zimo_qin = (players + 2) / (players - 1) * c_sudian;
+            zimo_xian = 3 / (players - 1) * c_sudian;
+        } else
+            sum = players * c_sudian;
+    }
+    const ret = [rong, sum, zimo_qin, zimo_xian];
+    for (let index = 0; index < ret.length; index++)
+        ret[index] = qieshang(ret[index]) * extraTimes;
+    ret[1] = qinjia ? (players - 1) * ret[3] : ret[2] + (players - 2) * ret[3];
+    return ret;
+}
+
+// 包杠在开杠后的岭上摸牌和牌时生效；切牌会清除包杠状态。
+function detectBaogangSeat(plan, rules) {
+    if (!rules._baogang) return undefined;
+    let baogang;
+    for (const step of plan.state.history ?? []) {
+        if (step.op === 'open_kan') baogang = step.from;
+        else if (step.op === 'discard' || step.op === 'win' || step.op === 'abort' || step.op === 'exhaustive') {
+            if (step.op === 'win') break;
+            baogang = undefined;
+        }
+    }
+    return baogang;
+}
+
 /**
  * 独立结算账本：逐局记录点数收支（立直棒、和牌、本场、供托、流局罚符、包牌），
  * 校验点数守恒，并与核心牌谱记录的 old_scores / delta_scores / scores 及终局探针逐项一致。
@@ -262,12 +326,15 @@ export function verifyRoundLedger(plan, rawRecords, probe, rules = {}) {
         let discarder;
         for (const record of records.slice(0, -1))
             if (['RecordDiscardTile', 'RecordRevealTile', 'RecordAnGangAddGang'].includes(record.name)) discarder = record.data.seat;
+        const probeBaopai = probe?.baopai ?? [];
+        const muyuTimes = probe?.muyu_times ?? Array(players).fill(1);
+        const baogangSeat = detectBaogangSeat(plan, rules);
+        const noZimosun = players === 3 && Boolean(rules._no_zimosun);
         for (const [huleIndex, hule] of hules.entries()) {
             const winner = hule.seat;
             const zimo = Boolean(hule.zimo);
-            const hand = zimo ? hule.point_sum : hule.point_rong;
-            const pao = hule.baopai_seats ?? [];
-            const honbaTotal = huleIndex === 0 ? 100 * ben * benTimes * (players - 1) : 0;
+            const pao = probeBaopai[winner]?.length ? probeBaopai[winner] : (hule.baopai_seats ?? []).map(seat => ({seat, val: 1}));
+            const honbaUnit = huleIndex === 0 ? 100 * ben * benTimes : 0;
             const kyotaku = huleIndex === 0 ? sticksAtWin * 1000 : 0;
             const add = (from, to, reason, amount) => {
                 if (!amount) return;
@@ -275,40 +342,63 @@ export function verifyRoundLedger(plan, rawRecords, probe, rules = {}) {
                 if (from !== -1) expectedDelta[from] -= amount;
                 expectedDelta[to] += amount;
             };
-            if (pao.length) {
-                if (hules.length !== 1 || zimo || pao.length !== 1 || pao[0] === discarder || discarder === undefined)
-                    ledgerFail(plan, path, '包牌结算账本当前仅支持单家和牌的荣和且包牌家不是放铳家', [
-                        `包牌座位: ${pao.join(', ')}，放铳家: ${discarder}，自摸: ${zimo}，和牌人数: ${hules.length}`,
-                        '核心输出结构超出账本建模范围，未伪造结果']);
-                const paoSeat = pao[0];
-                const honba = honbaTotal;
-                const paoPay = -delta_scores[paoSeat];
-                const discarderHand = -delta_scores[discarder] - honba;
-                if (!(paoPay > 0) || !(discarderHand > 0) || paoPay + discarderHand !== hand)
-                    ledgerFail(plan, path, '包牌荣和账本与核心点差不一致',
-                        [`和牌点数 ${hand}，包牌支付 ${paoPay}，放铳支付 ${discarderHand}`]);
-                add(paoSeat, winner, 'bao', paoPay);
-                add(discarder, winner, 'ron', discarderHand);
-                add(discarder, winner, 'honba', honba);
-            } else if (zimo) {
-                const dealer = newRound.ju;
-                let handSum = 0;
-                for (let seat = 0; seat < players; seat++) {
-                    if (seat === winner) continue;
-                    const amount = seat === dealer ? hule.point_zimo_qin : hule.point_zimo_xian;
-                    handSum += amount;
-                    add(seat, winner, 'tsumo', amount);
+            const qinjia = winner === newRound.ju;
+            const extraTimes = (hule.tianming_bonus ?? 1) * (hule.xia_ke_shang_coefficient ?? 1);
+            const times = seat => (muyuTimes[seat] ?? 1) * (muyuTimes[winner] ?? 1);
+            const allBaoVal = pao.reduce((sum, item) => sum + item.val, 0);
+            const val = hule.count;
+            const [feibaoRong, , feibaoZimoQin, feibaoZimoXian] = calcPointLike(
+                (val - allBaoVal) * YIMAN_SUDIAN, {qinjia, players, noZimosun, extraTimes});
+            // 包牌与包杠按核心规则逐笔拆分：包牌部分由责任者支付，其余部分按自摸/荣和分摊。
+            if (pao.length > 0 && zimo) {
+                for (const bao of pao) {
+                    for (let tmp = 0; tmp < players; tmp++) {
+                        if (tmp === winner) continue;
+                        let amount = (tmp === newRound.ju ? 2 : 1) * bao.val * YIMAN_SUDIAN * times(tmp) * extraTimes;
+                        if (noZimosun)
+                            amount += (winner === newRound.ju ? 2 : 1) * bao.val * YIMAN_SUDIAN * times(tmp) * extraTimes / (players - 1);
+                        add(bao.seat, winner, 'bao', amount);
+                    }
                 }
-                if (handSum !== hand)
-                    ledgerFail(plan, path, '自摸账本合计与核心 point_sum 不一致',
-                        [`账本 ${handSum}，核心 ${hand}`]);
-                if (huleIndex === 0)
-                    for (let seat = 0; seat < players; seat++)
-                        if (seat !== winner) add(seat, winner, 'honba', 100 * ben * benTimes);
+                for (let tmp = 0; tmp < players; tmp++) {
+                    if (tmp === winner) continue;
+                    const amount = (tmp === newRound.ju ? feibaoZimoQin : feibaoZimoXian) * times(tmp);
+                    const equalSeat = baogangSeat !== undefined ? baogangSeat : tmp;
+                    add(equalSeat, winner, 'tsumo', amount);
+                }
+            } else if (pao.length > 0) {
+                if (discarder === undefined) ledgerFail(plan, path, '荣和记录缺少放铳家记录');
+                for (const bao of pao) {
+                    let amount = bao.val * 2 * YIMAN_SUDIAN * times(discarder) * extraTimes;
+                    if (qinjia) amount *= 1.5;
+                    add(bao.seat, winner, 'bao', amount);
+                }
+                const amount = (hule.point_rong + feibaoRong) / 2 * times(discarder);
+                add(discarder, winner, 'ron', amount);
+            } else if (zimo) {
+                for (let tmp = 0; tmp < players; tmp++) {
+                    if (tmp === winner) continue;
+                    const amount = (tmp === newRound.ju ? hule.point_zimo_qin : hule.point_zimo_xian) * times(tmp);
+                    const equalSeat = baogangSeat !== undefined ? baogangSeat : tmp;
+                    add(equalSeat, winner, 'tsumo', amount);
+                }
             } else {
                 if (discarder === undefined) ledgerFail(plan, path, '荣和记录缺少放铳家记录');
-                add(discarder, winner, 'ron', hand);
-                if (huleIndex === 0) add(discarder, winner, 'honba', honbaTotal);
+                add(discarder, winner, 'ron', hule.point_rong * times(discarder));
+            }
+            if (honbaUnit) {
+                let equalSeat;
+                if (pao.length > 0) {
+                    const sameSeat = pao.every(item => item.seat === pao[0].seat);
+                    const allBaopai = val === allBaoVal;
+                    if (baogangSeat !== undefined && zimo) equalSeat = baogangSeat;
+                    else if (zimo && allBaopai && sameSeat) equalSeat = pao[0].seat;
+                } else if (baogangSeat !== undefined && zimo) equalSeat = baogangSeat;
+                if (!zimo) equalSeat = discarder;
+                if (equalSeat !== undefined) add(equalSeat, winner, 'honba', (players - 1) * honbaUnit);
+                else
+                    for (let tmp = 0; tmp < players; tmp++)
+                        if (tmp !== winner) add(tmp, winner, 'honba', honbaUnit);
             }
             if (kyotaku) add(-1, winner, 'kyotaku', kyotaku);
         }

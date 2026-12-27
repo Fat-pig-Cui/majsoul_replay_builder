@@ -2,15 +2,15 @@
 // 查询声明式场景状态，输出 JSON。和牌形判定和计分全部来自离线核心。
 import fs from 'node:fs';
 import {buildRuntime, runtimeRoot} from './build_replay_runtime.mjs';
-import {legalActions, planScene, SceneError} from './lib/scene_authoring.mjs';
-import {compileScene} from './lib/scene_compiler.mjs';
+import {continueScene, legalActions, planScene, SceneError} from './lib/scene_authoring.mjs';
+import {compilePlan, compileScene} from './lib/scene_compiler.mjs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const usage = `node tools/query_scene.mjs <command> ...
   legal_actions scene.json        部分场景（可无终局）的当前合法动作
   waits --hand <tiles>            13 张手牌的听牌，或 14 张手牌各切法的听牌
-  shanten --hand <tiles>          向听数：-1 和了、0 听牌、1 一向听，更大时为 null
+  shanten --hand <tiles>          向听数：-1 和了、0 听牌、1 以上的完整向听数
   score scene.json                编译并返回离线核心的和牌计分
   inspect scene.json              编译并返回终局状态、手牌、牌山和历史`;
 
@@ -46,20 +46,98 @@ function waitsOf(calcHupai, tiles) {
     return kinds.filter(tile => (counts.get(tile) ?? 0) < 4 && ![0, 12].includes(calcHupai([...tiles, tile])));
 }
 
+
+function handCounts(tiles) {
+    const counts = Array(34).fill(0);
+    for (const tile of tiles) counts[kinds.indexOf(simple(tile))]++;
+    return counts;
+}
+
+function standardShantenFromCounts(counts) {
+    let best = 8;
+    const visit = (index, melds, taatsu, pair) => {
+        while (index < 34 && counts[index] === 0) index++;
+        if (index >= 34) {
+            const capped = Math.min(taatsu, 4 - melds);
+            best = Math.min(best, 8 - 2 * melds - capped - pair);
+            return;
+        }
+        const rank = index < 27 ? index % 9 : 0;
+        if (counts[index] >= 3) {
+            counts[index] -= 3;
+            visit(index, melds + 1, taatsu, pair);
+            counts[index] += 3;
+        }
+        if (index < 27 && rank <= 6 && counts[index + 1] > 0 && counts[index + 2] > 0) {
+            counts[index]--; counts[index + 1]--; counts[index + 2]--;
+            visit(index, melds + 1, taatsu, pair);
+            counts[index]++; counts[index + 1]++; counts[index + 2]++;
+        }
+        if (counts[index] >= 2) {
+            counts[index] -= 2;
+            if (!pair) visit(index, melds, taatsu, 1);
+            else visit(index, melds, taatsu + 1, pair);
+            counts[index] += 2;
+        }
+        if (index < 27 && rank <= 7 && counts[index + 1] > 0) {
+            counts[index]--; counts[index + 1]--;
+            visit(index, melds, taatsu + 1, pair);
+            counts[index]++; counts[index + 1]++;
+        }
+        if (index < 27 && rank <= 6 && counts[index + 2] > 0) {
+            counts[index]--; counts[index + 2]--;
+            visit(index, melds, taatsu + 1, pair);
+            counts[index]++; counts[index + 2]++;
+        }
+        counts[index]--;
+        visit(index + 1, melds, taatsu, pair);
+        counts[index]++;
+    };
+    visit(0, 0, 0, 0);
+    return best;
+}
+
+function chiitoiShantenFromCounts(counts) {
+    let pairs = 0, distinct = 0;
+    for (const count of counts) {
+        if (count > 0) distinct++;
+        if (count >= 2) pairs++;
+    }
+    return 6 - pairs + Math.max(0, 7 - distinct);
+}
+
+function kokushiShantenFromCounts(counts) {
+    const orphanIndexes = '19m19p19s1234567z'.replace(/[0-9]+[mpsz]/g, group => group.slice(0, -1).split('').map(rank => rank + group.at(-1)).join(' '))
+        .split(' ').map(tile => kinds.indexOf(simple(tile)));
+    let unique = 0, pair = 0;
+    for (const index of orphanIndexes) {
+        if (counts[index] > 0) unique++;
+        if (counts[index] >= 2) pair = 1;
+    }
+    return 13 - unique - pair;
+}
+
+function shantenOfTiles(tiles) {
+    const counts = handCounts(tiles);
+    return Math.min(standardShantenFromCounts(counts), chiitoiShantenFromCounts(counts), kokushiShantenFromCounts(counts));
+}
+
 async function handQuery(command, tiles) {
     const {calcHupai} = await loadCore();
     if (tiles.length % 3 === 1) {
         const waits = waitsOf(calcHupai, tiles);
         if (command === 'waits') return {tiles: tiles.length, tenpai: waits.length > 0, waits};
         if (waits.length) return {shanten: 0, waits};
-        // 一向听：存在一次进张和一次切牌后听牌。
-        const improving = kinds.filter(draw => tiles.some((_, index) => {
-            const next = [...tiles, draw];
-            next.splice(index, 1);
-            return waitsOf(calcHupai, next).length > 0;
-        }));
-        return {shanten: improving.length ? 1 : null, improving_tiles: improving,
-            note: improving.length ? undefined : '两向听或更差，当前只计算到一向听'};
+        const shanten = shantenOfTiles(tiles);
+        if (shanten <= 1) {
+            const improving = kinds.filter(draw => tiles.some((_, index) => {
+                const next = [...tiles, draw];
+                next.splice(index, 1);
+                return waitsOf(calcHupai, next).length > 0;
+            }));
+            return {shanten, improving_tiles: improving};
+        }
+        return {shanten};
     }
     if (tiles.length % 3 === 2) {
         if (![0, 12].includes(calcHupai(tiles))) return command === 'waits'
@@ -73,7 +151,13 @@ async function handQuery(command, tiles) {
         }
         if (command === 'waits') return {tiles: tiles.length, complete: false, discards};
         if (discards.length) return {shanten: 0, discards};
-        return {shanten: null, note: '14 张手牌切一张后不听牌，当前只对 13 张手牌计算一向听'};
+        let best = Infinity;
+        for (const tile of new Set(tiles)) {
+            const rest = [...tiles];
+            rest.splice(rest.indexOf(tile), 1);
+            best = Math.min(best, shantenOfTiles(rest));
+        }
+        return {shanten: best};
     }
     throw new SceneError('schema', '$.hand', '手牌张数需要为 3n+1 或 3n+2', {hints: ['门清 13 或 14 张，副露后相应减少 3 张']});
 }
@@ -100,10 +184,21 @@ async function main(args) {
     if (command === 'legal_actions') {
         const plan = planScene({...scene, allow_partial: true});
         const {calcHupai} = await loadCore();
-        const actions = legalActions(plan, {calcHupai});
+        // 用离线核心实际编译候选和牌，过滤无役、振听等核心判定的无效和牌。
+        const validateWin = action => {
+            const clean = action.seats ? {op: 'win', seats: action.seats} : {op: 'win', seat: action.seat};
+            try {
+                compilePlan(continueScene(plan, [clean]));
+                return true;
+            } catch (error) {
+                if (error instanceof SceneError) return false;
+                throw error;
+            }
+        };
+        const actions = legalActions(plan, {calcHupai, validateWin});
         const {seat, phase} = plan.state;
         return {command, seat, phase, terminal: plan.terminal ?? null, actions,
-            note: '立直、自摸和荣和按和牌形筛选；役种与振听需用 score 核定'};
+            note: '和牌候选已由离线核心校验役种与振听；切牌候选排除食替'};
     }
     if (command === 'score') {
         const {plan, replay, ledger, final} = compileScene(scene);

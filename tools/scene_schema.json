@@ -128,6 +128,22 @@
             "type": "object",
             "description": "原样传给离线核心的 detail_rule。"
         },
+        "intent": {
+            "type": "string",
+            "description": "场景意图说明，仅 synthetic/display 模式可用。"
+        },
+        "title": {
+            "type": "string",
+            "description": "场景标题，仅 synthetic/display 模式可用。"
+        },
+        "description": {
+            "type": "string",
+            "description": "场景描述，仅 synthetic/display 模式可用。"
+        },
+        "display": {
+            "type": "object",
+            "description": "展示元数据，仅 display 模式可用。"
+        },
         "constraints": {
             "type": "array",
             "maxItems": 16,

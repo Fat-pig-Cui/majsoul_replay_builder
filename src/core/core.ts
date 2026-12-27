@@ -565,6 +565,8 @@ export const mingpai = (...args: unknown[]): void => {
         if (get_field_spell_mode(1) === 4 && seat === base_info.ju)
             dora_cnt.lastype = is_dora_jifan() ? 2 : 1;
     } else if (tiles.length === 3) { // 大明杠
+        if (is_zhanxing() && getLeftTileCnt() <= 3)
+            throw new Error(errRoundInfo() + `mingpai: 占星之战牌山剩余三张及以下不能开杠`);
         type = 2;
         tiles_from = [seat, seat, seat, from];
         fulu_tiles = [tiles[0], tiles[1], tiles[2], tile];
@@ -759,6 +761,10 @@ export const zimingpai = (...args: unknown[]): void => {
                 break;
             }
 
+    // 占星之战：实际牌山剩余三张及以下时禁止开杠（暗杠、加杠）。
+    if ((is_angang || is_jiagang) && is_zhanxing() && getLeftTileCnt() <= 3)
+        throw new Error(errRoundInfo() + `zimingpai: 占星之战牌山剩余三张及以下不能开杠`);
+
     // 自家鸣牌会使得所有玩家的一发进入特殊状态, 若pass掉则一发立即消失
     for (let seat = 0; seat < base_info.player_cnt; seat++)
         if (liqi_info[seat].yifa > 0)
@@ -867,6 +873,9 @@ export const zimingpai = (...args: unknown[]): void => {
                     return true;
                 }
         }
+        // 占星之战牌山剩余不足时不允许自动开杠，避免在可选动作中触发异常。
+        if (is_zhanxing() && getLeftTileCnt() <= 3)
+            return false;
         // 暗杠
         for (const tile of player_tiles[seat]) {
             all_tiles = allEqualTiles(tile).reverse();

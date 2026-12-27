@@ -33,13 +33,16 @@ test('waits uses the core winning-shape check and excludes the fifth copy', () =
     assert.deepEqual(fourteen.discards, [{discard: '7z', waits: ['1z', '5z']}]);
 });
 
-test('shanten reports complete, tenpai, one-away and unknown hands', () => {
+test('shanten reports complete, tenpai, one-away and deeper hands', () => {
     assert.equal(query('shanten', '--hand', '123m 456p 789s 11z 555z').json.shanten, -1);
     assert.equal(query('shanten', '--hand', '123m 456p 789s 11z 55z').json.shanten, 0);
     const one = query('shanten', '--hand', '123m 456p 789s 12z 33z').json;
     assert.equal(one.shanten, 1);
     assert.ok(one.improving_tiles.includes('1z'));
-    assert.equal(query('shanten', '--hand', '159m 159p 159s 1234z').json.shanten, null);
+    assert.equal(query('shanten', '--hand', '159m 159p 159s 1234z').json.shanten, 6);
+    assert.equal(query('shanten', '--hand', '1122334455667m').json.shanten, 0);
+    assert.equal(query('shanten', '--hand', '19m19p19s1234567z').json.shanten, 0);
+    assert.equal(query('shanten', '--hand', '19m19p19s1234567z1m').json.shanten, -1);
     const bad = query('shanten', '--hand', '123m');
     assert.equal(bad.status, 1);
     assert.equal(bad.json.code, 'schema');
@@ -70,4 +73,21 @@ test('score and inspect return core settlement and planned state as JSON', () =>
     assert.equal(inspect.json.terminal.winner, 1);
     assert.equal(inspect.json.state.phase, 'finished');
     assert.equal(query('unknown_command', 'x').json.code, 'arguments');
+});
+
+test('legal_actions filters no-yaku ron and kuikae discards via core and rule checks', t => {
+    const noYaku = sceneFile(t, {version: 1, allow_partial: true,
+        hands: ['1m 11z 234s 567s 789s 5z 6z', '23m 456p 789s 234s 55z', '', ''],
+        actions: [{op: 'discard', tile: '1m'}]});
+    const yaku = query('legal_actions', noYaku).json;
+    assert.equal(yaku.actions.some(action => action.op === 'win' && action.seat === 1), false);
+
+    const kuikae = sceneFile(t, {version: 1, allow_partial: true,
+        hands: ['3m 234p 567p 678s 99s', '456m 678m 234p 567s 1z', '', ''],
+        actions: [{op: 'discard', tile: '3m'}, {op: 'chi', seat: 1, tiles: '45m'}]});
+    const discards = query('legal_actions', kuikae).json.actions
+        .filter(action => action.op === 'discard').map(action => action.tile);
+    assert.equal(discards.includes('3m'), false);
+    assert.equal(discards.includes('6m'), false);
+    assert.ok(discards.includes('7m'));
 });

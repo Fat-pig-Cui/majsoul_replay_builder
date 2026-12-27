@@ -174,11 +174,37 @@ function validateMatch(scene) {
  */
 function compileMatch(scene) {
     const {players, state: initialState, rules, mode, seed} = validateMatch(scene);
-    const plans = [];
-    const bodies = [];
-    let state = initialState;
-    let configLines = '';
-    for (const [k, roundInput] of scene.rounds.entries()) {
+    const roundCount = scene.rounds.length;
+    const verifyMatch = (plans, bodies, configLines) => {
+        const source = configLines + bodies.join('');
+        const {replay, probes} = runConverter(source, seed);
+        const roundRecords = splitReplayRounds(replay);
+        if (roundRecords.length !== plans.length)
+            throw new SceneError('core', '$.rounds', `核心回读局数 ${roundRecords.length} 与场景 ${plans.length} 不一致`);
+        const ledgers = [];
+        for (const [k, plan] of plans.entries()) {
+            try {
+                verifyRoundReplay(plan, roundRecords[k]);
+                ledgers.push(verifyRoundLedger(plan, roundRecords[k], probes[k], rules));
+                checkResultAssertions(plan, roundRecords[k], probes[k]);
+            } catch (error) {
+                if (error instanceof SceneError && error.state === undefined) error.state = plan.state;
+                throw prefixRoundError(error, k);
+            }
+        }
+        const last = plans.at(-1);
+        const matchPlan = {...last, source, rounds: plans, final: scene.final, ledger: ledgers};
+        let final;
+        try {
+            final = checkFinalResult(matchPlan, replay);
+        } catch (error) {
+            if (error instanceof SceneError && error.state === undefined) error.state = last.state;
+            throw error;
+        }
+        return {plan: matchPlan, replay, ledger: ledgers, final, probes};
+    };
+    const solve = (k, state, plans, bodies, configLines) => {
+        const roundInput = scene.rounds[k];
         const {expect, ...round} = roundInput;
         checkExpect(expect, state, k, players);
         const subScene = {
@@ -189,78 +215,64 @@ function compileMatch(scene) {
         };
         const strategy = round.strategy ?? scene.strategy;
         if (strategy !== undefined) subScene.strategy = strategy;
-        let plan;
-        try {
-            if (round.target_candidates !== undefined) {
-                if (!Array.isArray(round.target_candidates) || round.target_candidates.length < 1
-                    || round.target_candidates.length > 16 || round.target !== undefined)
-                    throw new SceneError('schema', '$.target_candidates', '需要 1–16 个候选且不能同时指定 target');
-                const failures = [];
-                const {target_candidates: candidates, ...common} = subScene;
-                for (const target of candidates) {
-                    try {
-                        plan = planScene({...common, target});
-                        break;
-                    } catch (error) {
-                        if (!(error instanceof SceneError)) throw error;
-                        failures.push(error.toJSON());
-                    }
-                }
-                if (!plan) throw new SceneError('unsatisfied', '$.target_candidates', JSON.stringify(failures));
-            } else {
-                plan = planScene(subScene);
+        let candidates;
+        if (round.target_candidates !== undefined) {
+            if (!Array.isArray(round.target_candidates) || round.target_candidates.length < 1
+                || round.target_candidates.length > 16 || round.target !== undefined)
+                throw prefixRoundError(new SceneError('schema', '$.target_candidates', '需要 1–16 个候选且不能同时指定 target'), k);
+            candidates = round.target_candidates;
+        } else {
+            candidates = [subScene.target === undefined ? null : subScene.target];
+        }
+        const common = {...subScene};
+        delete common.target;
+        delete common.target_candidates;
+        const failures = [];
+        for (const target of candidates) {
+            let plan;
+            try {
+                plan = target === null ? planScene(common) : planScene({...common, target});
+            } catch (error) {
+                if (!(error instanceof SceneError)) throw error;
+                failures.push(error.toJSON());
+                continue;
             }
-        } catch (error) {
-            throw prefixRoundError(error, k);
+            const nextPlans = [...plans, plan];
+            const nextBodies = [...bodies, plan.roundLines];
+            let nextConfig = configLines;
+            if (!nextConfig) nextConfig = plan.source.slice(0, plan.source.length - plan.roundLines.length);
+            try {
+                if (k === roundCount - 1) return verifyMatch(nextPlans, nextBodies, nextConfig);
+                // 追加一个随机起手的探针局，读取核心推进后的下一局局头。
+                const probeSource = nextConfig + nextBodies.join('') + 'randomPaishan()\n';
+                let probeResult;
+                try {
+                    probeResult = runConverter(probeSource, seed, {includeCurrent: true});
+                } catch (error) {
+                    if (error instanceof SceneError) error.path = `$.rounds[${k}]`;
+                    throw error;
+                }
+                const probeRounds = splitReplayRounds(probeResult.replay);
+                const nextRecords = probeRounds.at(-1);
+                if (!nextRecords?.[0] || nextRecords[0].name !== '.lq.RecordNewRound')
+                    throw new SceneError('core', `$.rounds[${k + 1}]`, '无法从核心取得下一局局头');
+                const header = nextRecords[0].data;
+                const nextState = {
+                    chang: header.chang, ju: header.ju, ben: header.ben,
+                    riichi_sticks: header.liqibang, scores: [...header.scores].slice(0, players),
+                };
+                return solve(k + 1, nextState, nextPlans, nextBodies, nextConfig);
+            } catch (error) {
+                if (!(error instanceof SceneError)) throw error;
+                failures.push(error.toJSON());
+            }
         }
-        plans.push(plan);
-        bodies.push(plan.roundLines);
-        if (!configLines) configLines = plan.source.slice(0, plan.source.length - plan.roundLines.length);
-        if (k === scene.rounds.length - 1) break;
-        // 追加一个随机起手的探针局，读取核心推进后的下一局局头。
-        const probeSource = configLines + bodies.join('') + 'randomPaishan()\n';
-        let probeResult;
-        try {
-            probeResult = runConverter(probeSource, seed, {includeCurrent: true});
-        } catch (error) {
-            if (error instanceof SceneError) error.path = `$.rounds[${k}]`;
-            throw error;
-        }
-        const probeRounds = splitReplayRounds(probeResult.replay);
-        const nextRecords = probeRounds.at(-1);
-        if (!nextRecords?.[0] || nextRecords[0].name !== '.lq.RecordNewRound')
-            throw new SceneError('core', `$.rounds[${k + 1}]`, '无法从核心取得下一局局头');
-        const header = nextRecords[0].data;
-        state = {
-            chang: header.chang, ju: header.ju, ben: header.ben,
-            riichi_sticks: header.liqibang, scores: [...header.scores].slice(0, players),
-        };
-    }
-
-    const source = configLines + bodies.join('');
-    const {replay, probes} = runConverter(source, seed);
-    const roundRecords = splitReplayRounds(replay);
-    if (roundRecords.length !== plans.length)
-        throw new SceneError('core', '$.rounds', `核心回读局数 ${roundRecords.length} 与场景 ${plans.length} 不一致`);
-    const ledgers = [];
-    for (const [k, plan] of plans.entries()) {
-        try {
-            verifyRoundReplay(plan, roundRecords[k]);
-            ledgers.push(verifyRoundLedger(plan, roundRecords[k], probes[k], rules));
-            checkResultAssertions(plan, roundRecords[k], probes[k]);
-        } catch (error) {
-            if (error instanceof SceneError && error.state === undefined) error.state = plan.state;
-            throw prefixRoundError(error, k);
-        }
-    }
-    const last = plans.at(-1);
-    const matchPlan = {...last, source, rounds: plans, final: scene.final, ledger: ledgers};
-    let final;
-    try {
-        final = checkFinalResult(matchPlan, replay);
-    } catch (error) {
-        if (error instanceof SceneError && error.state === undefined) error.state = last.state;
-        throw error;
-    }
-    return {plan: matchPlan, replay, ledger: ledgers, final, probes};
+        if (candidates.length > 1 || round.target_candidates !== undefined)
+            throw prefixRoundError(new SceneError('unsatisfied', '$.target_candidates', JSON.stringify(failures),
+                {hints: ['逐个查看候选失败原因并修改对应 target']}), k);
+        if (failures.length) throw prefixRoundError(new SceneError(failures[0].code, failures[0].path,
+            failures[0].message, {source: failures[0].source, hints: failures[0].hints, state: failures[0].state}), k);
+        throw prefixRoundError(new SceneError('unsatisfied', '$.rounds', '没有任何可用候选'), k);
+    };
+    return solve(0, initialState, [], [], '');
 }

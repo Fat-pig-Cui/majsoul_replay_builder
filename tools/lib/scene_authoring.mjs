@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import {validateSchema} from './scene_schema.mjs';
 import {standardFanNames} from './fan_names.mjs';
+import {modeList, resolveMode} from './scene_modes.mjs';
 
 const tilePattern = /^(?:[0-9][mps]|[1-7]z)$/;
 const suits = 'mps';
@@ -506,6 +507,11 @@ function handCodes(S, seat) {
     return S.hands[seat].map(entry => entry.tile);
 }
 
+// 活牌山剩余可摸牌数（含尚未摸出的岭上牌之外的活牌）。
+function liveRemaining(S) {
+    return S.liveWall - S.draws - S.replacementDraws;
+}
+
 function sortHand(S, seat) {
     S.hands[seat].sort((left, right) => handOrder(left.tile, right.tile));
 }
@@ -656,6 +662,8 @@ function engineCall(S, action, path) {
         && S.declarations[caller] === null && S.draws + S.replacementDraws < S.liveWall))
         fail(S, 'state', path, '当前无法副露', {source: S.lastPath, hints: ['副露需要上一张舍牌、门清状态和足够的牌山']});
     if (last.hidden) fail(S, 'state', path, '暗牌需要先开牌才能副露', {source: S.lastPath, hints: ['先添加 unveil 动作']});
+    if (op === 'open_kan' && S.rules.zhanxing && liveRemaining(S) <= 3)
+        fail(S, 'state', path, '占星之战牌山剩余三张及以下不能开杠', {source: '$.rules.zhanxing', hints: ['占星按实际牌山剩余张数限制开杠']});
     const taken = tiles(action.tiles, path + '.tiles');
     const groupKinds = [...taken, last.tile].map(kind).sort();
     if (op === 'chi') {
@@ -676,7 +684,7 @@ function engineCall(S, action, path) {
     const group = [...takenEntities, discardEntity];
     S.melds[caller].push({op, tiles: group, from: last.seat, called_id: last.id});
     const step = S.history.length;
-    S.history.push({op, seat: caller, tiles: group.map(entry => entry.tile), tile_ids: group.map(entry => entry.id), from: last.seat});
+    S.history.push({op, seat: caller, tiles: group.map(entry => entry.tile), tile_ids: group.map(entry => entry.id), from: last.seat, called_tile: last.tile});
     for (const entity of takenEntities)
         S.flow.push({step, op, tile_id: entity.id, tile: entity.tile, from: {zone: 'hand', seat: caller}, to: {zone: 'meld', seat: caller}});
     S.flow.push({step, op, tile_id: discardEntity.id, tile: discardEntity.tile,
@@ -700,6 +708,8 @@ function engineSelfKan(S, action, path) {
     const seat = S.seat;
     if (S.phase !== 'discard' || S.pendingReplacement) fail(S, 'state', path, '当前无法开杠', {source: S.lastPath});
     if (S.draws + S.replacementDraws >= S.liveWall) fail(S, 'state', path, '当前无法开杠', {hints: ['活牌山已用尽']});
+    if (S.rules.zhanxing && liveRemaining(S) <= 3)
+        fail(S, 'state', path, '占星之战牌山剩余三张及以下不能开杠', {source: '$.rules.zhanxing', hints: ['占星按实际牌山剩余张数限制开杠']});
     if (S.kanCount >= 4) fail(S, 'state', path, '不能继续开杠', {source: S.lastPath, hints: ['单局最多四次杠']});
     const value = action.tile;
     const declared = S.declarations[seat] !== null;
@@ -1073,7 +1083,11 @@ function checkAssertions(S, assertions) {
             requireScene(terminal?.op === 'win', 'assertion', '$.assertions.fan_ids', '需要和牌结果', {state: snapshotState(S)});
             continue;
         }
-        requireScene(terminal && terminal[key] === value, 'assertion', '$.assertions.' + key, '目标断言失败', {state: snapshotState(S)});
+        if (key === 'winner' && terminal?.op === 'win')
+            requireScene((terminal.winners ?? [terminal.winner]).includes(value), 'assertion', '$.assertions.winner',
+                '目标断言失败', {state: snapshotState(S)});
+        else
+            requireScene(terminal && terminal[key] === value, 'assertion', '$.assertions.' + key, '目标断言失败', {state: snapshotState(S)});
     }
 }
 
@@ -1122,7 +1136,8 @@ export function planScene(scene) {
     const schemaError = validateSchema(scene);
     if (schemaError) throw new SceneError('schema', schemaError.path, schemaError.message, {hints: schemaError.hints});
     fields(scene, ['version', 'seed', 'dealer', 'players', 'round', 'hands', 'wall', 'actions', 'target', 'target_candidates',
-        'strategy', 'assertions', 'mode', 'rules', 'constraints', 'allow_partial', 'after_target', 'scores', 'final', 'rounds', 'initial'], '$');
+        'strategy', 'assertions', 'mode', 'rules', 'constraints', 'allow_partial', 'after_target', 'scores', 'final', 'rounds', 'initial',
+        'intent', 'title', 'description', 'display'], '$');
     requireScene(scene.version === 1, 'schema', '$.version', '仅支持版本 1');
     requireScene(scene.rounds === undefined && scene.initial === undefined, 'schema', '$.rounds',
         '多局场景需要由 compileScene 编译', {hints: ['使用 tools/compile_scene.mjs 或 tools/lib/scene_compiler.mjs 的 compileScene()']});
@@ -1186,8 +1201,16 @@ export function planScene(scene) {
     requireScene(Array.isArray(afterTarget) && afterTarget.length <= 200, 'schema', '$.after_target', '需要至多 200 个动作');
     requireScene(afterTarget.length === 0 || scene.target !== undefined || scene.target_candidates !== undefined,
         'schema', '$.after_target', 'after_target 需要同时指定 target 或 target_candidates');
-    const mode = scene.mode ?? 'strict';
-    requireScene(['strict', 'synthetic', 'display'].includes(mode), 'schema', '$.mode', '未知构造模式');
+    const modeInput = scene.mode ?? 'strict';
+    requireScene(modeList().includes(modeInput), 'schema', '$.mode', '未知构造模式', {hints: ['可选: ' + modeList().join(', ')]});
+    const modeInfo = resolveMode(modeInput);
+    for (const key of ['intent', 'title', 'description'])
+        requireScene(scene[key] === undefined || (modeInfo.allowMetadata && typeof scene[key] === 'string'),
+            'schema', '$.' + key, modeInfo.allowMetadata ? '需要字符串' : '当前构造模式不允许附加元数据',
+            {hints: ['将 mode 改为 synthetic 或 display']});
+    requireScene(scene.display === undefined || (modeInfo.allowDisplay && scene.display && typeof scene.display === 'object' && !Array.isArray(scene.display)),
+        'schema', '$.display', modeInfo.allowDisplay ? '需要对象' : '当前构造模式不允许 display 字段',
+        {hints: ['将 mode 改为 display']});
     if (scene.target_candidates !== undefined)
         requireScene(Array.isArray(scene.target_candidates) && scene.target_candidates.length > 0, 'schema', '$.target_candidates', '需要非空目标候选数组');
 
@@ -1443,7 +1466,7 @@ export function planScene(scene) {
     const physicalWall = fixed.map(value => value ?? pool.pop());
     requireScene(pool.length === 0 && physicalWall.every(Boolean), 'tile_budget', '$.wall', '配牌后牌张数量不符');
 
-    const S = emptyEngine(scene, {players, dealer, chang, ju, ben, riichiSticks, startScores, scoresProvided: scene.scores !== undefined, seed, mode, rules, strategies, assertions, constraints, final});
+    const S = emptyEngine(scene, {players, dealer, chang, ju, ben, riichiSticks, startScores, scoresProvided: scene.scores !== undefined, seed, mode: profile.mode, rules, strategies, assertions, constraints, final});
     S.fixed = fixed.map(value => value !== undefined);
     S.sources = sources;
     const counters = new Map();
@@ -1740,7 +1763,8 @@ function combinations(codes, targetKind, count) {
 }
 
 // 列出当前合法动作的结构候选。calcHupai 可选；提供时补充立直、自摸和荣和候选。
-export function legalActions(plan, {calcHupai} = {}) {
+// validateWin 可选：传入回调时用核心实际和牌判定过滤无役、振听等无效和牌候选。
+export function legalActions(plan, {calcHupai, validateWin} = {}) {
     requireScene(plan && plan.state, 'state', '$', '需要已编译场景');
     const S = plan.engine;
     if (!S) {
@@ -1753,7 +1777,10 @@ export function legalActions(plan, {calcHupai} = {}) {
     const players = S.players;
     const seat = S.seat;
     const result = [];
+    const kanAllowed = !S.rules.zhanxing || liveRemaining(S) > 3;
     const hasWin = value => calcHupai !== undefined && winsWith(calcHupai, value);
+    const acceptWin = candidate => validateWin === undefined || validateWin(candidate) !== false;
+    const pushWin = candidate => { if (acceptWin(candidate)) result.push(candidate); };
     const ronSeats = tileValue => {
         const seats = [];
         for (let other = 0; other < players; other++)
@@ -1767,7 +1794,7 @@ export function legalActions(plan, {calcHupai} = {}) {
         const actions = [];
         for (let other = 0; other < players; other++)
             if (other !== S.kanTile.seat && hasWin([...handCodes(S, other), S.kanTile.tile]))
-                actions.push({op: 'win', seat: other, zimo: false, source: 'chankan'});
+                pushWin({op: 'win', seat: other, zimo: false, source: 'chankan'});
         return actions;
     };
     if (S.phase === 'draw') {
@@ -1797,9 +1824,11 @@ export function legalActions(plan, {calcHupai} = {}) {
                                 result.push({op: 'chi', seat: other, tiles: [...first, ...second].sort().join('')});
                     }
                 }
-                const triples = combinations(hand, tileKind, 3);
-                for (const triple of triples) result.push({op: 'open_kan', seat: other, tiles: triple.join('')});
-                if (hasWin([...hand, last.tile])) result.push({op: 'win', seat: other, zimo: false});
+                if (kanAllowed) {
+                    const triples = combinations(hand, tileKind, 3);
+                    for (const triple of triples) result.push({op: 'open_kan', seat: other, tiles: triple.join('')});
+                }
+                if (hasWin([...hand, last.tile])) pushWin({op: 'win', seat: other, zimo: false});
             }
             if (S.rules.have_sanjiahele && players === 4) {
                 const rons = ronSeats(last.tile);
@@ -1823,7 +1852,7 @@ export function legalActions(plan, {calcHupai} = {}) {
         if (drawn && drawn.seat === seat) {
             result.push({op: 'discard', seat, tile: drawn.tile, tsumogiri: true});
             const count = hand.filter(value => kind(value) === kind(drawn.tile)).length;
-            if (calcHupai && count === 4) {
+            if (calcHupai && kanAllowed && count === 4) {
                 const withoutDrawn = [...hand];
                 withoutDrawn.splice(withoutDrawn.lastIndexOf(drawn.tile), 1);
                 const before = waitsOf(calcHupai, withoutDrawn, players);
@@ -1832,11 +1861,30 @@ export function legalActions(plan, {calcHupai} = {}) {
                     result.push({op: 'closed_kan', seat, tile: drawn.tile});
             }
             if (players === 3 && drawn.tile === '4z') result.push({op: 'kita', seat, tile: '4z'});
-            if (hasWin(hand)) result.push({op: 'win', seat, zimo: true});
+            if (hasWin(hand)) pushWin({op: 'win', seat, zimo: true});
         }
         return result;
     }
-    const distinct = [...new Set(hand)];
+    // 食替：吃后不能切被鸣的牌及同顺子另一端的牌，碰后不能切被鸣的牌。
+    const forbiddenKinds = new Set();
+    const lastStep = S.history.at(-1);
+    if (lastStep && (lastStep.op === 'chi' || lastStep.op === 'pon') && lastStep.seat === seat && lastStep.called_tile) {
+        const calledKind = kind(lastStep.called_tile);
+        forbiddenKinds.add(calledKind);
+        if (lastStep.op === 'chi') {
+            const others = [...lastStep.tiles];
+            const calledIndex = others.map(kind).indexOf(calledKind);
+            if (calledIndex >= 0) others.splice(calledIndex, 1);
+            const ranks = others.map(value => Number(kind(value)[0])).sort((a, b) => a - b);
+            const calledRank = Number(calledKind[0]);
+            if (ranks.length === 2 && ranks[1] - ranks[0] === 1
+                && (calledRank === ranks[0] - 1 || calledRank === ranks[1] + 1)) {
+                const otherEnd = calledRank < ranks[0] ? ranks[1] + 1 : ranks[0] - 1;
+                if (otherEnd >= 1 && otherEnd <= 9) forbiddenKinds.add(otherEnd + calledKind[1]);
+            }
+        }
+    }
+    const distinct = [...new Set(hand)].filter(value => !forbiddenKinds.has(kind(value)));
     for (const value of distinct) {
         result.push({op: 'discard', seat, tile: value});
         if (calcHupai && closed && S.draws + S.replacementDraws <= S.liveWall - 4 && S.scores[seat] >= 1000) {
@@ -1847,17 +1895,18 @@ export function legalActions(plan, {calcHupai} = {}) {
         }
     }
     for (const value of distinct) {
-        if (hand.filter(item => kind(item) === kind(value)).length === 4)
+        if (kanAllowed && hand.filter(item => kind(item) === kind(value)).length === 4)
             result.push({op: 'closed_kan', seat, tile: value});
     }
-    for (const meld of S.melds[seat]) {
-        if (meld.op !== 'pon') continue;
-        const tileValue = meld.tiles[0].tile;
-        const present = distinct.find(value => kind(value) === kind(tileValue));
-        if (present !== undefined) result.push({op: 'added_kan', seat, tile: present});
-    }
+    if (kanAllowed)
+        for (const meld of S.melds[seat]) {
+            if (meld.op !== 'pon') continue;
+            const tileValue = meld.tiles[0].tile;
+            const present = hand.find(value => kind(value) === kind(tileValue));
+            if (present !== undefined) result.push({op: 'added_kan', seat, tile: present});
+        }
     if (players === 3 && hand.some(value => value === '4z')) result.push({op: 'kita', seat, tile: '4z'});
-    if (hasWin(hand)) result.push({op: 'win', seat, zimo: true});
+    if (hasWin(hand)) pushWin({op: 'win', seat, zimo: true});
     const distinctKinds = new Set(hand.filter(value => terminalTiles.test(kind(value))).map(kind));
     if (hand.length === 14 && distinctKinds.size >= 9 && S.melds.every(list => list.length === 0)
         && S.kanCount === 0 && S.nukiCount === 0 && S.rivers.every(river => river.length === 0))
