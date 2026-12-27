@@ -10,10 +10,10 @@ clearProject();
 
 // 此外还有活动获得的 桌布-锦绣余年 (没加入views)
 
-player_datas[0].nickname = '惊鸿岁';
-player_datas[1].nickname = '惊鸿岁';
-player_datas[2].nickname = '惊鸿岁';
-player_datas[3].nickname = '惊鸿岁';
+player_datas[0].nickname = '藤田佳奈';
+player_datas[1].nickname = '三上千织';
+player_datas[2].nickname = '莎拉';
+player_datas[3].nickname = '泽克斯';
 player_datas[0].avatar_id = 400306;
 player_datas[1].avatar_id = 400407;
 player_datas[2].avatar_id = 401607;

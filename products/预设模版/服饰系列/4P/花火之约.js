@@ -8,10 +8,10 @@ clearProject();
 // 立直-星陨
 // 立直-血·朗基努斯枪
 
-player_datas[0].nickname = '花火之约';
-player_datas[1].nickname = '花火之约';
-player_datas[2].nickname = '花火之约';
-player_datas[3].nickname = '花火之约';
+player_datas[0].nickname = '小鸟游雏田';
+player_datas[1].nickname = '凉宫杏树';
+player_datas[2].nickname = '斋藤治';
+player_datas[3].nickname = 'A-37';
 player_datas[0].avatar_id = 401904;
 player_datas[1].avatar_id = 402104;
 player_datas[2].avatar_id = 402303;

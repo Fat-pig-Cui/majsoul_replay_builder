@@ -15,10 +15,10 @@ clearProject();
 // 桌布-小黄鸭冲浪里
 // 牌背-鸭鸭牌背
 
-player_datas[0].nickname = '佳期不负';
-player_datas[1].nickname = '佳期不负';
-player_datas[2].nickname = '夏日风物诗';
-player_datas[3].nickname = '夏日风物诗';
+player_datas[0].nickname = '明智英树';
+player_datas[1].nickname = '寺崎千穗理';
+player_datas[2].nickname = '小野寺七羽';
+player_datas[3].nickname = '泽克斯';
 player_datas[0].avatar_id = 401405;
 player_datas[1].avatar_id = 403303;
 player_datas[2].avatar_id = 405303;

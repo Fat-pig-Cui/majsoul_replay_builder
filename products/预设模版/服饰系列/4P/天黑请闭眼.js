@@ -9,10 +9,10 @@ clearProject();
 
 // 此外还有活动获得的 桌布-月圆传说
 
-player_datas[0].nickname = '天黑请闭眼';
-player_datas[1].nickname = '天黑请闭眼';
-player_datas[2].nickname = '天黑请闭眼';
-player_datas[3].nickname = '天黑请闭眼';
+player_datas[0].nickname = '三上千织';
+player_datas[1].nickname = '艾因';
+player_datas[2].nickname = '艾丽莎';
+player_datas[3].nickname = '莱恩';
 player_datas[0].avatar_id = 400406;
 player_datas[1].avatar_id = 402504;
 player_datas[2].avatar_id = 403205;

@@ -10,10 +10,10 @@ clearProject();
 
 // 此外还有活动获得的 称号-青云之志 和 动态桌布-星间飞行
 
-player_datas[0].nickname = '玩转夏日';
-player_datas[1].nickname = '玩转夏日';
-player_datas[2].nickname = '玩转夏日';
-player_datas[3].nickname = '玩转夏日';
+player_datas[0].nickname = '二阶堂美树';
+player_datas[1].nickname = '寺崎千穗理';
+player_datas[2].nickname = '柚';
+player_datas[3].nickname = '凌';
 player_datas[0].avatar_id = 400208;
 player_datas[1].avatar_id = 403304;
 player_datas[2].avatar_id = 405905;

@@ -5,10 +5,10 @@ clearProject();
 
 // 没有找到UP装扮的公告(
 
-player_datas[0].nickname = '瑞雪迎新';
-player_datas[1].nickname = '雪夜絮语';
-player_datas[2].nickname = '瑞雪迎新';
-player_datas[3].nickname = '雪夜絮语';
+player_datas[0].nickname = '九条璃雨';
+player_datas[1].nickname = '北见纱和子';
+player_datas[2].nickname = '藤本绮罗';
+player_datas[3].nickname = '辉夜姬';
 player_datas[0].avatar_id = 400804;
 player_datas[1].avatar_id = 402403;
 player_datas[2].avatar_id = 402803;

@@ -7,9 +7,9 @@ clearProject();
 // 立直-一步之遥
 // 桌布-破茧
 
-player_datas[0].nickname = '心跳时速';
-player_datas[1].nickname = '心跳时速';
-player_datas[2].nickname = '心跳时速';
+player_datas[0].nickname = '九条璃雨';
+player_datas[1].nickname = '北见纱和子';
+player_datas[2].nickname = '艾丽莎';
 player_datas[0].avatar_id = 400806;
 player_datas[1].avatar_id = 402406;
 player_datas[2].avatar_id = 403206;

@@ -11,10 +11,10 @@ clearProject();
 // 立直-量子智能
 // 牌背-魂之元件
 
-player_datas[0].nickname = '氤氲浮光';
-player_datas[1].nickname = '春池小憩';
-player_datas[2].nickname = '氤氲浮光';
-player_datas[3].nickname = '春池小憩';
+player_datas[0].nickname = '辉夜姬';
+player_datas[1].nickname = '福姬';
+player_datas[2].nickname = '泷川夏彦';
+player_datas[3].nickname = '夏弥尔';
 player_datas[0].avatar_id = 402905;
 player_datas[1].avatar_id = 403803;
 player_datas[2].avatar_id = 404903;

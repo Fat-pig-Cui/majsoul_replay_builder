@@ -8,9 +8,9 @@ clearProject();
 // 桌布-熊猫观月
 // 牌背-萌滚滚
 
-player_datas[0].nickname = '贺今朝';
-player_datas[1].nickname = '贺今朝';
-player_datas[2].nickname = '贺今朝';
+player_datas[0].nickname = '凉宫杏树';
+player_datas[1].nickname = '泷川夏彦';
+player_datas[2].nickname = '青鸾';
 player_datas[0].avatar_id = 402105;
 player_datas[1].avatar_id = 404904;
 player_datas[2].avatar_id = 406703;

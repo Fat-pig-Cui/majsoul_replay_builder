@@ -9,10 +9,10 @@ clearProject();
 
 // 此外还有活动获得的 立直棒-立奇棒
 
-player_datas[0].nickname = '冬日心愿簿';
-player_datas[1].nickname = '冬日心愿簿';
-player_datas[2].nickname = '冬日心愿簿';
-player_datas[3].nickname = '冬日心愿簿';
+player_datas[0].nickname = '汪次郎';
+player_datas[1].nickname = '二之宫花';
+player_datas[2].nickname = '白石奈奈';
+player_datas[3].nickname = '雏桃';
 player_datas[0].avatar_id = 401205;
 player_datas[1].avatar_id = 401709;
 player_datas[2].avatar_id = 401805;

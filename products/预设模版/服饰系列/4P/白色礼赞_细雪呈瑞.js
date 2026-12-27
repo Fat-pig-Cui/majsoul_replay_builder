@@ -8,10 +8,10 @@ clearProject();
 // 桌布-暖屋圣夜
 // 牌背-圣诞树
 
-player_datas[0].nickname = '细雪呈瑞';
-player_datas[1].nickname = '细雪呈瑞';
-player_datas[2].nickname = '白色礼赞';
-player_datas[3].nickname = '白色礼赞';
+player_datas[0].nickname = '抚子';
+player_datas[1].nickname = '四宫夏生';
+player_datas[2].nickname = '石原碓海';
+player_datas[3].nickname = '七海礼奈';
 player_datas[0].avatar_id = 400604;
 player_datas[1].avatar_id = 401104;
 player_datas[2].avatar_id = 403103;

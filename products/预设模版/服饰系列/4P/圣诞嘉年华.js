@@ -5,10 +5,10 @@ clearProject();
 
 // 但有活动获得的 圣夜桌布
 
-player_datas[0].nickname = '圣诞嘉年华';
-player_datas[1].nickname = '圣诞嘉年华';
-player_datas[2].nickname = '圣诞嘉年华';
-player_datas[3].nickname = '圣诞嘉年华';
+player_datas[0].nickname = '藤田佳奈';
+player_datas[1].nickname = '三上千织';
+player_datas[2].nickname = '八木唯';
+player_datas[3].nickname = '一之濑空';
 player_datas[0].avatar_id = 400303;
 player_datas[1].avatar_id = 400403;
 player_datas[2].avatar_id = 400703;

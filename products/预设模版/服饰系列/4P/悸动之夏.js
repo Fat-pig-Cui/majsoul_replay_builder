@@ -9,10 +9,10 @@ clearProject();
 
 // 此外还有活动获得的 动态桌布-紫霞海岸
 
-player_datas[0].nickname = '悸动之夏';
-player_datas[1].nickname = '悸动之夏';
-player_datas[2].nickname = '悸动之夏';
-player_datas[3].nickname = '悸动之夏';
+player_datas[0].nickname = '八木唯';
+player_datas[1].nickname = '四宫夏生';
+player_datas[2].nickname = '莎拉';
+player_datas[3].nickname = '七夕';
 player_datas[0].avatar_id = 400706;
 player_datas[1].avatar_id = 401105;
 player_datas[2].avatar_id = 401605;

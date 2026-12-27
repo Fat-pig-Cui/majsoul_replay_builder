@@ -9,9 +9,9 @@ clearProject();
 
 // 此外还有活动奖励: 桌布-沧溟水府
 
-player_datas[0].nickname = '缘结祈岁';
-player_datas[1].nickname = '缘结祈岁';
-player_datas[2].nickname = '缘结祈岁';
+player_datas[0].nickname = '福姬';
+player_datas[1].nickname = '伊芙·克里斯特';
+player_datas[2].nickname = '局';
 player_datas[0].avatar_id = 403807;
 player_datas[1].avatar_id = 408304;
 player_datas[2].avatar_id = 409203;

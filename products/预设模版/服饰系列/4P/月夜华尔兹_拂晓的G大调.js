@@ -12,10 +12,10 @@ clearProject();
 // 桌布-暖屋圣夜
 // 牌背-圣诞树
 
-player_datas[0].nickname = '月夜华尔兹';
-player_datas[1].nickname = '拂晓的G大调';
-player_datas[2].nickname = '月夜华尔兹';
-player_datas[3].nickname = '拂晓的G大调';
+player_datas[0].nickname = '八木唯';
+player_datas[1].nickname = '卡维';
+player_datas[2].nickname = '北见纱和子';
+player_datas[3].nickname = '森川绫子';
 player_datas[0].avatar_id = 400705;
 player_datas[1].avatar_id = 401004;
 player_datas[2].avatar_id = 402404;

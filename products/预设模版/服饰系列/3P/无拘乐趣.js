@@ -8,9 +8,9 @@ clearProject();
 // 桌布-去海边
 // 牌背-鸥气满满
 
-player_datas[0].nickname = '无拘乐趣';
-player_datas[1].nickname = '无拘乐趣';
-player_datas[2].nickname = '无拘乐趣';
+player_datas[0].nickname = '抚子';
+player_datas[1].nickname = '小鸟游雏田';
+player_datas[2].nickname = '五十岚阳菜';
 player_datas[0].avatar_id = 400606;
 player_datas[1].avatar_id = 401906;
 player_datas[2].avatar_id = 402006;

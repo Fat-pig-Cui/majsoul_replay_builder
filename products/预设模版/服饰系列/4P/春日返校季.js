@@ -6,10 +6,10 @@ clearProject();
 // 和牌-核心裂变
 // 立直-虚拟导航
 
-player_datas[0].nickname = '春日返校季';
-player_datas[1].nickname = '春日返校季';
-player_datas[2].nickname = '春日返校季';
-player_datas[3].nickname = '春日返校季';
+player_datas[0].nickname = '一之濑空';
+player_datas[1].nickname = '莎拉';
+player_datas[2].nickname = '五十岚阳菜';
+player_datas[3].nickname = '月见山';
 player_datas[0].avatar_id = 401304;
 player_datas[1].avatar_id = 401604;
 player_datas[2].avatar_id = 402004;

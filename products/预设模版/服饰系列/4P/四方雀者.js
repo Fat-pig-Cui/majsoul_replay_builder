@@ -9,10 +9,10 @@ clearProject();
 
 // 此外还有活动获得的 牌背-手里剑
 
-player_datas[0].nickname = '四方雀者';
-player_datas[1].nickname = '四方雀者';
-player_datas[2].nickname = '四方雀者';
-player_datas[3].nickname = '四方雀者';
+player_datas[0].nickname = '抚子';
+player_datas[1].nickname = '八木唯';
+player_datas[2].nickname = '莎拉';
+player_datas[3].nickname = '七夕';
 player_datas[0].avatar_id = 400605;
 player_datas[1].avatar_id = 400707;
 player_datas[2].avatar_id = 401606;

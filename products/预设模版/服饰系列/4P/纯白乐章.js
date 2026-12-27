@@ -7,10 +7,10 @@ clearProject();
 // 立直-行云
 // 头像框-北风之诗
 
-player_datas[0].nickname = '纯白乐章';
-player_datas[1].nickname = '纯白乐章';
-player_datas[2].nickname = '纯白乐章';
-player_datas[3].nickname = '纯白乐章';
+player_datas[0].nickname = '艾丽莎';
+player_datas[1].nickname = '七夕';
+player_datas[2].nickname = '森川绫子';
+player_datas[3].nickname = '琳琅';
 player_datas[0].avatar_id = 403207;
 player_datas[1].avatar_id = 403905;
 player_datas[2].avatar_id = 404806;

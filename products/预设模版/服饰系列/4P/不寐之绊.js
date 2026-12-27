@@ -7,10 +7,10 @@ clearProject();
 // 桌布-禁锢之武
 // 牌背-封印术
 
-player_datas[0].nickname = '不寐之绊';
-player_datas[1].nickname = '不寐之绊';
-player_datas[2].nickname = '不寐之绊';
-player_datas[3].nickname = '不寐之绊';
+player_datas[0].nickname = '一之濑空';
+player_datas[1].nickname = 'A-37';
+player_datas[2].nickname = '森川绫子';
+player_datas[3].nickname = '岚星';
 player_datas[0].avatar_id = 401306;
 player_datas[1].avatar_id = 404505;
 player_datas[2].avatar_id = 404805;

@@ -7,9 +7,9 @@ clearProject();
 // 头像框-窗外
 // 牌背-祥云兔
 
-player_datas[0].nickname = '迷人礼颂';
-player_datas[1].nickname = '迷人礼颂';
-player_datas[2].nickname = '迷人礼颂';
+player_datas[0].nickname = '夏弥尔';
+player_datas[1].nickname = '未来';
+player_datas[2].nickname = '汉娜';
 player_datas[0].avatar_id = 405404;
 player_datas[1].avatar_id = 406903;
 player_datas[2].avatar_id = 407703;

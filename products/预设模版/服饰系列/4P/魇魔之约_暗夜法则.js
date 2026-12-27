@@ -9,10 +9,10 @@ clearProject();
 // 立直-断罪
 // 立直-蝶惑
 
-player_datas[0].nickname = '暗夜法则';
-player_datas[1].nickname = '魇魔之约';
-player_datas[2].nickname = '魇魔之约';
-player_datas[3].nickname = '暗夜法则';
+player_datas[0].nickname = '藤田佳奈';
+player_datas[1].nickname = '八木唯';
+player_datas[2].nickname = '明智英树';
+player_datas[3].nickname = '如月莲';
 player_datas[0].avatar_id = 400304;
 player_datas[1].avatar_id = 400704;
 player_datas[2].avatar_id = 401403;

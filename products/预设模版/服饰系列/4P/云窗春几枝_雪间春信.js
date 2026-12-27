@@ -13,10 +13,10 @@ clearProject();
 // 立直-行云
 // 头像框-北风之诗
 
-player_datas[0].nickname = '雪间春信';
-player_datas[1].nickname = '雪间春信';
-player_datas[2].nickname = '云窗春几枝';
-player_datas[3].nickname = '云窗春几枝';
+player_datas[0].nickname = '相原舞';
+player_datas[1].nickname = '艾因';
+player_datas[2].nickname = '七海礼奈';
+player_datas[3].nickname = '如月彩音';
 player_datas[0].avatar_id = 400508;
 player_datas[1].avatar_id = 402505;
 player_datas[2].avatar_id = 404405;

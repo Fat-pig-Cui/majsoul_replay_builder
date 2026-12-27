@@ -7,10 +7,10 @@ clearProject();
 // 桌布-仙境茶话会
 // 牌背-三月兔
 
-player_datas[0].nickname = '新岁添喜';
-player_datas[1].nickname = '甜蜜魔法';
-player_datas[2].nickname = '新岁添喜';
-player_datas[3].nickname = '甜蜜魔法';
+player_datas[0].nickname = '五十岚阳菜';
+player_datas[1].nickname = '福姬';
+player_datas[2].nickname = '姬川响';
+player_datas[3].nickname = '莱恩';
 player_datas[0].avatar_id = 402005;
 player_datas[1].avatar_id = 403804;
 player_datas[2].avatar_id = 404603;

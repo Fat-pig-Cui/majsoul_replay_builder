@@ -10,10 +10,10 @@ clearProject();
 
 // 此外还有活动获得的 称号-一姬当千 和 动态桌布-捞金鱼 (没加入views)
 
-player_datas[0].nickname = '命运之夏';
-player_datas[1].nickname = '命运之夏';
-player_datas[2].nickname = '命运之夏';
-player_datas[3].nickname = '命运之夏';
+player_datas[0].nickname = '卡维';
+player_datas[1].nickname = '明智英树';
+player_datas[2].nickname = '二之宫花';
+player_datas[3].nickname = '艾因';
 player_datas[0].avatar_id = 401003;
 player_datas[1].avatar_id = 401404;
 player_datas[2].avatar_id = 401707;

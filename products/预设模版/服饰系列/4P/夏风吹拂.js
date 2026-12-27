@@ -10,10 +10,10 @@ clearProject();
 
 // 此外还有活动获得的 称号-勇喵小队 和 牌面-飞鸟与鱼
 
-player_datas[0].nickname = '夏风吹拂';
-player_datas[1].nickname = '夏风吹拂';
-player_datas[2].nickname = '夏风吹拂';
-player_datas[3].nickname = '夏风吹拂';
+player_datas[0].nickname = '雏桃';
+player_datas[1].nickname = '小野寺七羽';
+player_datas[2].nickname = '青鸾';
+player_datas[3].nickname = '玖辻';
 player_datas[0].avatar_id = 402606;
 player_datas[1].avatar_id = 405304;
 player_datas[2].avatar_id = 406704;

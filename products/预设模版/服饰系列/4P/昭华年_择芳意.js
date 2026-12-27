@@ -15,10 +15,10 @@ clearProject();
 // 桌布-乾坤福袋
 // 牌背-花灯
 
-player_datas[0].nickname = '昭华年';
-player_datas[1].nickname = '昭华年';
-player_datas[2].nickname = '择芳意';
-player_datas[3].nickname = '择芳意';
+player_datas[0].nickname = '相原舞';
+player_datas[1].nickname = '雏桃';
+player_datas[2].nickname = '辉夜姬';
+player_datas[3].nickname = '艾丽莎';
 player_datas[0].avatar_id = 400504;
 player_datas[1].avatar_id = 402603;
 player_datas[2].avatar_id = 402904;

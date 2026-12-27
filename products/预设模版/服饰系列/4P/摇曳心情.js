@@ -7,10 +7,10 @@ clearProject();
 // 立直-南瓜夜行
 // 对局音乐-一千零一夜 (未加入 views)
 
-player_datas[0].nickname = '摇曳心情';
-player_datas[1].nickname = '摇曳心情';
-player_datas[2].nickname = '摇曳心情';
-player_datas[3].nickname = '摇曳心情';
+player_datas[0].nickname = '辉夜姬';
+player_datas[1].nickname = '泷川夏彦';
+player_datas[2].nickname = '岚星';
+player_datas[3].nickname = '希里';
 player_datas[0].avatar_id = 402907;
 player_datas[1].avatar_id = 404905;
 player_datas[2].avatar_id = 407404;

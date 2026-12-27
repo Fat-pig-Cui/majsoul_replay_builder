@@ -14,10 +14,10 @@ clearProject();
 
 // 此外还有活动获得的 头像框-豆芽
 
-player_datas[0].nickname = '海滩派对';
-player_datas[1].nickname = '海滩派对';
-player_datas[2].nickname = '海滩派对';
-player_datas[3].nickname = '海滩派对';
+player_datas[0].nickname = '一姬';
+player_datas[1].nickname = '相原舞';
+player_datas[2].nickname = '抚子';
+player_datas[3].nickname = '九条璃雨';
 player_datas[0].avatar_id = 400103;
 player_datas[1].avatar_id = 400503;
 player_datas[2].avatar_id = 400603;

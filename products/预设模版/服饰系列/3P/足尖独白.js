@@ -7,9 +7,9 @@ clearProject();
 // 立直-一步之遥
 // 桌布-破茧
 
-player_datas[0].nickname = '足尖独白';
-player_datas[1].nickname = '足尖独白';
-player_datas[2].nickname = '足尖独白';
+player_datas[0].nickname = '凉宫杏树';
+player_datas[1].nickname = '柚';
+player_datas[2].nickname = '未来';
 player_datas[0].avatar_id = 402106;
 player_datas[1].avatar_id = 405906;
 player_datas[2].avatar_id = 406904;

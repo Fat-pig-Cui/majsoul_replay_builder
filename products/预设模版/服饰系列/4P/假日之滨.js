@@ -10,10 +10,10 @@ clearProject();
 
 // 此外还有活动获得的 称号-喵之一手 和 牌面-猫咪雀圣
 
-player_datas[0].nickname = '假日之滨';
-player_datas[1].nickname = '假日之滨';
-player_datas[2].nickname = '假日之滨';
-player_datas[3].nickname = '假日之滨';
+player_datas[0].nickname = '藤田佳奈';
+player_datas[1].nickname = '汪次郎';
+player_datas[2].nickname = '石原碓海';
+player_datas[3].nickname = '福姬';
 player_datas[0].avatar_id = 400305;
 player_datas[1].avatar_id = 401204;
 player_datas[2].avatar_id = 403104;

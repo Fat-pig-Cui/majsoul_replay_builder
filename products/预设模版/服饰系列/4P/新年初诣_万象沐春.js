@@ -17,10 +17,10 @@ clearProject();
 // 桌布-锦鲤游
 // 牌背-红包
 
-player_datas[0].nickname = '新年初诣';
-player_datas[1].nickname = '万象沐春';
-player_datas[2].nickname = '新年初诣';
-player_datas[3].nickname = '万象沐春';
+player_datas[0].nickname = '一姬';
+player_datas[1].nickname = '二阶堂美树';
+player_datas[2].nickname = '莎拉';
+player_datas[3].nickname = '二之宫花';
 player_datas[0].avatar_id = 400104;
 player_datas[1].avatar_id = 400206;
 player_datas[2].avatar_id = 401603;

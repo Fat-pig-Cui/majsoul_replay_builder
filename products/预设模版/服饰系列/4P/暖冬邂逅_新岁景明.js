@@ -10,10 +10,10 @@ clearProject();
 // 桌布-一番祥瑞录
 // 牌背-开运达摩
 
-player_datas[0].nickname = '暖冬邂逅';
-player_datas[1].nickname = '新岁景明';
-player_datas[2].nickname = '暖冬邂逅';
-player_datas[3].nickname = '暖冬邂逅';
+player_datas[0].nickname = '斋藤治';
+player_datas[1].nickname = '柚';
+player_datas[2].nickname = '四宫冬实';
+player_datas[3].nickname = '如月彩音';
 player_datas[0].avatar_id = 402304;
 player_datas[1].avatar_id = 405904;
 player_datas[2].avatar_id = 406604;
