@@ -22,8 +22,23 @@ HISTORICAL_PRODUCT_READMES = {
     "products/4P/影视作品名场面还原/MLeague/README.md",
     "products/根据可见手牌和牌河生成雀魂牌谱/第五届火龙果杯部分对局/README.md",
 }
-# 真实牌谱抄录文件，路径随上游目录保留 (经维护者确认加入允许名单)。
-ALLOWED_PRODUCT_PATHS = {
+# 真实牌谱白名单: 上游目录原样保留的真实牌谱脚本、说明和抄录 JSON，
+# 不适用中文路径、真实牌谱 UUID 与隐私标记检查。
+REAL_REPLAY_WHITELIST = {
+    "products/4P/其他牌谱/汪汪录名场面复刻/README.md",
+    "products/4P/其他牌谱/汪汪录名场面复刻/三十番报菜名.js",
+    "products/4P/其他牌谱/汪汪录名场面复刻/三家立直.js",
+    "products/4P/其他牌谱/汪汪录名场面复刻/仓颉造字.js",
+    "products/4P/其他牌谱/汪汪录名场面复刻/四连岭上.js",
+    "products/4P/其他牌谱/汪汪录名场面复刻/振双立一摸.js",
+    "products/4P/其他牌谱/汪汪录名场面复刻/无役岭上累满.js",
+    "products/4P/其他牌谱/第五届火龙果杯决赛/README.md",
+    "products/4P/其他牌谱/第五届火龙果杯决赛/1_第一场.js",
+    "products/4P/其他牌谱/第五届火龙果杯决赛/2_第二场.js",
+    "products/4P/其他牌谱/第五届火龙果杯决赛/3_第三场.js",
+    "products/4P/其他牌谱/第五届火龙果杯决赛/4_第四场.js",
+    "products/4P/十八倍铳满_一个真实存在的测试对局/README.md",
+    "products/4P/十八倍铳满_一个真实存在的测试对局/paipu.js",
     "products/4P/十八倍铳满_一个真实存在的测试对局/paipu_200610-50aa82d2-577d-4ac3-b0d9-838f1a1d9ac3.json",
 }
 FORBIDDEN_SUFFIXES = {
@@ -53,6 +68,9 @@ TEXT_PATTERNS = {
         r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"
     ),
     "AWS access key": re.compile(r"\bAKIA[A-Z0-9]{16}\b"),
+    "real replay uuid": re.compile(
+        r"\b\d{6}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b"
+    ),
 }
 SOURCE_SECRET_PATTERN = re.compile(
     r"base64\.b64decode\(\s*[\"'][A-Za-z0-9+/=]{16,}[\"']"
@@ -90,7 +108,7 @@ def main() -> None:
         for parent in Path(name).parents
         if parent.parts[:1] == ("products",)
     }
-    upstream_paths = product_sources | product_readmes | HISTORICAL_PRODUCT_READMES | ALLOWED_PRODUCT_PATHS
+    upstream_paths = product_sources | product_readmes | HISTORICAL_PRODUCT_READMES | REAL_REPLAY_WHITELIST
     for path in files:
         relative = path.relative_to(ROOT)
         preserves_upstream_name = unicodedata.normalize("NFC", relative.as_posix()) in upstream_paths
@@ -125,7 +143,8 @@ def main() -> None:
 
         # The checker contains the privacy signatures it enforces, so applying
         # those signatures to this source file would only detect their regexes.
-        if relative != Path("scripts/check_public_tree.py"):
+        if (relative != Path("scripts/check_public_tree.py")
+                and relative.as_posix() not in REAL_REPLAY_WHITELIST):
             for label, pattern in TEXT_PATTERNS.items():
                 if pattern.search(text):
                     errors.append(f"{label}: {relative}")

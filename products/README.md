@@ -53,4 +53,4 @@ node tools/convert_paipu.mjs 'products/4P/所有役满合集/01_单倍役满.js'
 
 `node tools/product_trace.mjs --all --write-index` 把每份成品展开成逐步 trace（写入 `tools/.local/traces/`），并更新 [trace_index.json](trace_index.json) 中的局数、番种、规则和结局摘要。意图层场景在 `scenes/`。 [trace 格式](../docs/product_trace_format.md)
 
-更新成品时同步登记原路径和预期小局数。进入公开仓库的脚本使用合成数据，并遵循公开文件检查。 [公开树检查](../scripts/check_public_tree.py)
+更新成品时同步登记原路径和预期小局数。进入公开仓库的脚本使用合成数据并遵循公开文件检查；`4P/其他牌谱/` 与 `4P/十八倍铳满_一个真实存在的测试对局/` 中的真实牌谱及说明列在公开树检查的白名单中，保留真实昵称与牌谱 UUID。 [公开树检查](../scripts/check_public_tree.py)

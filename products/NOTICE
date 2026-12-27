@@ -14,3 +14,9 @@ the open kan.
 The migrated Chinese documentation in products/ and docs/ is distributed under the MIT
 License. The documents retain upstream attribution and link to the original
 source.
+
+Exception: the scripts and documentation under products/4P/其他牌谱/ and
+products/4P/十八倍铳满_一个真实存在的测试对局/ are listed in
+REAL_REPLAY_WHITELIST in scripts/check_public_tree.py. They keep upstream player
+nicknames and real replay UUIDs, and the latter directory includes a real replay
+JSON file; the whitelist exempts them from the synthetic-data and path-name checks.
