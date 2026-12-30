@@ -63,6 +63,20 @@ test('trace 索引与成品清单逐项对应', () => {
         assert.equal(entry.rounds, manifest.scenarios[name].rounds, `${name} 局数与清单不一致`);
 });
 
+test('trace 索引为每个成品保留可检索的意图和特征标签', () => {
+    const index = readIndex();
+    const entries = Object.entries(index.products);
+    assert.equal(entries.length, Object.keys(readManifest().scenarios).length);
+    for (const [name, entry] of entries) {
+        assert.equal(typeof entry.intent, 'string', `${name} 缺少 intent`);
+        assert.ok(entry.intent.trim().length > 0, `${name} 的 intent 为空`);
+        assert.ok(Array.isArray(entry.tags) && entry.tags.length >= 2, `${name} 的 tags 信息不足`);
+        assert.equal(typeof entry.players, 'number', `${name} 缺少 players 摘要`);
+        assert.ok(Array.isArray(entry.features), `${name} 缺少 features 摘要`);
+        assert.ok(Array.isArray(entry.endings), `${name} 缺少 endings 摘要`);
+    }
+});
+
 test('抽样重新生成 trace 与索引摘要一致', async () => {
     const names = sampleNames(Object.keys(readManifest().scenarios), 6);
     assert.deepEqual(await checkAgainstIndex(names, readIndex()), []);

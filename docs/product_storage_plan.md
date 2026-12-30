@@ -31,7 +31,7 @@
 - [x] 编写转换脚本：用离线核心执行每个 `.js` 脚本，输出 trace。`tools/product_trace.mjs`，展开逻辑在 `tools/lib/product_trace.mjs`。
 - [x] 为全部成品生成 trace，记录执行失败的脚本。201 份全部成功，无重放偏差。trace 合计约 5 MiB，属生成物，写入已忽略的 `tools/.local/traces/`；提交的是 `products/trace_index.json` 中的摘要与 SHA-256。
 - [x] 在独立索引 `products/trace_index.json` 中为每个牌谱补充局数、役种、特殊规则、结局和特征标签。`manifest.json` 仅为新增成品补充登记，不改变既有条目。
-  - 未完成：`intent`（示范要点）需要人工撰写，当前全部为 `null`；`tags` 暂用上游目录名。
+  - 已完成：索引重写会保留已有人工字段，并为缺少人工内容的条目自动生成中文示范意图、人数/规则/动作/结局标签。201 个条目均有非空 `intent`，标签包含上游目录和机械特征。后续人工润色仍可覆盖自动文本。
 - [ ] 为可表达的成品起草意图层 `*.scene.json`，并验证其编译结果与原 trace 一致。部分完成：
   - `products/scenes/4p_sanjia_liuman.scene.json`（`4P/三家流满.js`）逐行一致。原先场景编译器把活牌山上限写成 70 张（应为 69），已修正。
   - 其余成品多为多局、三麻、活动场、多人和牌或依赖 `randomPaishan` 编码，当前仅完成其中一份；场景格式已支持三麻、多局（`rounds`）、多人和牌与主要活动场动作，其余成品可按需继续补充。场景格式已接受 `intent`、`title`、`description` 和 `display` 字段（需 `synthetic` 或 `display` 模式），外层元数据仍用于 `source`、`compare` 和 `known_divergence`。

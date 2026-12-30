@@ -44,6 +44,14 @@ test('单钓只听同一张字牌，查询结果可以安全修改', () => {
     assert.deepEqual(state.player_tiles[0], hand);
 });
 
+test('多面听与虚听边界按牌张余量分别返回', () => {
+    state.player_tiles[0] = separate('1112345678999m');
+    assert.deepEqual(calcTingpai(0).map(item => item.tile).sort(),
+        ['1m', '2m', '3m', '4m', '5m', '6m', '7m', '8m', '9m'].sort());
+    state.player_tiles[0] = separate('1111234567899m');
+    assert.ok(!calcTingpai(0).some(item => item.tile === '1m'));
+});
+
 for (const [fan, fu, expected] of [[1, 30, 240], [4, 40, 2000], [6, 30, 3000], [8, 30, 4000], [11, 30, 6000]]) {
     test(`立直麻将 ${fan} 番 ${fu} 符的基本点为 ${expected}`, () => {
         assert.equal(calcSudian({fans: [{id: 1, val: fan}], fu}), expected);

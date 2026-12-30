@@ -4,15 +4,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {planScene, SceneError, splitReplayRounds, verifyRoundReplay, verifySceneReplay} from './scene_authoring.mjs';
+import {compareNaturalness, planScene, SceneError, splitReplayRounds, verifyRoundReplay, verifySceneReplay} from './scene_authoring.mjs';
 import {validateSchema} from './scene_schema.mjs';
 import {checkFinalResult, checkResultAssertions, verifyRoundLedger} from './scene_results.mjs';
+import {generateStandardCandidates} from './target_solver.mjs';
 
 const converter = fileURLToPath(new URL('../convert_paipu.mjs', import.meta.url));
 
-/** 规划、交给离线核心转换并回读核验。target_candidates 按顺序尝试。 */
+/** 规划、按自然度排序后交给离线核心转换并回读核验。失败时继续尝试剩余候选。 */
 export function compileScene(scene) {
     if (scene && typeof scene === 'object' && scene.rounds !== undefined) return compileMatch(scene);
+    const targetFans = scene?.target?.fans;
+    if (targetFans !== undefined) return compileTargetFans(scene, targetFans);
     const targets = scene?.target_candidates;
     if (targets === undefined) return compileOne(scene);
     if (!Array.isArray(targets) || targets.length < 1 || targets.length > 16 || scene.target !== undefined)
@@ -20,9 +23,18 @@ export function compileScene(scene) {
             {hints: ['删除 target，或把它移入 target_candidates']});
     const {target_candidates: _, ...common} = scene;
     const failures = [];
+    const planned = [];
     for (const target of targets) {
+        try { planned.push({target, plan: planScene({...common, target})}); }
+        catch (error) {
+            if (!(error instanceof SceneError)) throw error;
+            failures.push(error.toJSON());
+        }
+    }
+    planned.sort((left, right) => compareNaturalness(left.plan.naturalness, right.plan.naturalness));
+    for (const {plan} of planned) {
         try {
-            return compileOne({...common, target});
+            return compilePlan(plan);
         } catch (error) {
             if (!(error instanceof SceneError)) throw error;
             failures.push(error.toJSON());
@@ -30,6 +42,26 @@ export function compileScene(scene) {
     }
     throw new SceneError('unsatisfied', '$.target_candidates', JSON.stringify(failures),
         {hints: ['逐个查看候选失败原因并修改对应 target']});
+}
+
+
+function compileTargetFans(scene, fans) {
+    if (!Array.isArray(fans) || !fans.length || scene.target_candidates !== undefined)
+        throw new SceneError('schema', '$.target.fans', '需要非空番种目标数组');
+    const {fans: _, ...target} = scene.target;
+    const candidates = generateStandardCandidates(fans, target.winning_tile);
+    const failures = [];
+    for (const concealed of candidates) {
+        try {
+            const assertions = {...(scene.assertions ?? {}), fans};
+            return compileOne({...scene, assertions, target: {...target, concealed_before_win: concealed}});
+        } catch (error) {
+            if (!(error instanceof SceneError)) throw error;
+            failures.push(error.toJSON());
+        }
+    }
+    throw new SceneError('unsatisfied', '$.target.fans', JSON.stringify({candidates: candidates.length, failures: failures.slice(-8)}),
+        {hints: ['减少番种约束，或改用 concealed_before_win 直接指定和牌前手牌']});
 }
 
 function compileOne(scene) {
@@ -228,15 +260,18 @@ function compileMatch(scene) {
         delete common.target;
         delete common.target_candidates;
         const failures = [];
+        const plannedCandidates = [];
         for (const target of candidates) {
-            let plan;
             try {
-                plan = target === null ? planScene(common) : planScene({...common, target});
+                const plan = target === null ? planScene(common) : planScene({...common, target});
+                plannedCandidates.push({target, plan});
             } catch (error) {
                 if (!(error instanceof SceneError)) throw error;
                 failures.push(error.toJSON());
-                continue;
             }
+        }
+        plannedCandidates.sort((left, right) => compareNaturalness(left.plan.naturalness, right.plan.naturalness));
+        for (const {plan} of plannedCandidates) {
             const nextPlans = [...plans, plan];
             const nextBodies = [...bodies, plan.roundLines];
             let nextConfig = configLines;

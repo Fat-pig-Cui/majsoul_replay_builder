@@ -139,10 +139,13 @@ test('multi-round scenes inherit scores, dealer, honba and riichi sticks from co
     // 局内断言失败带 rounds 前缀。
     assert.throws(() => compileScene({...scene, rounds: [{...scene.rounds[0], assertions: {winner: 2}}, scene.rounds[1]]}),
         error => error.code === 'assertion' && error.path.startsWith('$.rounds[0].assertions'));
-    // 多局字段与单局字段互斥；planScene 不支持多局。
+    // 多局字段与单局字段互斥；planScene 提供逐局声明式规划，compileScene 负责跨局回读。
     assert.throws(() => compileScene({...scene, hands: ['', '', '', '']}),
         error => error.code === 'schema' && error.path === '$.hands');
-    assert.throws(() => planScene(scene), error => error.code === 'schema' && error.path === '$.rounds');
+    const plannedMatch = planScene(scene);
+    assert.equal(plannedMatch.multi_round, true);
+    assert.equal(plannedMatch.rounds.length, 2);
+    assert.equal(plannedMatch.rounds[0].round.ben, 2);
     assert.throws(() => compileScene({...scene, final: {ranking: [0, 1, 2, 3]}}),
         error => error.code === 'assertion' && error.path === '$.final.ranking');
 
@@ -286,6 +289,27 @@ test('multi-round candidates fall back when later verification fails', () => {
         targetM, {...targetM, suit: 's', winning_tile: '5s'}]}]}),
     error => error.code === 'unsatisfied' && error.path === '$.rounds[0].target_candidates');
 });
+
+test('target candidates prefer the higher naturalness score before core fallback', () => {
+    const scene = {
+        version: 1, seed: 45,
+        target_candidates: [
+            {shape: 'pure_nine_gates', suit: 'm', seat: 1, riichi_turn: 2, win_turn: 9, winning_tile: '5m'},
+            {shape: 'pure_nine_gates', suit: 'm', seat: 1, riichi_turn: 2, win_turn: 7, winning_tile: '5m'},
+        ],
+    };
+    const compiled = compileScene(scene);
+    assert.equal(compiled.plan.terminal.win_turn, 7);
+});
+
+test('target fan search generates a standard hand and verifies it with the core', () => {
+    const compiled = compileScene({version: 1, seed: 17, target: {
+        fans: [{id: 12}], seat: 1, riichi_turn: 2, win_turn: 7, winning_tile: '5m',
+    }});
+    const hule = compiled.replay.data.data.actions.at(-1).result.data.hules[0];
+    assert.ok(hule.fans.some(fan => fan.id === 12));
+});
+
 
 test('strict mode metadata and display fields are gated by mode capabilities', () => {
     const base = nineGates();

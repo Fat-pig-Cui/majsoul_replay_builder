@@ -196,6 +196,19 @@ function discardChoice(hand, strategy, safeAgainst) {
 const actionFields = {
     draw: ['op', 'seat', 'tile'],
     discard: ['op', 'seat', 'tile', 'riichi', 'anpai'],
+    auto_call: ['op', 'seat'],
+    auto_riichi: ['op', 'seat'],
+    auto_kan: ['op', 'seat'],
+    auto_added_kan: ['op', 'seat'],
+    auto_rinshan: ['op', 'seat'],
+    auto_chankan: ['op', 'seat'],
+    auto_haitei: ['op', 'seat'],
+    auto_houtei: ['op', 'seat'],
+    auto_pass: ['op', 'seat'],
+    auto_win: ['op', 'seat', 'seats'],
+    auto_rank: ['op'],
+    auto_mute: ['op', 'seat'],
+    auto_point_diff: ['op'],
     chi: ['op', 'seat', 'tiles'],
     pon: ['op', 'seat', 'tiles'],
     open_kan: ['op', 'seat', 'tiles'],
@@ -209,6 +222,7 @@ const actionFields = {
     unveil: ['op', 'seat', 'lock'],
     huanpai: ['op', 'type', 'tiles'],
     dingque: ['op', 'gaps'],
+    muyu: ['op', 'muyu_seats'],
     exhaustive: ['op', 'seat'],
 };
 
@@ -220,6 +234,9 @@ function validateAction(action, path, players) {
     const {op} = action;
     fields(action, actionFields[op], path);
     if (action.seat !== undefined) integer(action.seat, 0, players - 1, path + '.seat');
+    if (op === 'auto_call' || op === 'auto_riichi' || op === 'auto_kan' || op === 'auto_added_kan'
+        || op === 'auto_rinshan' || op === 'auto_chankan' || op === 'auto_haitei' || op === 'auto_houtei'
+        || op === 'auto_pass' || op === 'auto_win' || op === 'auto_mute') integer(action.seat, 0, players - 1, path + '.seat');
     if (action.riichi !== undefined)
         requireScene(op === 'discard' && typeof action.riichi === 'boolean',
             'schema', path + '.riichi', '仅切牌动作接受布尔值立直标志');
@@ -295,6 +312,9 @@ function validateAction(action, path, players) {
         requireScene(typeof action.gaps === 'string' && action.gaps.length === 4 && /^[mps]+$/.test(action.gaps),
             'schema', path + '.gaps', '定缺需要四家花色字符串');
     }
+    if (op === 'muyu')
+        requireScene(typeof action.muyu_seats === 'string' && /^[0-3]*$/.test(action.muyu_seats),
+            'schema', path + '.muyu_seats', '龙之目玉需要座位队列字符串');
     return {...action};
 }
 
@@ -703,6 +723,122 @@ function engineCall(S, action, path) {
     S.lastPath = path;
 }
 
+function automaticCall(S, seat, path) {
+    const last = S.lastDiscard;
+    const hand = handCodes(S, seat);
+    const same = hand.filter(value => kind(value) === kind(last.tile));
+    if (same.length >= 3) return {op: 'open_kan', seat, tiles: same.slice(0, 3).join('')};
+    if (same.length >= 2) return {op: 'pon', seat, tiles: same.slice(0, 2).join('')};
+    if (S.players === 4 && seat === (last.seat + 1) % S.players && last.tile[1] !== 'z') {
+        const rank = Number(kind(last.tile)[0]);
+        const suit = last.tile[1];
+        for (const [left, right] of [[rank - 2, rank - 1], [rank - 1, rank + 1], [rank + 1, rank + 2]]) {
+            if (left < 1 || right > 9) continue;
+            const first = hand.find(value => kind(value) === left + suit);
+            const second = hand.find(value => kind(value) === right + suit && value !== first);
+            if (first && second) return {op: 'chi', seat, tiles: first + second};
+        }
+    }
+    fail(S, 'state', path, `座位 ${seat} 没有可自动副露的动作`, {source: S.lastPath,
+        hints: ['改用显式 chi、pon 或 open_kan，并提供具体牌张']});
+}
+
+function engineAutoCall(S, action, path) {
+    if (!(S.phase === 'draw' && !S.pendingReplacement && S.lastDiscard && !S.lastDiscard.hidden))
+        fail(S, 'state', path, '自动副露需要上一张公开舍牌', {source: S.lastPath});
+    engineCall(S, automaticCall(S, action.seat, path), path);
+}
+
+function engineAutoRiichi(S, action, path) {
+    if (S.phase !== 'discard' || S.seat !== action.seat)
+        fail(S, 'state', path, '自动立直需要当前座位处于切牌阶段', {source: S.lastPath});
+    engineDiscard(S, {seat: action.seat, riichi: true}, path);
+}
+
+function engineAutoKan(S, action, path) {
+    if (S.phase !== 'discard' || S.seat !== action.seat)
+        fail(S, 'state', path, '自动暗杠需要当前座位处于切牌阶段', {source: S.lastPath});
+    const hand = handCodes(S, action.seat);
+    const tile = [...new Set(hand.map(kind))].find(value => hand.filter(item => kind(item) === value).length >= 4);
+    if (tile === undefined)
+        fail(S, 'state', path, `座位 ${action.seat} 没有可自动暗杠的牌`, {source: `$.hands[${action.seat}]`});
+    engineSelfKan(S, {op: 'closed_kan', seat: action.seat, tile}, path);
+}
+
+function engineAutoAddedKan(S, action, path) {
+    if (S.phase !== 'discard' || S.seat !== action.seat)
+        fail(S, 'state', path, '自动加杠需要当前座位处于切牌阶段', {source: S.lastPath});
+    const hand = handCodes(S, action.seat);
+    const tile = S.melds[action.seat].map(meld => meld.op === 'pon'
+        ? hand.find(value => kind(value) === kind(meld.tiles[0].tile)) : undefined).find(Boolean);
+    if (tile === undefined || !hand.some(value => kind(value) === kind(tile)))
+        fail(S, 'state', path, `座位 ${action.seat} 没有可自动加杠的副露`, {source: `$.melds[${action.seat}]`});
+    engineSelfKan(S, {op: 'added_kan', seat: action.seat, tile}, path);
+}
+
+function engineAutoRinshan(S, action, path) {
+    if (!(S.phase === 'draw' && S.pendingReplacement && S.seat === action.seat))
+        fail(S, 'state', path, '岭上和需要等待杠后补摸', {source: S.lastPath});
+    engineDraw(S, {}, path);
+    engineWin(S, {seat: action.seat}, path);
+}
+
+function engineAutoChankan(S, action, path) {
+    if (!(S.phase === 'draw' && S.pendingReplacement && S.kanTile))
+        fail(S, 'state', path, '抢杠和需要等待加杠后的和牌窗口', {source: S.lastPath});
+    engineWin(S, {seat: action.seat}, path);
+}
+
+function advanceToLastDraw(S, path) {
+    if (S.phase === 'discard') engineDiscard(S, {}, path);
+    while (S.draws + S.replacementDraws < S.liveWall - 1) {
+        engineDraw(S, {}, path);
+        engineDiscard(S, {}, path);
+    }
+    engineDraw(S, {}, path);
+}
+
+function engineAutoHaitei(S, action, path) {
+    advanceToLastDraw(S, path);
+    engineWin(S, {seat: action.seat}, path);
+}
+
+function engineAutoHoutei(S, action, path) {
+    advanceToLastDraw(S, path);
+    engineDiscard(S, {}, path);
+    engineWin(S, {seat: action.seat}, path);
+}
+
+function engineAutoPass(S, action, path) {
+    if (S.terminal) fail(S, 'state', path, '终局后不能弃和', {source: S.lastPath});
+    S.lines.push(`// auto_pass(${action.seat})`);
+    S.lastPath = path;
+}
+
+function engineAutoWin(S, action, path) {
+    engineWin(S, action.seats ? {seats: action.seats} : {seat: action.seat}, path);
+}
+
+function engineAutoRank(S, path) {
+    S.final = {ranking: S.scores.map((score, seat) => ({score, seat}))
+        .sort((left, right) => right.score - left.score || left.seat - right.seat)
+        .map(item => item.seat)};
+    S.lines.push('// auto_rank');
+    S.lastPath = path;
+}
+
+function engineAutoMute(S, action, path) {
+    if (S.terminal) fail(S, 'state', path, '终局后不能声明默听', {source: S.lastPath});
+    S.lines.push(`// auto_mute(${action.seat})`);
+    S.lastPath = path;
+}
+
+function engineAutoPointDiff(S, path) {
+    S.final = {...(S.final ?? {}), points: [...S.scores]};
+    S.lines.push('// auto_point_diff');
+    S.lastPath = path;
+}
+
 function engineSelfKan(S, action, path) {
     const {op} = action;
     const seat = S.seat;
@@ -934,6 +1070,14 @@ function engineDingque(S, action, path) {
     S.lastPath = path;
 }
 
+function engineMuyu(S, action, path) {
+    if (!/^[0-3]*$/.test(action.muyu_seats))
+        fail(S, 'schema', path + '.muyu_seats', '龙之目玉座位队列只能包含 0–3');
+    S.lines.push(`setMuyuSeats(${JSON.stringify(action.muyu_seats)})`);
+    S.muyuSeats = action.muyu_seats;
+    S.lastPath = path;
+}
+
 function engineExhaustive(S, path) {
     if (S.phase === 'draw' && !S.pendingReplacement && S.draws + S.replacementDraws >= S.liveWall && !S.lastDiscard) {
         S.lines.push('huangpai()');
@@ -957,13 +1101,27 @@ function engineExhaustive(S, path) {
 function applyAction(S, action, path) {
     if (S.terminal) fail(S, 'state', path, '终局动作之后仍有动作', {source: S.lastPath});
     const {op} = action;
-    if (action.seat !== undefined && !['win', 'unveil', 'abort', 'huanpai', 'dingque', 'exhaustive', 'kita'].includes(op)
+    if (action.seat !== undefined && !['win', 'unveil', 'abort', 'huanpai', 'dingque', 'exhaustive', 'kita', 'auto_call', 'auto_riichi', 'auto_kan', 'auto_added_kan',
+        'auto_rinshan', 'auto_chankan', 'auto_haitei', 'auto_houtei', 'auto_pass', 'auto_win', 'auto_rank', 'auto_mute', 'auto_point_diff'].includes(op)
         && !callOps.includes(op) && op !== 'closed_kan' && op !== 'added_kan'
         && action.seat !== S.seat)
         fail(S, 'state', path, '座位与轮转顺序不一致', {source: S.lastPath,
             hints: [`当前应由座位 ${S.seat} 行动`]});
     if (op === 'draw') engineDraw(S, action, path);
     else if (op === 'discard') engineDiscard(S, action, path);
+    else if (op === 'auto_call') engineAutoCall(S, action, path);
+    else if (op === 'auto_riichi') engineAutoRiichi(S, action, path);
+    else if (op === 'auto_kan') engineAutoKan(S, action, path);
+    else if (op === 'auto_added_kan') engineAutoAddedKan(S, action, path);
+    else if (op === 'auto_rinshan') engineAutoRinshan(S, action, path);
+    else if (op === 'auto_chankan') engineAutoChankan(S, action, path);
+    else if (op === 'auto_haitei') engineAutoHaitei(S, action, path);
+    else if (op === 'auto_houtei') engineAutoHoutei(S, action, path);
+    else if (op === 'auto_pass') engineAutoPass(S, action, path);
+    else if (op === 'auto_win') engineAutoWin(S, action, path);
+    else if (op === 'auto_rank') engineAutoRank(S, path);
+    else if (op === 'auto_mute') engineAutoMute(S, action, path);
+    else if (op === 'auto_point_diff') engineAutoPointDiff(S, path);
     else if (callOps.includes(op)) engineCall(S, action, path);
     else if (op === 'closed_kan' || op === 'added_kan') engineSelfKan(S, action, path);
     else if (op === 'kita') engineKita(S, action, path);
@@ -972,6 +1130,7 @@ function applyAction(S, action, path) {
     else if (op === 'unveil') engineUnveil(S, action, path);
     else if (op === 'huanpai') engineHuanpai(S, action, path);
     else if (op === 'dingque') engineDingque(S, action, path);
+    else if (op === 'muyu') engineMuyu(S, action, path);
     else if (op === 'fill' || op === 'advance') {
         if (action.seat !== undefined) fail(S, 'state', path, 'fill 需要等待普通摸牌的状态', {source: S.lastPath});
         if (!(S.phase === 'draw' && !S.pendingReplacement)) fail(S, 'state', path, 'fill 需要等待普通摸牌的状态', {source: S.lastPath});
@@ -1055,6 +1214,7 @@ function buildStateView(S) {
             tile: entry.tile, tile_id: entry.id, riichi: entry.riichi, anpai: entry.anpai, called: entry.called,
         }))),
         scores: [...S.scores],
+        muyu_seats: S.muyuSeats,
         riichi_sticks: S.riichiSticks,
         wall_remaining: S.wall.slice(S.draws, S.wall.length - S.replacementDraws),
         wall_remaining_ids: S.wallIds.slice(S.draws, S.wallIds.length - S.replacementDraws),
@@ -1064,13 +1224,24 @@ function buildStateView(S) {
 }
 
 function naturalnessOf(S) {
-    return {
+    const stats = {
         strategy: S.strategies,
         draws: S.draws,
         discards: S.history.filter(action => action.op === 'discard').length,
         hand_discards: S.history.filter((action, index) => action.op === 'discard'
             && S.history[index - 1]?.op === 'draw' && S.history[index - 1].tile !== action.tile).length,
     };
+    return {...stats, score: Math.max(0, 100 - stats.hand_discards * 5)};
+}
+
+export function compareNaturalness(left, right) {
+    return (right?.score ?? 0) - (left?.score ?? 0)
+        || (left?.hand_discards ?? 0) - (right?.hand_discards ?? 0)
+        || (left?.discards ?? 0) - (right?.discards ?? 0);
+}
+
+export function rankScenePlans(plans) {
+    return [...plans].sort((left, right) => compareNaturalness(left.naturalness, right.naturalness));
 }
 
 function checkAssertions(S, assertions) {
@@ -1127,6 +1298,7 @@ function emptyEngine(scene, ctx) {
         lastCall: -1, declarations: Array(players).fill(null), locked: Array(players).fill(false),
         scores: [...startScores], riichiSticks,
         history: [], flow: [], lines: [], terminal: null,
+        muyuSeats: '',
         lastPath: '$', beginTiles: [],
     };
     return S;
@@ -1139,8 +1311,8 @@ export function planScene(scene) {
         'strategy', 'assertions', 'mode', 'rules', 'constraints', 'allow_partial', 'after_target', 'scores', 'final', 'rounds', 'initial',
         'intent', 'title', 'description', 'display'], '$');
     requireScene(scene.version === 1, 'schema', '$.version', '仅支持版本 1');
-    requireScene(scene.rounds === undefined && scene.initial === undefined, 'schema', '$.rounds',
-        '多局场景需要由 compileScene 编译', {hints: ['使用 tools/compile_scene.mjs 或 tools/lib/scene_compiler.mjs 的 compileScene()']});
+    if (scene.rounds !== undefined || scene.initial !== undefined)
+        return planMatchRounds(scene);
     const seed = integer(scene.seed ?? 1, 0, 0xffffffff, '$.seed');
     const players = scene.players ?? 4;
     requireScene(players === 4 || players === 3, 'schema', '$.players', '当前支持四麻和三麻');
@@ -1233,9 +1405,23 @@ export function planScene(scene) {
     let targetAutoAssertions = {};
     if (scene.target !== undefined) {
         const target = scene.target;
-        fields(target, ['shape', 'suit', 'seat', 'riichi_turn', 'win_turn', 'winning_tile', 'concealed_before_win'], '$.target');
+        fields(target, ['shape', 'suit', 'seat', 'zimo', 'source_seat', 'dora', 'ura_dora', 'aka_dora', 'riichi_turn', 'win_turn', 'winning_tile', 'concealed_before_win'], '$.target');
         const winner = integer(target.seat, 0, players - 1, '$.target.seat');
         requireScene(winner !== dealer, 'target', '$.target.seat', '逆向模板需要闲家');
+        const zimo = target.zimo ?? true;
+        requireScene(typeof zimo === 'boolean', 'schema', '$.target.zimo', '需要布尔值');
+        const sourceSeat = target.source_seat === undefined ? undefined
+            : integer(target.source_seat, 0, players - 1, '$.target.source_seat');
+        const wantedDora = target.dora === undefined ? undefined : integer(target.dora, 0, 20, '$.target.dora');
+        const wantedUraDora = target.ura_dora === undefined ? undefined : integer(target.ura_dora, 0, 20, '$.target.ura_dora');
+        const wantedAkaDora = target.aka_dora === undefined ? undefined : integer(target.aka_dora, 0, 4, '$.target.aka_dora');
+        if (!zimo) {
+            requireScene(sourceSeat !== undefined && sourceSeat !== winner, 'target', '$.target.source_seat',
+                '荣和目标需要不同于和牌者的放铳座位');
+        } else {
+            requireScene(sourceSeat === undefined, 'target', '$.target.source_seat',
+                '自摸目标不能指定放铳座位');
+        }
         const prefixActions = actions.map((action, index) => ({action: validateAction(action, '$.actions[' + index + ']', players), path: '$.actions[' + index + ']'}));
         const prefixInfo = walkPrefix(prefixActions, {players, dealer, winner});
         const stopEarly = afterTarget.length > 0;
@@ -1277,6 +1463,24 @@ export function planScene(scene) {
         }
         if (!stopEarly && templateFan !== undefined)
             assertions.fan_ids = [...new Set([...(assertions.fan_ids ?? []), templateFan])];
+
+        if (wantedAkaDora !== undefined) {
+            const existingAka = wanted.filter(value => value.startsWith('0')).length
+                + (winningTile?.startsWith('0') ? 1 : 0);
+            const replaceable = wanted.map((value, index) => ({value, index}))
+                .filter(item => item.value[0] === '5' && item.value[1] !== 'z');
+            requireScene(existingAka <= wantedAkaDora && existingAka + replaceable.length >= wantedAkaDora,
+                'target', '$.target.aka_dora', '目标手牌没有足够的五牌安排赤宝牌');
+            let remaining = wantedAkaDora - existingAka;
+            for (const item of replaceable) {
+                if (remaining <= 0) break;
+                wanted[item.index] = '0' + item.value[1];
+                remaining--;
+            }
+            requireScene(assertions.aka_dora === undefined || assertions.aka_dora === wantedAkaDora,
+                'target', '$.assertions.aka_dora', 'aka_dora 断言与目标冲突');
+            if (assertions.aka_dora === undefined) assertions.aka_dora = wantedAkaDora;
+        }
 
         const missing = [...wanted];
         const surplus = [];
@@ -1328,7 +1532,15 @@ export function planScene(scene) {
         }
         initial[winner].push(...missing);
 
-        const winIndex = stopEarly ? -1 : liveIndexFor(winTurn);
+        const eventSeat = zimo ? winner : sourceSeat;
+        const liveIndexForEvent = turn => {
+            const k = turn - turns[eventSeat];
+            if (k < 1) return -1;
+            const nextSeat = (phase === 'discard' ? seat + 1 : seat) % players;
+            const f = ((eventSeat - nextSeat + players) % players) + 1 + (k - 1) * players;
+            return draws + f - 1;
+        };
+        const winIndex = stopEarly ? -1 : liveIndexForEvent(winTurn);
         if (!stopEarly) {
             requireScene(!fixed[winIndex] || fixed[winIndex] === winningTile,
                 'target', '$.target.winning_tile', '和牌摸牌位置已有冲突牌张', {source: sources[winIndex],
@@ -1336,28 +1548,100 @@ export function planScene(scene) {
                         '修改 win_turn、winning_tile，或删除占用该位置的约束']});
             fixed[winIndex] = winningTile;
             sources[winIndex] = '$.target.winning_tile';
+
+            if (wantedDora !== undefined) {
+                const indicatorIndex = profile.wall - doraIndicatorPositions(players)[0];
+                const nextDora = indicator => {
+                    const normalized = kind(indicator);
+                    const rank = Number(normalized[0]);
+                    const suit = normalized[1];
+                    if (suit === 'm' || suit === 'p' || suit === 's') return (rank === 9 ? 1 : rank + 1) + suit;
+                    if (suit === 'z' && rank <= 4) return (rank === 4 ? 1 : rank + 1) + suit;
+                    return (rank === 7 ? 5 : rank + 1) + suit;
+                };
+                const handForDora = [...wanted, winningTile];
+                const doraCount = indicator => handForDora.filter(value => kind(value) === nextDora(indicator)).length;
+                const candidates = fixed[indicatorIndex] === undefined
+                    ? kindsFor(players).sort((left, right) => Number(handForDora.some(value => kind(value) === kind(left)))
+                        - Number(handForDora.some(value => kind(value) === kind(right))))
+                    : [fixed[indicatorIndex]];
+                const indicator = candidates.find(value => doraCount(value) === wantedDora);
+                requireScene(indicator !== undefined, 'target', '$.target.dora',
+                    `无法从和牌形反向安排 ${wantedDora} 番表宝牌`, {source: '$.wall.tail',
+                        hints: ['改用可由目标手牌组成的 dora 数，或直接固定 wall.tail']});
+                fixed[indicatorIndex] = indicator;
+                sources[indicatorIndex] = '$.target.dora';
+                // 固定其余死牌位置，避免未指定的里宝/岭上位置因随机牌山改变目标回放的可复现性。
+                // 这些牌不参与表宝牌反向求解，但仍受完整牌张预算约束。
+                const used = new Map();
+                for (const hand of initial)
+                    for (const value of hand) used.set(value, (used.get(value) ?? 0) + 1);
+                for (const value of fixed)
+                    if (value !== undefined) used.set(value, (used.get(value) ?? 0) + 1);
+                const deadCandidates = kindsFor(players);
+                const protectedUraIndex = wantedUraDora === undefined ? -1
+                    : profile.wall - doraIndicatorPositions(players)[1];
+                for (let position = profile.wall - profile.dead; position < profile.wall; position++) {
+                    if (fixed[position] !== undefined || position === protectedUraIndex) continue;
+                    const value = deadCandidates.find(candidate => (used.get(candidate) ?? 0) < (profile.budget.get(candidate) ?? 0));
+                    requireScene(value !== undefined, 'target', '$.target.dora', '无法为反向宝牌目标安排完整死牌区');
+                    fixed[position] = value;
+                    sources[position] = '$.target.dora';
+                    used.set(value, (used.get(value) ?? 0) + 1);
+                }
+                requireScene(assertions.dora === undefined || assertions.dora === wantedDora,
+                    'target', '$.assertions.dora', 'dora 断言与目标冲突');
+                if (assertions.dora === undefined) assertions.dora = wantedDora;
+            }
+            if (wantedUraDora !== undefined) {
+                const uraIndex = profile.wall - doraIndicatorPositions(players)[1];
+                const handForUra = [...wanted, winningTile];
+                const nextUra = indicator => {
+                    const normalized = kind(indicator);
+                    const rank = Number(normalized[0]);
+                    const suit = normalized[1];
+                    if (suit === 'm' || suit === 'p' || suit === 's') return (rank === 9 ? 1 : rank + 1) + suit;
+                    if (suit === 'z' && rank <= 4) return (rank === 4 ? 1 : rank + 1) + suit;
+                    return (rank === 7 ? 5 : rank + 1) + suit;
+                };
+                const uraCount = indicator => handForUra.filter(value => kind(value) === nextUra(indicator)).length;
+                const candidates = fixed[uraIndex] === undefined
+                    ? kindsFor(players).sort((left, right) => Number(handForUra.some(value => kind(value) === kind(left)))
+                        - Number(handForUra.some(value => kind(value) === kind(right))))
+                    : [fixed[uraIndex]];
+                const indicator = candidates.find(value => uraCount(value) === wantedUraDora);
+                requireScene(indicator !== undefined, 'target', '$.target.ura_dora',
+                    `无法从和牌形反向安排 ${wantedUraDora} 番里宝牌`, {source: '$.wall.tail',
+                        hints: ['改用可由目标手牌组成的 ura_dora 数，或直接固定 wall.tail']});
+                fixed[uraIndex] = indicator;
+                sources[uraIndex] = '$.target.ura_dora';
+                requireScene(assertions.ura_dora === undefined || assertions.ura_dora === wantedUraDora,
+                    'target', '$.assertions.ura_dora', 'ura_dora 断言与目标冲突');
+                if (assertions.ura_dora === undefined) assertions.ura_dora = wantedUraDora;
+            }
         }
 
         // 生成动作：先补齐前缀末尾的切牌，再按巡目生成摸切，最后自动和牌或接 after_target。
         const generated = [];
         if (phase === 'discard') generated.push({action: {op: 'discard', seat}, path: '$.target'});
         const endTurn = stopEarly ? riichiTurn : winTurn;
-        const lastTurn = stopEarly ? riichiTurn : winTurn - 1;
         const endSeat = phase === 'discard' ? (seat + 1) % players : seat;
-        const endF = ((winner - endSeat + players) % players) + 1 + (endTurn - winnerTurns - 1) * players;
+        const endF = ((eventSeat - endSeat + players) % players) + 1
+            + (endTurn - turns[eventSeat] - 1) * players;
         const startF = 1;
         for (let f = startF; f <= endF; f++) {
             const drawer = (endSeat + f - 1) % players;
             const liveIndex = draws + f - 1;
             generated.push({action: {op: 'draw'}, path: '$.target'});
             const isFinalDraw = f === endF && !stopEarly;
-            if (isFinalDraw) continue;
+            if (isFinalDraw && zimo) continue;
             const discardAction = {op: 'discard'};
             if (drawer === winner) {
                 const exchange = exchanges.get(liveIndex);
                 if (exchange !== undefined) discardAction.tile = exchange;
                 if (liveIndex === riichiIndex) discardAction.riichi = true;
             }
+            if (isFinalDraw && !zimo) discardAction.tile = winningTile;
             generated.push({action: discardAction, path: '$.target'});
         }
         if (stopEarly) {
@@ -1365,7 +1649,8 @@ export function planScene(scene) {
                 generated.push({action: validateAction(action, '$.after_target[' + index + ']', players), path: '$.after_target[' + index + ']'}));
         } else {
             generated.push({action: {op: 'win', seat: winner}, path: '$.target'});
-            for (const [key, value] of Object.entries({winner, zimo: true, ippatsu: winTurn === riichiTurn + 1,
+            const ippatsu = zimo ? winTurn === riichiTurn + 1 : false;
+            for (const [key, value] of Object.entries({winner, zimo, ippatsu,
                 riichi_turn: riichiTurn, win_turn: winTurn, winning_tile: winningTile})) {
                 requireScene(assertions[key] === undefined || assertions[key] === value,
                     'target', '$.assertions.' + key, '断言与目标冲突');
@@ -1504,6 +1789,36 @@ export function planScene(scene) {
     return finalizePlan(S);
 }
 
+// 多局场景的声明式规划入口。它先独立规划每局，跨局点数和终局顺序仍由
+// scene_compiler.compileScene() 通过离线核心回读核对。
+function planMatchRounds(scene) {
+    requireScene(Array.isArray(scene.rounds) && scene.rounds.length > 0, 'schema', '$.rounds',
+        '多局场景需要非空 rounds 数组');
+    const initial = scene.initial ?? {};
+    const base = {version: 1, seed: scene.seed ?? 1, players: scene.players ?? 4};
+    for (const key of ['mode', 'rules', 'strategy'])
+        if (scene[key] !== undefined) base[key] = scene[key];
+    const rounds = scene.rounds.map((input, index) => {
+        const {expect: _, ...round} = input;
+        const first = index === 0;
+        const header = first ? initial : {};
+        const dealer = round.dealer ?? (first ? scene.dealer ?? header.ju ?? 0 : 0);
+        const subScene = {
+            ...base, ...round, dealer,
+            round: round.round ?? {
+                chang: header.chang ?? 0,
+                ju: header.ju ?? dealer,
+                ben: header.ben ?? 0,
+                riichi_sticks: header.riichi_sticks ?? 0,
+            },
+        };
+        const scores = round.scores ?? (first ? header.scores : undefined);
+        if (scores !== undefined) subScene.scores = scores;
+        return planScene(subScene);
+    });
+    return {version: 1, multi_round: true, rounds, final: scene.final, initial: structuredClone(initial)};
+}
+
 // 静态走查目标前的显式动作：支持摸切、吃碰杠、拔北和填巡，记录轮转和摸牌序号。
 function walkPrefix(specs, {players, dealer, winner}) {
     let phase = 'discard';
@@ -1514,7 +1829,7 @@ function walkPrefix(specs, {players, dealer, winner}) {
     let kanCount = 0;
     let nukiCount = 0;
     const turns = Array(players).fill(0);
-    const allowed = ['draw', 'discard', 'fill', 'advance', 'chi', 'pon', 'open_kan', 'closed_kan', 'added_kan', 'kita'];
+    const allowed = ['draw', 'discard', 'fill', 'advance', 'chi', 'pon', 'open_kan', 'closed_kan', 'added_kan', 'kita', 'muyu'];
     for (const {action, path} of specs) {
         requireScene(allowed.includes(action.op), 'target', path + '.op',
             '与 target 混合时只支持 draw、discard、fill、advance、吃碰杠和拔北', {source: '$.target',
@@ -1533,6 +1848,9 @@ function walkPrefix(specs, {players, dealer, winner}) {
                         hints: ['删除该动作的 tile、riichi 和 anpai，由 target 安排换牌与立直']});
             seat = (seat + 1) % players;
             phase = 'draw';
+        } else if (action.op === 'muyu') {
+            requireScene(typeof action.muyu_seats === 'string' && /^[0-3]*$/.test(action.muyu_seats),
+                'target', path + '.muyu_seats', '龙之目玉需要座位队列字符串');
         } else if (action.op === 'fill' || action.op === 'advance') {
             requireScene(phase === 'draw' && !pending, 'state', path, action.op + ' 需要等待普通摸牌的状态');
             requireScene(!(action.op === 'advance' && action.until), 'target', path + '.until',
@@ -1730,6 +2048,71 @@ export function trySceneActions(plan, actionLists) {
             return {ok: false, error: error.toJSON()};
         }
     });
+}
+
+function sessionView(plan) {
+    return {
+        state: structuredClone(plan.state),
+        terminal: structuredClone(plan.terminal),
+        assertions: structuredClone(plan.assertions),
+        naturalness: structuredClone(plan.naturalness),
+        allow_partial: Boolean(plan.allow_partial),
+    };
+}
+
+/**
+ * 面向编辑器的增量场景会话。会话只替换当前计划引用，失败的动作不会污染已有状态。
+ * 分支会话由独立计划承载，可以并行尝试而不修改父会话。
+ */
+export class SceneSession {
+    constructor(scene) {
+        this._plan = planScene(structuredClone(scene));
+    }
+
+    static fromPlan(plan) {
+        const session = Object.create(SceneSession.prototype);
+        session._plan = plan;
+        return session;
+    }
+
+    inspect() {
+        return sessionView(this._plan);
+    }
+
+    snapshot() {
+        return snapshotScene(this._plan);
+    }
+
+    apply(actions, options = {}) {
+        const next = continueScene(this._plan, actions, options);
+        this._plan = next;
+        return this.inspect();
+    }
+
+    restore(snapshot) {
+        rollbackScene(this._plan, snapshot);
+        return this.inspect();
+    }
+
+    fork() {
+        const copy = {...this._plan};
+        rollbackScene(copy, this.snapshot());
+        return SceneSession.fromPlan(copy);
+    }
+
+    branch(actionLists) {
+        return trySceneActions(this._plan, actionLists).map(result => result.ok
+            ? {ok: true, session: SceneSession.fromPlan(result.plan), state: sessionView(result.plan)}
+            : result);
+    }
+
+    toJSON() {
+        return this.inspect();
+    }
+}
+
+export function createSceneSession(scene) {
+    return new SceneSession(scene);
 }
 
 function winsWith(calcHupai, codes) {

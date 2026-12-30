@@ -60,6 +60,16 @@ node tools/compile_scene.mjs tests/fixtures/synthetic_nine_gates_scene.json --in
 | `draw` | 从下一预定位置摸牌。可用 `tile` 同时约束所摸牌。开杠或拔北后从尾部摸岭上牌。 |
 | `discard` | 可指定 `tile`，省略时采用所选策略。用 `riichi: true` 立直。暗夜之战用 `anpai: true` 暗牌（需要 `rules.reveal_discard`，不能与立直同时使用）。 |
 | `chi`、`pon`、`open_kan` | 指定鸣牌的 `seat` 和从其手中取出的 `tiles`。三麻不能吃牌，不能鸣未开牌的暗牌。 |
+| `auto_call` | 指定座位从上一张公开舍牌自动选择副露，优先明杠、碰、吃。没有可执行副露时返回状态错误。 |
+| `auto_riichi` | 指定当前座位按场景策略选择切牌并宣布立直，离线核心会继续核对门清、听牌、点数和剩余牌山。 |
+| `auto_kan` | 指定当前座位从手牌中自动选择暗杠，随后进入岭上补摸，杠合法性由离线核心核对。 |
+| `auto_added_kan` | 指定当前座位从已碰副露中自动选择加杠，随后进入岭上补摸，抢杠窗口和杠合法性由离线核心核对。 |
+| `auto_rinshan` | 在杠后补摸窗口执行自摸和，和牌方式由核心记录为岭上开花路径。 |
+| `auto_chankan` | 在加杠窗口执行荣和，和牌方式由核心记录为抢杠路径。 |
+| `auto_haitei`、`auto_houtei` | 推进到最后一张活牌并执行自摸或荣和。 |
+| `auto_pass`、`auto_win` | 记录声明式弃和或自动和牌决策。弃和不改变核心动作历史。 |
+| `auto_rank` | 按当前账面点数生成确定顺位，平分时按座位号稳定排序。 |
+| `auto_mute`、`auto_point_diff` | 记录默听决策，或把当前账面点数作为确定的点差结果暴露给断言和编辑器。 |
 | `closed_kan`、`added_kan` | 用 `tile` 指定暗杠或加杠的牌种。立直后只允许暗杠刚摸到的牌，并在生成脚本中校验听牌不变。 |
 | `kita` | 三麻拔北。从当前座位手牌取出 `4z`（可省略 `tile`），随后从尾部补摸。 |
 | `fill` | 在等待普通摸牌时填充 `count` 个摸切循环。 |
@@ -71,7 +81,7 @@ node tools/compile_scene.mjs tests/fixtures/synthetic_nine_gates_scene.json --in
 | `dingque` | 定缺，仅在小局开始且未切牌前使用；`gaps` 为四家花色字符串。 |
 | `exhaustive` | 继续摸切直到活牌用尽，再记录荒牌流局。 |
 
-普通摸切可附上 `seat` 来检查轮转顺序。立直要求门清、听牌和足够的剩余牌。已立直座位的自动切牌为摸切。场景入口支持单局与多局（`rounds`）。活动场只声明式接入上述暗夜、换三张和定缺动作；占星之战声明式校验牌山剩余三张及以下禁止开杠；其余活动场规则（如龙之目玉座位指定、咏唱、天命等）仍使用 JavaScript 构造接口，不在此入口伪造结果。三麻当前主要支持纯 `actions` 场景；逆向模板按 `players` 通用处理，但未做三麻模板专项验收。
+普通摸切可附上 `seat` 来检查轮转顺序。立直要求门清、听牌和足够的剩余牌。已立直座位的自动切牌为摸切。场景入口支持单局与多局（`rounds`）。活动场可声明暗夜、换三张、定缺、咏唱规则和龙之目玉动作；占星之战声明式校验牌山剩余三张及以下禁止开杠；天命及需要特殊牌面后缀的活动场规则仍使用 JavaScript 构造接口，不在此入口伪造结果。三麻当前主要支持纯 `actions` 场景；逆向模板按 `players` 通用处理，但未做三麻模板专项验收。
 
 ## 过程约束
 
@@ -179,6 +189,8 @@ node tools/query_scene.mjs inspect tests/fixtures/synthetic_nine_gates_scene.jso
 
 `snapshotScene(plan)` 保存完整引擎状态（包括实体牌、牌山、轮转、立直、分数记账和历史），`rollbackScene(plan, snapshot)` 恢复该状态。`continueScene(plan, actions, options)` 从计划的当前状态继续执行新的动作，返回新计划而不修改原计划；失败时抛出带状态快照的 `SceneError`。`trySceneActions(plan, actionLists)` 在快照上依次尝试多组后续动作，每组互不影响，返回每组的成功计划或错误，用于在快照上尝试不同后续并回滚，而不是通用分支求解器。继续时若 `draw` 指定 `tile` 与当前位置不同，会在尚未观察且未被约束的牌山位置中交换同种牌，否则报告 `tile_conflict`。继续得到的计划可交给 `compilePlan(plan)` 转换并回读核验。
 
+编辑器可用 `createSceneSession(scene)` 创建增量会话。`session.apply(actions)` 提交一批动作，`session.snapshot()` 保存可恢复快照，`session.restore(snapshot)` 回滚，`session.fork()` 创建独立会话，`session.branch(actionLists)` 在父会话不变的情况下并行尝试多个后续动作。动作失败时会话保持原计划不变。`session.inspect()` 返回可安全展示的状态、终局、断言和动作统计，不暴露可变引擎对象。
+
 ~~~js
 import {continueScene, planScene, trySceneActions} from './tools/lib/scene_authoring.mjs';
 const partial = planScene({version: 1, allow_partial: true, hands: ['...', '', '', ''], actions: [{op: 'discard'}]});
@@ -188,8 +200,16 @@ const plan = continueScene(partial, [{op: 'draw'}, {op: 'exhaustive'}]);
 
 ## 逆向目标与策略检查
 
-目标接受闲家 `seat`、`riichi_turn`、`win_turn` 和 `winning_tile`。可以指定 `shape: "pure_nine_gates"` 或 `shape: "seven_pairs"`，并提供 `suit`。也可以提供任意合法的 13 张 `concealed_before_win` 牌串，由离线核心检验实际听牌及计分。目标座位允许预设部分或完整起手牌，包括目标和牌形之外的牌张。其他座位的配牌、牌山固定前后缀、立直与和牌巡目和所需番种都可以同时约束。
+目标接受闲家 `seat`、`riichi_turn`、`win_turn` 和 `winning_tile`。可以指定 `shape: "pure_nine_gates"` 或 `shape: "seven_pairs"`，并提供 `suit`。也可以提供任意合法的 13 张 `concealed_before_win` 牌串，由离线核心检验实际听牌及计分。设置 `fans` 后，编译器会生成标准形候选并逐一交给离线核心回读，直到满足番种匹配。目标座位允许预设部分或完整起手牌，包括目标和牌形之外的牌张。其他座位的配牌、牌山固定前后缀、立直与和牌巡目和所需番种都可以同时约束。目标默认自摸，设置 `zimo: false` 并提供不同于 `seat` 的 `source_seat` 后，会固定放铳座位在目标巡摸到 `winning_tile` 并打出，再生成荣和。设置 `dora` 或 `ura_dora` 后会从目标和牌形反向选择对应指示牌，设置 `aka_dora` 后会在目标五牌中安排赤五，并自动加入对应结果断言。
 
 编译器保留目标座位预设的起手牌，优先利用固定牌山中可用的对应摸牌，在立直前逐张换掉目标手牌以外的牌，其余起手空位用目标手牌补足。立直前留有多少可用摸牌位置，限制了可换入的牌数。和牌张保留在指定巡目的摸牌位置。连续巡目产生一发，间隔数巡目则由原始动作核对一发状态。指定候选数组可尝试不同花色、巡目或牌形。
 
-`--inspect` 验证生成结果后输出终局状态、各家手牌和副露、剩余牌山、逐动作历史及策略统计。统计包括摸牌次数、切牌次数和摸牌后切出不同牌的次数。`shape` 按对当前手牌结构的贡献选择切牌。`defense` 根据其他已立直座位各自公开的牌河，优先切对最多立直者为现物的牌，再用同一牌形启发式平分。赤五和普通五按同种牌比较。两种策略都使用当前信息，指标只度量生成动作。
+`--inspect` 验证生成结果后输出终局状态、各家手牌和副露、剩余牌山、逐动作历史及策略统计。统计包括摸牌次数、切牌次数、摸牌后切出不同牌的次数和确定性 `naturalness.score`。`rankScenePlans(plans)` 可对多个计划按评分排序。`shape` 按对当前手牌结构的贡献选择切牌。`defense` 根据其他已立直座位各自公开的牌河，优先切对最多立直者为现物的牌，再用同一牌形启发式平分。赤五和普通五按同种牌比较。两种策略都使用当前信息，指标只度量生成动作。
+
+批量候选场景可用 `node tools/scene_eval.mjs <scene.json | directory>` 评测。默认输出每个文件的通过状态和失败路径，添加 `--json` 输出完整的结构化诊断，失败项会使命令返回非零状态。
+
+候选生成器可用 `node tools/scene_retry.mjs <scene.json | directory>` 自动重试。工具按确定的文件名顺序选择首个成功场景，并在 JSON 输出中保留所有失败诊断。
+
+本地编辑器可用 `node tools/editor_server.mjs` 启动，默认监听 `127.0.0.1:4317`。编辑器只调用离线编译器，不读取客户端资源。
+
+通用动作搜索可用 `node tools/solve_scene.mjs scene.json goal.json`。目标对象支持终局、胜者、和牌方式、和牌张、放铳座位、历史动作前缀或后缀、包含的核心动作、包含的自动动作、座位、阶段、摸牌/补牌次数、杠数、拔北数、手牌和副露。搜索会把显式合法动作与自动副露、立直、杠、岭上、抢杠、海底/河底、和牌、弃和、默听、顺位和点差动作放入同一有界队列，并通过离线核心过滤和牌候选。`maxNodes` 和 `maxDepth` 可由 API 调用方限制搜索规模，CLI 返回动作路径、计划状态和搜索节点数。

@@ -168,6 +168,16 @@ test('activity actions anpai/unveil, huanpai and dingque compile', t => {
         error => error.code === 'state' && error.state !== undefined);
 });
 
+test('declarative 龙之目玉 action is emitted through the canonical activity API', () => {
+    const scene = {
+        version: 1, seed: 17, hands: ['', '', '', ''],
+        actions: [{op: 'muyu', muyu_seats: '12'}, {op: 'discard'}, {op: 'exhaustive'}],
+    };
+    const plan = planScene(scene);
+    assert.equal(plan.state.muyu_seats, '12');
+    assert.match(plan.source, /setMuyuSeats\("12"\)/);
+});
+
 test('mixed prefix accepts calls and kans before a reverse target', t => {
     const called = {version: 1, seed: 45, strategy: 'shape', hands: ['1z 234p 567p 789s 55z 66z', '11z 234s 567s 789m 5z 6z', '', ''],
         actions: [{op: 'discard', seat: 0, tile: '1z'}, {op: 'pon', seat: 1, tiles: '11z'}],

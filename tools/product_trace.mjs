@@ -109,14 +109,39 @@ export function sampleNames(names, count) {
     return [...new Set(Array.from({length: count}, (_, i) => names[Math.round(i * step)]))];
 }
 
-// 目录名即上游的主题分组，作为初始标签；人工补充的标签不会被覆盖。
+// 目录名即上游的主题分组，作为初始标签；运行时特征标签用于让索引可直接检索。
 const pathTags = name => name.split('/').slice(0, -1).filter(part => !['template.js'].includes(part));
+
+const ruleTagNames = new Map([
+    ['chuanma', 'chuanma'], ['_guobiao', 'guobiao'], ['guyi_mode', 'guyi'],
+    ['wanxiangxiuluo_mode', 'activity:wanxiangxiuluo'], ['yongchang_mode', 'activity:yongchang'],
+    ['tianming_mode', 'activity:tianming'], ['hunzhiyiji_mode', 'activity:hunzhiyiji'],
+    ['zhanxing', 'activity:zhanxing'], ['baopaishuangren_mode', 'activity:baopaishuangren'],
+]);
+
+const inferredTags = (name, summary) => [...new Set([
+    ...pathTags(name),
+    summary.players ? `${summary.players}P` : null,
+    ...summary.rules.map(rule => ruleTagNames.get(rule) ?? `rule:${rule}`),
+    ...summary.features.map(feature => `feature:${feature}`),
+    ...summary.endings.map(ending => `ending:${ending}`),
+].filter(Boolean))];
+
+const inferredIntent = summary => {
+    const players = summary.players ? `${summary.players} 人` : '未知人数';
+    const rules = summary.rules.length ? `，规则 ${summary.rules.join('、')}` : '';
+    const endings = summary.endings.length ? `，结局 ${summary.endings.join('、')}` : '';
+    const features = summary.features.length ? `，动作/特征 ${summary.features.slice(0, 6).join('、')}` : '';
+    const fans = summary.fans.length ? `，包含 ${summary.fans.slice(0, 6).map(item => item.name ?? item.id).join('、')}` : '';
+    return `合成牌谱示范：${players}离线对局${rules}${endings}${features}${fans}。`;
+};
 
 function indexEntry(result, previous) {
     return {
-        // 人工维护字段：示范要点和中文标签。重写索引时保留原值。
-        intent: previous?.intent ?? null,
-        tags: previous?.tags?.length ? previous.tags : pathTags(result.name),
+        // 既有人工内容优先保留，否则使用 trace 摘要生成可检索的说明。
+        intent: previous?.intent || inferredIntent(result.summary),
+        tags: previous?.tags?.length ? [...new Set([...previous.tags, ...inferredTags(result.name, result.summary)])]
+            : inferredTags(result.name, result.summary),
         ...result.summary,
         trace_sha256: result.sha256,
     };

@@ -428,6 +428,13 @@ test('国标补花单列花牌番，不改变起和检查的计分', () => {
     assert.equal(fans(win)[8092], 2);
 });
 
+test('国标人和只在闲家首巡荣和且庄家已切牌时成立', () => {
+    scoresAt({rules: {_guobiao: true}, seat: 2, hand: '123456m789p11s55z', winningTile: '5z'});
+    state.liqi_info[2].yifa = 1;
+    state.liqi_info[1].yifa = 0;
+    assert.equal(fans(calcFanGuobiao(2, false))[8085], 8);
+});
+
 for (const [seat, payments, total] of [
     [0, [2200, -1100, -1100], 2200],
     [1, [-900, 1500, -600], 1500],
